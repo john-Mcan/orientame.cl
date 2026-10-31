@@ -40,6 +40,16 @@ npm run deploy
 y publica `dist/` con `wrangler deploy`. Correr `wrangler deploy` a mano después de `npm run build`
 publicaría un build de preview, con `noindex` en todas las páginas.
 
+No hay despliegue automático: un push a `main` corre la integración continua, pero no publica nada.
+Lo que está en línea cambia sólo cuando alguien corre `npm run deploy`.
+`npx wrangler deployments list` muestra las versiones publicadas y `npx wrangler rollback` vuelve a
+una anterior.
+
+La instalación automática de Cloudflare Web Analytics debe quedar desactivada para este sitio. Si está
+activa, Cloudflare inserta en cada página un script de `static.cloudflareinsights.com` que no está en
+el build: la CSP lo bloquea, cada visita registra un error en la consola y la política de
+privacidad no contempla esa analítica.
+
 `public/_headers` establece los encabezados de seguridad. El build lo copia a `dist/` y
 [`scripts/csp-hashes.mjs`](../scripts/csp-hashes.mjs) agrega a `script-src` el hash de cada script
 inline generado.
