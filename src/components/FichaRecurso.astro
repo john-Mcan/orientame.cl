@@ -76,6 +76,21 @@ const modalidadEtiquetas: Record<string, string> = {
         </p>
       )
     }
+    {
+      !recurso.telefono && recurso.web && (
+        <p>
+          <a
+            href={recurso.web}
+            class="enlace-telefono"
+            rel="external noopener noreferrer"
+            referrerpolicy="no-referrer"
+          >
+            Abrir canal oficial en línea
+            <span class="sr-only"> (enlace externo)</span>
+          </a>
+        </p>
+      )
+    }
   </div>
 
   <details class="ficha-detalle">

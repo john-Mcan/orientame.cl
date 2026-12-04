@@ -68,6 +68,78 @@ export const fuentes: readonly Fuente[] = [
     url: 'https://rnpi.superdesalud.gob.cl/',
     consultadoEl: '2026-09-03',
   },
+  {
+    id: 'bcn-ley-20584',
+    titulo: 'Ley N° 20.584: Derechos y deberes de las personas en su atención de salud',
+    organizacion: 'Biblioteca del Congreso Nacional (Ley Chile)',
+    url: 'https://www.bcn.cl/leychile/navegar?idNorma=1039348',
+    consultadoEl: '2026-12-04',
+  },
+  {
+    id: 'bcn-ley-21331',
+    titulo:
+      'Ley N° 21.331: Reconocimiento y protección de los derechos en la atención de salud mental',
+    organizacion: 'Biblioteca del Congreso Nacional (Ley Chile)',
+    url: 'https://www.bcn.cl/leychile/navegar?idNorma=1159383',
+    consultadoEl: '2026-12-04',
+  },
+  {
+    id: 'bcn-ley-21643-karin',
+    titulo:
+      'Ley N° 21.643 (Ley Karin): Prevención, investigación y sanción del acoso y violencia laboral',
+    organizacion: 'Biblioteca del Congreso Nacional (Ley Chile)',
+    url: 'https://www.bcn.cl/leychile/navegar?idNorma=1200096',
+    consultadoEl: '2026-12-04',
+  },
+  {
+    id: 'fonasa-portal',
+    titulo: 'Portal oficial de Fonasa (Copago Cero y Modalidad Libre Elección)',
+    organizacion: 'Fondo Nacional de Salud · Gobierno de Chile',
+    url: 'https://www.fonasa.gob.cl/',
+    consultadoEl: '2026-12-04',
+  },
+  {
+    id: 'superdesalud-portal',
+    titulo: 'Garantías Explícitas en Salud (GES) y reclamos de oportunidad',
+    organizacion: 'Superintendencia de Salud · Gobierno de Chile',
+    url: 'https://www.superdesalud.gob.cl/',
+    consultadoEl: '2026-12-04',
+  },
+  {
+    id: 'suseso-portal',
+    titulo: 'Licencias médicas, seguridad laboral y riesgos psicosociales',
+    organizacion: 'Superintendencia de Seguridad Social (SUSESO)',
+    url: 'https://www.suseso.gob.cl/',
+    consultadoEl: '2026-12-04',
+  },
+  {
+    id: 'dt-portal',
+    titulo: 'Orientación y denuncias laborales',
+    organizacion: 'Dirección del Trabajo · Gobierno de Chile',
+    url: 'https://www.dt.gob.cl/',
+    consultadoEl: '2026-12-04',
+  },
+  {
+    id: 'injuv-hablemos-de-todo',
+    titulo: 'Programa Hablemos de Todo',
+    organizacion: 'Instituto Nacional de la Juventud (INJUV)',
+    url: 'https://www.injuv.gob.cl/hablemosdetodo',
+    consultadoEl: '2026-12-04',
+  },
+  {
+    id: 'sernameg-portal',
+    titulo: 'Fono Orientación en Violencia de Género 1455',
+    organizacion: 'Servicio Nacional de la Mujer y la Equidad de Género (SernamEG)',
+    url: 'https://www.sernameg.gob.cl/',
+    consultadoEl: '2026-12-04',
+  },
+  {
+    id: 'senama-portal',
+    titulo: 'Fono Mayor 800 400 035',
+    organizacion: 'Servicio Nacional del Adulto Mayor (SENAMA)',
+    url: 'https://www.senama.gob.cl/',
+    consultadoEl: '2026-12-04',
+  },
 ];
 
 // Retiradas en la auditoría de fase 3 (2026-09-03) porque su URL no resuelve y por tanto

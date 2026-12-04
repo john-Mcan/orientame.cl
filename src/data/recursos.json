@@ -96,6 +96,298 @@
     }
   },
   {
+    "id": "injuv-hablemos-de-todo",
+    "nombre": "Hablemos de Todo — Chat de orientación psicológica (INJUV)",
+    "tipo": "linea",
+    "region": "Nacional",
+    "regionSlug": "nacional",
+    "web": "https://www.injuv.gob.cl/hablemosdetodo",
+    "costo": "gratuito",
+    "rangoPrecio": "Gratuito, sin necesidad de previsión",
+    "requisitos": ["Dirigido a jóvenes entre 15 y 29 años residentes en Chile"],
+    "canales": ["web"],
+    "modalidad": "remoto",
+    "pasosAcceso": [
+      "Ingresa al sitio oficial de Hablemos de Todo del INJUV.",
+      "Accede al chat de orientación y contención psicosocial, atendido por profesionales de psicología.",
+      "También ofrece guías sobre ansiedad, depresión, autocuidado y relaciones."
+    ],
+    "horarios": "Consultar horarios vigentes del chat directamente en la plataforma",
+    "audiencias": ["jovenes"],
+    "notas": "Alternativa gratuita por texto para jóvenes que prefieren no hablar por teléfono. Es un espacio de orientación y contención, no de psicoterapia continua.",
+    "estado": "verificado",
+    "nivel": "B",
+    "fuente": {
+      "nombre": "Instituto Nacional de la Juventud (INJUV) · Hablemos de Todo",
+      "url": "https://www.injuv.gob.cl/hablemosdetodo",
+      "tipo": "oficial",
+      "consultadoEl": "2026-12-04"
+    },
+    "verificadoPor": "Equipo editorial orientame.cl",
+    "verificadoEl": "2026-12-04",
+    "proximaRevision": "2027-06-04"
+  },
+  {
+    "id": "linea-libre-1515",
+    "nombre": "Línea Libre 1515 — Fundación Para la Confianza",
+    "tipo": "linea",
+    "region": "Nacional",
+    "regionSlug": "nacional",
+    "telefono": "1515",
+    "telefonoMarcar": "1515",
+    "web": "https://www.linealibre.cl/",
+    "costo": "gratuito",
+    "rangoPrecio": "Gratuito por teléfono y chat web",
+    "requisitos": ["Dirigido a niñas, niños y adolescentes en Chile"],
+    "canales": ["telefono", "web"],
+    "modalidad": "remoto",
+    "pasosAcceso": [
+      "Llama gratis al 1515 o ingresa al chat en linealibre.cl.",
+      "Te atiende un profesional de psicología para contención, orientación o apoyo frente a situaciones de malestar o vulneración."
+    ],
+    "horarios": "Consultar horarios vigentes en linealibre.cl",
+    "audiencias": ["jovenes", "familias"],
+    "notas": "Canal confidencial de apoyo psicológico para infancia y adolescencia, disponible tanto por voz como por mensajería.",
+    "estado": "verificado",
+    "nivel": "B",
+    "fuente": {
+      "nombre": "Fundación Para la Confianza · Línea Libre 1515",
+      "url": "https://www.linealibre.cl/",
+      "tipo": "institucional",
+      "consultadoEl": "2026-12-04"
+    },
+    "verificadoPor": "Equipo editorial orientame.cl",
+    "verificadoEl": "2026-12-04",
+    "proximaRevision": "2027-06-04"
+  },
+  {
+    "id": "hora-segura-todo-mejora",
+    "nombre": "Hora Segura — Fundación Todo Mejora",
+    "tipo": "linea",
+    "region": "Nacional",
+    "regionSlug": "nacional",
+    "web": "https://todomejora.org/",
+    "costo": "gratuito",
+    "rangoPrecio": "Gratuito y confidencial",
+    "requisitos": [
+      "Orientado a niñas, niños, adolescentes, jóvenes y personas de las diversidades sexo-genéricas (LGBTIQ+)"
+    ],
+    "canales": ["web"],
+    "modalidad": "remoto",
+    "pasosAcceso": [
+      "Ingresa al sitio oficial de Fundación Todo Mejora o a su aplicación móvil Hora Segura.",
+      "Solicita una conversación de contención y orientación por mensajería con su equipo capacitado."
+    ],
+    "horarios": "Revisar días y horarios de atención vigentes en todomejora.org",
+    "audiencias": ["jovenes", "lgbtiq"],
+    "notas": "Programa especializado en apoyo emocional frente a discriminación, violencia, acoso o malestar emocional en juventudes y diversidades.",
+    "estado": "verificado",
+    "nivel": "B",
+    "fuente": {
+      "nombre": "Fundación Todo Mejora · Hora Segura",
+      "url": "https://todomejora.org/",
+      "tipo": "institucional",
+      "consultadoEl": "2026-12-04"
+    },
+    "verificadoPor": "Equipo editorial orientame.cl",
+    "verificadoEl": "2026-12-04",
+    "proximaRevision": "2027-06-04"
+  },
+  {
+    "id": "sernameg-1455",
+    "nombre": "Fono 1455 — Orientación en Violencia de Género (SernamEG)",
+    "tipo": "linea",
+    "region": "Nacional",
+    "regionSlug": "nacional",
+    "telefono": "1455",
+    "telefonoMarcar": "1455",
+    "web": "https://www.sernameg.gob.cl/",
+    "costo": "gratuito",
+    "rangoPrecio": "Gratuito desde teléfonos fijos y celulares (incluso sin saldo)",
+    "requisitos": ["Para mujeres que viven o presencian violencia de género, y su red de apoyo"],
+    "canales": ["telefono", "web"],
+    "modalidad": "remoto",
+    "pasosAcceso": [
+      "Marca 1455 para recibir orientación, contención e información sobre rutas de protección y apoyo psicosocial o jurídico.",
+      "También puedes escribir al WhatsApp Mujer +56 9 9700 7000 si no puedes hablar por voz."
+    ],
+    "horarios": "Todos los días del año (revisar extensión horaria vigente en sernameg.gob.cl)",
+    "audiencias": ["adultos", "jovenes", "familias"],
+    "notas": "Servicio público del Ministerio de la Mujer y la Equidad de Género. Ante peligro físico inmediato, llama a Carabineros (133) o SAMU (131).",
+    "estado": "verificado",
+    "nivel": "B",
+    "fuente": {
+      "nombre": "Servicio Nacional de la Mujer y la Equidad de Género (SernamEG)",
+      "url": "https://www.sernameg.gob.cl/",
+      "tipo": "oficial",
+      "consultadoEl": "2026-12-04"
+    },
+    "verificadoPor": "Equipo editorial orientame.cl",
+    "verificadoEl": "2026-12-04",
+    "proximaRevision": "2027-06-04"
+  },
+  {
+    "id": "fono-infancia-integra",
+    "nombre": "Fono Infancia 800 200 818 — Fundación Integra",
+    "tipo": "linea",
+    "region": "Nacional",
+    "regionSlug": "nacional",
+    "telefono": "800 200 818",
+    "telefonoMarcar": "+56800200818",
+    "web": "https://www.integra.cl/",
+    "costo": "gratuito",
+    "rangoPrecio": "Gratuito y confidencial desde todo Chile",
+    "requisitos": ["Dirigido a madres, padres, cuidadores y adultos responsables de niños y niñas"],
+    "canales": ["telefono", "web"],
+    "modalidad": "remoto",
+    "pasosAcceso": [
+      "Llama gratis al 800 200 818 o escribe al WhatsApp +56 9 3251 4935.",
+      "Atienden psicólogas y psicólogos especializados en crianza, desarrollo infantil, manejo emocional y buen trato."
+    ],
+    "horarios": "Lunes a viernes en horario hábil (confirmar horario vigente en integra.cl)",
+    "audiencias": ["familias", "adultos"],
+    "notas": "Servicio de orientación psicológica no presencial en temáticas de crianza y bienestar de la niñez, en coordinación con Chile Crece Más.",
+    "estado": "verificado",
+    "nivel": "B",
+    "fuente": {
+      "nombre": "Fundación Integra · Fono Infancia",
+      "url": "https://www.integra.cl/",
+      "tipo": "oficial",
+      "consultadoEl": "2026-12-04"
+    },
+    "verificadoPor": "Equipo editorial orientame.cl",
+    "verificadoEl": "2026-12-04",
+    "proximaRevision": "2027-06-04"
+  },
+  {
+    "id": "senama-fono-mayor",
+    "nombre": "Fono Mayor 800 400 035 — SENAMA",
+    "tipo": "linea",
+    "region": "Nacional",
+    "regionSlug": "nacional",
+    "telefono": "800 400 035",
+    "telefonoMarcar": "+56800400035",
+    "web": "https://www.senama.gob.cl/",
+    "costo": "gratuito",
+    "rangoPrecio": "Llamada gratuita desde todo Chile",
+    "requisitos": ["Orientado a personas mayores, sus familias y cuidadores"],
+    "canales": ["telefono"],
+    "modalidad": "remoto",
+    "pasosAcceso": [
+      "Llama al 800 400 035 para recibir orientación, contención e información sobre derechos y programas públicos para personas mayores."
+    ],
+    "horarios": "Horario hábil (confirmar detalle en senama.gob.cl)",
+    "audiencias": ["adultos", "personas-mayores", "familias"],
+    "notas": "Línea nacional del Servicio Nacional del Adulto Mayor para consultas de apoyo social, derechos y acompañamiento.",
+    "estado": "verificado",
+    "nivel": "B",
+    "fuente": {
+      "nombre": "Servicio Nacional del Adulto Mayor (SENAMA)",
+      "url": "https://www.senama.gob.cl/",
+      "tipo": "oficial",
+      "consultadoEl": "2026-12-04"
+    },
+    "verificadoPor": "Equipo editorial orientame.cl",
+    "verificadoEl": "2026-12-04",
+    "proximaRevision": "2027-06-04"
+  },
+  {
+    "id": "fundacion-psiconecta",
+    "nombre": "Fundación PsiConecta — Psicoterapia online a arancel diferenciado",
+    "tipo": "ong",
+    "region": "Nacional",
+    "regionSlug": "nacional",
+    "web": "https://psiconecta.org/",
+    "costo": "bajo",
+    "rangoPrecio": "Arancel diferenciado según tramo Fonasa o nivel de ingresos (consultar valores vigentes en su sitio)",
+    "requisitos": [
+      "Personas adultas residentes en Chile",
+      "No atiende urgencias ni situaciones de riesgo suicida inminente por su modalidad online"
+    ],
+    "canales": ["web", "videollamada"],
+    "modalidad": "remoto",
+    "pasosAcceso": [
+      "Ingresa a psiconecta.org y revisa la sección de atención clínica.",
+      "Completa el formulario de solicitud indicando tu previsión o tramo para conocer el arancel asignado y disponibilidad de horas."
+    ],
+    "audiencias": ["adultos"],
+    "notas": "Organización chilena sin fines de lucro que además publica material psicoeducativo gratuito y conecta con psicoterapia remota a bajo costo.",
+    "estado": "verificado",
+    "nivel": "B",
+    "fuente": {
+      "nombre": "Fundación PsiConecta · Portal oficial",
+      "url": "https://psiconecta.org/",
+      "tipo": "institucional",
+      "consultadoEl": "2026-12-04"
+    },
+    "verificadoPor": "Equipo editorial orientame.cl",
+    "verificadoEl": "2026-12-04",
+    "proximaRevision": "2027-06-04"
+  },
+  {
+    "id": "psicologos-por-chile",
+    "nombre": "Psicólogos por Chile (ONG)",
+    "tipo": "ong",
+    "region": "Nacional",
+    "regionSlug": "nacional",
+    "telefono": "+56 2 2914 6426",
+    "telefonoMarcar": "+56229146426",
+    "web": "https://psicologosxchile.cl/",
+    "costo": "bajo",
+    "rangoPrecio": "Primera ayuda psicológica gratuita en horarios definidos y psicoterapia online a costo accesible (compatible con Fonasa e Isapre)",
+    "requisitos": [
+      "Abierto a niñas, niños y adolescentes (desde 10 años), personas adultas y personas mayores"
+    ],
+    "canales": ["web", "videollamada", "telefono", "email"],
+    "modalidad": "remoto",
+    "pasosAcceso": [
+      "Ingresa a psicologosxchile.cl para reservar una hora online o consultar por sus turnos de primera ayuda psicológica.",
+      "También puedes consultar por asistencia al +56 2 2914 6426 o al correo secretaria@psicologosxchile.cl."
+    ],
+    "audiencias": ["general", "jovenes", "adultos", "personas-mayores"],
+    "notas": "ONG enfocada en acceso a salud mental comunitaria, contención en emergencias y psicoterapia remota a valores accesibles.",
+    "estado": "verificado",
+    "nivel": "B",
+    "fuente": {
+      "nombre": "Psicólogos por Chile · Sitio oficial",
+      "url": "https://psicologosxchile.cl/",
+      "tipo": "institucional",
+      "consultadoEl": "2026-12-04"
+    },
+    "verificadoPor": "Equipo editorial orientame.cl",
+    "verificadoEl": "2026-12-04",
+    "proximaRevision": "2027-06-04"
+  },
+  {
+    "id": "fundacion-summer",
+    "nombre": "Fundación Summer — Prevención temprana en salud mental",
+    "tipo": "ong",
+    "region": "Nacional",
+    "regionSlug": "nacional",
+    "web": "https://fsummer.org/",
+    "costo": "gratuito",
+    "rangoPrecio": "Recursos psicoeducativos y guías gratuitas en línea",
+    "requisitos": ["Abierto a jóvenes, familias, docentes y comunidades educativas"],
+    "canales": ["web"],
+    "modalidad": "remoto",
+    "pasosAcceso": [
+      "Visita fsummer.org para acceder a guías de prevención temprana, herramientas para familias y orientación sobre canales de ayuda."
+    ],
+    "audiencias": ["jovenes", "familias"],
+    "notas": "Fundación chilena dedicada a la prevención temprana en salud mental y prevención del suicidio en jóvenes y comunidades escolares.",
+    "estado": "verificado",
+    "nivel": "B",
+    "fuente": {
+      "nombre": "Fundación Summer · Sitio oficial",
+      "url": "https://fsummer.org/",
+      "tipo": "institucional",
+      "consultadoEl": "2026-12-04"
+    },
+    "verificadoPor": "Equipo editorial orientame.cl",
+    "verificadoEl": "2026-12-04",
+    "proximaRevision": "2027-06-04"
+  },
+  {
     "id": "clinica-psicologica-udp",
     "nombre": "Clínica Psicológica — Universidad Diego Portales",
     "tipo": "clinica-universitaria",
@@ -131,6 +423,249 @@
     "verificadoPor": "Auditoría orientame.cl",
     "verificadoEl": "2026-09-03",
     "proximaRevision": "2027-03-03"
+  },
+  {
+    "id": "clinica-caps-uchile",
+    "nombre": "CAPs (Centro de Psicología Aplicada) — Universidad de Chile",
+    "tipo": "clinica-universitaria",
+    "region": "Metropolitana",
+    "regionSlug": "metropolitana",
+    "comuna": "Ñuñoa",
+    "direccion": "Capitán Ignacio Carrera Pinto 1045, Campus Juan Gómez Millas, Ñuñoa",
+    "telefono": "+56 2 2978 7823",
+    "telefonoMarcar": "+56229787823",
+    "web": "https://caps.facso.cl/",
+    "costo": "bajo",
+    "rangoPrecio": "Arancel accesible orientado a la comunidad, sujeto a evaluación socioeconómica (consultar valor vigente al postular)",
+    "requisitos": [
+      "Abierto a comunidad general: adultos, infanto-juvenil, familias y área psicojurídica",
+      "Sujeto a apertura de cupos y calendario académico (habitualmente receso en febrero)"
+    ],
+    "canales": ["presencial", "videollamada", "web", "telefono"],
+    "modalidad": "hibrido",
+    "pasosAcceso": [
+      "Ingresa a caps.facso.cl para revisar si hay formularios de solicitud de atención abiertos.",
+      "También puedes llamar al +56 2 2978 7823 o +56 2 2978 7806 para consultar por modalidad presencial u online y aranceles vigentes."
+    ],
+    "audiencias": ["adultos", "jovenes", "familias"],
+    "notas": "Centro dependiente de la Facultad de Ciencias Sociales (FACSO) de la Universidad de Chile. Ofrece psicoterapia y evaluaciones con atención presencial y remota.",
+    "estado": "verificado",
+    "nivel": "B",
+    "fuente": {
+      "nombre": "Universidad de Chile · Centro de Psicología Aplicada (CAPs)",
+      "url": "https://caps.facso.cl/",
+      "tipo": "institucional",
+      "consultadoEl": "2026-12-04"
+    },
+    "verificadoPor": "Equipo editorial orientame.cl",
+    "verificadoEl": "2026-12-04",
+    "proximaRevision": "2027-06-04"
+  },
+  {
+    "id": "clinica-cap-usach",
+    "nombre": "CAP USACH — Centro de Atención Psicológica (Universidad de Santiago)",
+    "tipo": "clinica-universitaria",
+    "region": "Metropolitana",
+    "regionSlug": "metropolitana",
+    "comuna": "Santiago",
+    "comunaSlug": "santiago",
+    "direccion": "Fanor Velasco 12, Santiago",
+    "telefono": "+56 9 5738 8896",
+    "telefonoMarcar": "+56957388896",
+    "web": "https://psicologia.usach.cl/",
+    "costo": "bajo",
+    "rangoPrecio": "Arancel comunitario de bajo costo (consultar vigencia y cupos al contactar)",
+    "requisitos": [
+      "Abierto a la comunidad para atención individual y familiar",
+      "Estudiantes regulares de la USACH cuentan además con atención gratuita vía Bienestar Estudiantil"
+    ],
+    "canales": ["presencial", "telefono", "web"],
+    "modalidad": "presencial",
+    "pasosAcceso": [
+      "Consulta el procedimiento de ingreso vigente en psicologia.usach.cl o llama al +56 9 5738 8896.",
+      "Pregunta por cupos disponibles y arancel vigente antes de agendar."
+    ],
+    "audiencias": ["adultos", "jovenes", "familias"],
+    "notas": "Centro docente asistencial de la Escuela de Psicología de la Universidad de Santiago de Chile.",
+    "estado": "verificado",
+    "nivel": "B",
+    "fuente": {
+      "nombre": "Universidad de Santiago de Chile · Escuela de Psicología",
+      "url": "https://psicologia.usach.cl/",
+      "tipo": "institucional",
+      "consultadoEl": "2026-12-04"
+    },
+    "verificadoPor": "Equipo editorial orientame.cl",
+    "verificadoEl": "2026-12-04",
+    "proximaRevision": "2027-06-04"
+  },
+  {
+    "id": "clinica-caps-uah",
+    "nombre": "CAPS — Centro de Atención Psicológica (Universidad Alberto Hurtado)",
+    "tipo": "clinica-universitaria",
+    "region": "Metropolitana",
+    "regionSlug": "metropolitana",
+    "comuna": "Santiago",
+    "comunaSlug": "santiago",
+    "direccion": "Huérfanos 1055, oficina 803, Santiago",
+    "web": "https://psicologia.uahurtado.cl/",
+    "costo": "bajo",
+    "rangoPrecio": "Arancel diferenciado para comunidad externa (consultar valor vigente en la facultad)",
+    "requisitos": ["Consultar disponibilidad de cupos y calendario de admisión vigente"],
+    "canales": ["presencial", "web"],
+    "modalidad": "hibrido",
+    "pasosAcceso": [
+      "Ingresa a psicologia.uahurtado.cl y busca la información vigente de atención clínica comunitaria.",
+      "Pregunta por modalidad disponible (presencial o remota), cupos y arancel."
+    ],
+    "audiencias": ["adultos", "jovenes", "familias"],
+    "notas": "Centro clínico de la Facultad de Psicología UAH. Estudiantes de la propia universidad cuentan además con su Unidad de Salud Mental interna.",
+    "estado": "verificado",
+    "nivel": "B",
+    "fuente": {
+      "nombre": "Universidad Alberto Hurtado · Facultad de Psicología",
+      "url": "https://psicologia.uahurtado.cl/",
+      "tipo": "institucional",
+      "consultadoEl": "2026-12-04"
+    },
+    "verificadoPor": "Equipo editorial orientame.cl",
+    "verificadoEl": "2026-12-04",
+    "proximaRevision": "2027-06-04"
+  },
+  {
+    "id": "clinica-capsi-unab-santiago",
+    "nombre": "CAPSI — Clínica de Atención Psicológica (Universidad Andrés Bello, Santiago)",
+    "tipo": "clinica-universitaria",
+    "region": "Metropolitana",
+    "regionSlug": "metropolitana",
+    "comuna": "Providencia",
+    "comunaSlug": "providencia",
+    "direccion": "Bellavista 0121, Providencia (Campus Bellavista)",
+    "telefono": "+56 2 2661 8325",
+    "telefonoMarcar": "+56226618325",
+    "web": "https://vinculacion.unab.cl/",
+    "costo": "bajo",
+    "rangoPrecio": "Atención a bajo costo en clínica docente (confirmar arancel y cupos por teléfono)",
+    "requisitos": ["Consultar admisión vigente y disponibilidad de cupos en la sede"],
+    "canales": ["presencial", "telefono", "web"],
+    "modalidad": "presencial",
+    "pasosAcceso": [
+      "Llama al +56 2 2661 8325 para consultar disponibilidad de horas en la sede Santiago (Campus Bellavista).",
+      "La universidad cuenta también con sede CAPSI en Viña del Mar (Quillota 980, +56 32 284 5152)."
+    ],
+    "audiencias": ["adultos", "jovenes", "familias"],
+    "notas": "Clínica docente de vinculación con el medio de la Universidad Andrés Bello.",
+    "estado": "verificado",
+    "nivel": "B",
+    "fuente": {
+      "nombre": "Universidad Andrés Bello · Vinculación con el Medio (CAPSI)",
+      "url": "https://vinculacion.unab.cl/",
+      "tipo": "institucional",
+      "consultadoEl": "2026-12-04"
+    },
+    "verificadoPor": "Equipo editorial orientame.cl",
+    "verificadoEl": "2026-12-04",
+    "proximaRevision": "2027-06-04"
+  },
+  {
+    "id": "clinica-pucv",
+    "nombre": "Clínica Psicológica — Pontificia Universidad Católica de Valparaíso (PUCV)",
+    "tipo": "clinica-universitaria",
+    "region": "Valparaíso",
+    "regionSlug": "valparaiso",
+    "comuna": "Viña del Mar",
+    "direccion": "Campus Sausalito, Viña del Mar",
+    "web": "https://www.psiucv.cl/",
+    "costo": "bajo",
+    "rangoPrecio": "Atención de muy bajo costo o sin costo según entrevista de ingreso y programa (incluye consejería breve en PUCV Social)",
+    "requisitos": ["Entrevista de ingreso y disponibilidad según calendario académico"],
+    "canales": ["presencial", "web", "email"],
+    "modalidad": "presencial",
+    "pasosAcceso": [
+      "Revisa la información de ingreso en psiucv.cl o escribe a clinicapsicologica@pucv.cl.",
+      "Si buscas consejería psicológica breve en Valparaíso, consulta también el centro comunitario PUCV Social (pucvsocial.cl)."
+    ],
+    "audiencias": ["adultos", "jovenes", "familias"],
+    "notas": "En funcionamiento desde 1995 para la comunidad de la Región de Valparaíso, con atención realizada por estudiantes en práctica e internos de postítulo supervisados.",
+    "estado": "verificado",
+    "nivel": "B",
+    "fuente": {
+      "nombre": "PUCV · Escuela de Psicología / Clínica Psicológica",
+      "url": "https://www.psiucv.cl/",
+      "tipo": "institucional",
+      "consultadoEl": "2026-12-04"
+    },
+    "verificadoPor": "Equipo editorial orientame.cl",
+    "verificadoEl": "2026-12-04",
+    "proximaRevision": "2027-06-04"
+  },
+  {
+    "id": "clinica-capsi-uv",
+    "nombre": "CAPSI — Centro de Atención Psicológica (Universidad de Valparaíso)",
+    "tipo": "clinica-universitaria",
+    "region": "Valparaíso",
+    "regionSlug": "valparaiso",
+    "comuna": "Valparaíso",
+    "direccion": "Hontaneda 2653, Valparaíso",
+    "telefono": "+56 32 250 7387",
+    "telefonoMarcar": "+56322507387",
+    "web": "https://psicologia.uv.cl/",
+    "costo": "bajo",
+    "rangoPrecio": "Arancel diferenciado orientado a personas y familias de menores ingresos",
+    "requisitos": ["Consultar disponibilidad de cupos y modalidad de ingreso por teléfono"],
+    "canales": ["presencial", "telefono", "web"],
+    "modalidad": "presencial",
+    "pasosAcceso": [
+      "Llama al +56 32 250 7387 (o +56 32 250 7333) para consultar fechas de postulación y requisitos.",
+      "Pregunta también por programas interdisciplinarios vigentes junto a la Escuela de Medicina."
+    ],
+    "audiencias": ["adultos", "jovenes", "familias"],
+    "notas": "Centro de Atención Psicológica de la Escuela de Psicología de la Universidad de Valparaíso; atiende a niñas, niños, jóvenes, adultos, parejas y familias.",
+    "estado": "verificado",
+    "nivel": "B",
+    "fuente": {
+      "nombre": "Universidad de Valparaíso · Escuela de Psicología (CAPSI)",
+      "url": "https://psicologia.uv.cl/",
+      "tipo": "institucional",
+      "consultadoEl": "2026-12-04"
+    },
+    "verificadoPor": "Equipo editorial orientame.cl",
+    "verificadoEl": "2026-12-04",
+    "proximaRevision": "2027-06-04"
+  },
+  {
+    "id": "clinica-capsi-udec",
+    "nombre": "CAPSI — Centro de Atención Psicológica (Universidad de Concepción)",
+    "tipo": "clinica-universitaria",
+    "region": "Biobío",
+    "regionSlug": "biobio",
+    "comuna": "Concepción",
+    "direccion": "Departamento de Psicología, Universidad de Concepción, Concepción",
+    "telefono": "+56 41 220 4214",
+    "telefonoMarcar": "+56412204214",
+    "web": "https://psicologiaudec.cl/",
+    "costo": "bajo",
+    "rangoPrecio": "Arancel diferenciado calculado según situación socioeconómica del consultante",
+    "requisitos": ["Consultar apertura de cupos y evaluación socioeconómica al contactar"],
+    "canales": ["presencial", "telefono", "email", "web"],
+    "modalidad": "presencial",
+    "pasosAcceso": [
+      "Llama al +56 41 220 4214 o escribe a capsi@udec.cl para consultar disponibilidad de atención.",
+      "Pregunta por horarios, lista de espera y documentación para arancel diferenciado."
+    ],
+    "audiencias": ["adultos", "jovenes", "familias"],
+    "notas": "Centro de Atención Psicológica «Rogelio Benavente Aravena» del Departamento de Psicología UdeC, con atención para niñez, adolescencia, adultos y grupos en la Región del Biobío.",
+    "estado": "verificado",
+    "nivel": "B",
+    "fuente": {
+      "nombre": "Universidad de Concepción · Departamento de Psicología (CAPSI)",
+      "url": "https://psicologiaudec.cl/",
+      "tipo": "institucional",
+      "consultadoEl": "2026-12-04"
+    },
+    "verificadoPor": "Equipo editorial orientame.cl",
+    "verificadoEl": "2026-12-04",
+    "proximaRevision": "2027-06-04"
   },
   {
     "id": "deis-111609",

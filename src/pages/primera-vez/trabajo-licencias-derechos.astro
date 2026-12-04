@@ -1,0 +1,267 @@
+---
+import Base from '@layouts/Base.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import BloqueSiguientePaso from '@components/BloqueSiguientePaso.astro';
+import SourceList from '@components/SourceList.astro';
+import Notice from '@components/Notice.astro';
+
+import { resolverFuentes } from '@/data/fuentes';
+
+const fuentes = resolverFuentes([
+  'bcn-ley-21331',
+  'bcn-ley-20584',
+  'bcn-ley-21643-karin',
+  'suseso-portal',
+  'dt-portal',
+  'superdesalud-portal',
+]).map((f) => ({
+  name: `${f.titulo} (${f.organizacion})`,
+  url: f.url,
+  note: `consultada el ${f.consultadoEl}`,
+}));
+---
+
+<Base
+  title="Salud mental, trabajo, licencias médicas y derechos en Chile"
+  description="Cómo funcionan las licencias psiquiátricas, la confidencialidad ante el empleador, las mutualidades, la Ley Karin y tus derechos legales en salud mental en Chile."
+>
+  <div class="reading-shell">
+    <Breadcrumbs
+      items={[
+        { label: 'Inicio', href: '/' },
+        { label: 'Primera vez', href: '/primera-vez' },
+        { label: 'Trabajo, licencias y derechos' },
+      ]}
+    />
+  </div>
+
+  <article
+    class="reading-shell articulo-guia"
+    data-pagefind-body
+    data-pagefind-filter="seccion:Primera vez"
+  >
+    <header class="guia-encabezado">
+      <p class="eyebrow">Derechos y ámbito laboral</p>
+      <h1 data-pagefind-meta="title">Trabajo, licencias médicas y derechos en salud mental</h1>
+      <p class="lede">
+        Muchas personas postergamos pedir ayuda por miedo a que se enteren en el trabajo, a perder
+        el empleo o a no saber cómo funciona una licencia médica. En Chile existen leyes concretas
+        que resguardan tu privacidad, tu salud laboral y tu trato como paciente.
+      </p>
+    </header>
+
+    <div class="guia-cuerpo">
+      <section>
+        <h2>1. Licencias médicas psiquiátricas: lo esencial</h2>
+        <p>
+          Una licencia médica por salud mental tiene el mismo respaldo legal que cualquier licencia
+          por una enfermedad física. No es un favor del empleador ni un motivo válido de
+          discriminación.
+        </p>
+        <ul>
+          <li>
+            <strong>Quién puede emitirla:</strong> en Chile, las licencias médicas solo pueden ser emitidas
+            por un <strong>médico cirujano</strong> (por ejemplo, médico general en un CESFAM o consulta)
+            o un <strong>médico psiquiatra</strong>. Los psicólogos no emiten licencias médicas,
+            aunque su informe clínico suele ser muy útil como respaldo para la evaluación médica.
+          </li>
+          <li>
+            <strong>Tu empleador no ve tu diagnóstico:</strong> por ley, el diagnóstico es un dato sensible
+            y reservado. El empleador recibe la notificación de los días de reposo autorizados, pero no
+            tiene derecho a conocer el diagnóstico ni a exigir tu ficha clínica.
+          </li>
+          <li>
+            <strong>Cumplimiento de reposo:</strong> durante una licencia debes respetar el reposo indicado.
+            La jurisprudencia de la
+            <a href="https://www.suseso.gob.cl/" rel="external noopener noreferrer">SUSESO</a> ha aclarado
+            que, en licencias psiquiátricas, salir de casa o realizar actividades recreativas no constituye
+            automáticamente incumplimiento si responde a indicaciones terapéuticas o no interfiere con
+            tu recuperación (se evalúa caso a caso; conviene conversar con tu médico qué actividades son
+            parte del tratamiento).
+          </li>
+        </ul>
+
+        <Notice title="¿Qué hacer si rechazan o reducen tu licencia médica?">
+          <p>
+            Si tu Isapre o COMPIN rechaza o acorta una licencia, puedes presentar un
+            <strong>recurso de reposición o reclamo</strong> adjuntando un informe médico detallado (evolución,
+            tratamiento, medicamentos o respaldo de psicoterapia). Si el rechazo se mantiene, puedes apelar
+            en línea ante la
+            <a href="https://www.suseso.gob.cl/" rel="external noopener noreferrer">SUSESO</a>.
+          </p>
+        </Notice>
+      </section>
+
+      <section>
+        <h2>2. Estrés laboral y mutualidades: origen común vs. enfermedad profesional</h2>
+        <p>
+          Cuando tu malestar está directamente provocado por las condiciones de tu trabajo (carga
+          desmedida, hostigamiento, eventos traumáticos laborales o violencia en el puesto), existen
+          dos caminos administrativos distintos:
+        </p>
+        <ul>
+          <li>
+            <strong>Enfermedad común (Fonasa o Isapre):</strong> te atiendes en tu red habitual (CESFAM,
+            bono MLE o Isapre) y las licencias se tramitan por COMPIN o Isapre.
+          </li>
+          <li>
+            <strong
+              >Enfermedad profesional (Mutualidad: ACHS, Mutual de Seguridad, IST o ISL):</strong
+            >
+            puedes acudir directamente a la mutualidad a la que está adherido tu empleador y solicitar
+            una evaluación por presunta patología de salud mental de origen laboral. La mutualidad realiza
+            evaluación clínica y un <strong>estudio de puesto de trabajo</strong>.
+          </li>
+        </ul>
+        <p>
+          Si se califica que el origen es laboral, la mutualidad cubre el
+          <strong>100% de las atenciones, medicamentos y subsidios por reposo</strong>, además de
+          indicar medidas de corrección al empleador. Si dictamina origen común, te deriva al
+          sistema común (Fonasa/Isapre) y puedes reclamar esa calificación ante la SUSESO si no
+          estás de acuerdo.
+        </p>
+      </section>
+
+      <section>
+        <h2>3. Acoso laboral, sexual o violencia en el trabajo (Ley Karin)</h2>
+        <p>
+          La <strong>Ley N° 21.643 (Ley Karin)</strong> refuerza la protección frente al acoso laboral,
+          el acoso sexual y la violencia en el trabajo ejercida por jefaturas, pares o terceros (como
+          clientes o usuarios).
+        </p>
+        <ul>
+          <li>
+            <strong>No exige reiteración para denunciar:</strong> un solo acto grave de acoso laboral
+            o violencia puede ser denunciado e investigado.
+          </li>
+          <li>
+            <strong>Protocolo y medidas de resguardo obligatorios:</strong> toda empresa y organismo público
+            debe tener un protocolo preventivo, canales seguros de denuncia y medidas de resguardo inmediatas
+            (como separación de espacios físicos, redistribución de turnos o atención psicológica temprana
+            a través de la mutualidad).
+          </li>
+          <li>
+            <strong>Dónde denunciar:</strong> puedes denunciar por los canales internos de tu empleador
+            o directamente ante la
+            <a href="https://www.dt.gob.cl/" rel="external noopener noreferrer"
+              >Dirección del Trabajo (DT)</a
+            >.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. Tus derechos al atenderte en salud mental</h2>
+        <p>
+          Dos leyes chilenas resguardan tu relación con cualquier profesional, consultorio, clínica
+          u hospital (público o privado):
+        </p>
+        <ul>
+          <li>
+            <strong>Ley N° 21.331 (Derechos en Salud Mental):</strong> garantiza trato digno y no discriminación,
+            el derecho a recibir información comprensible sobre tu diagnóstico y alternativas de tratamiento,
+            el <strong>consentimiento libre e informado</strong>, y establece que la hospitalización
+            psiquiátrica es una medida estrictamente excepcional, transitoria y regulada.
+          </li>
+          <li>
+            <strong>Ley N° 20.584 (Derechos y Deberes en Salud):</strong> protege la confidencialidad
+            de tu ficha clínica (puedes pedir copia de ella), tu derecho a recibir información clara y
+            a presentar reclamos formales en la OIRS del establecimiento o ante la
+            <a href="https://www.superdesalud.gob.cl/" rel="external noopener noreferrer"
+              >Superintendencia de Salud</a
+            >.
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <BloqueSiguientePaso
+      titulo="¿Quieres revisar cuánto cuesta cada vía de atención?"
+      descripcion="Fonasa Copago Cero, garantías GES en salud mental, bonos MLE y opciones de bajo costo."
+      accionPrincipal={{
+        texto: 'Ver guía de costos en Chile',
+        href: '/primera-vez/cuanto-cuesta',
+        tipo: 'recorrido',
+        aclaracion: 'Detalle práctico de red pública, GES, bonos y clínicas universitarias.',
+      }}
+      pasoMenorCompromiso={{
+        texto: 'Buscar un lugar donde consultar',
+        href: '/donde',
+        descripcion: 'Líneas y chats gratuitos, fundaciones, clínicas universitarias y CESFAM.',
+      }}
+    />
+
+    <footer class="guia-fuentes">
+      <SourceList sources={fuentes} />
+    </footer>
+  </article>
+</Base>
+
+<style>
+  .articulo-guia {
+    margin-block: var(--space-8) var(--space-16);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .guia-encabezado {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .eyebrow {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-green-700);
+    margin: 0;
+  }
+
+  h1 {
+    line-height: 1.2;
+    color: var(--color-ink-900);
+    margin: 0;
+  }
+
+  .lede {
+    font-size: var(--text-lg);
+    line-height: 1.6;
+    color: var(--color-ink-600);
+    margin: 0;
+  }
+
+  .guia-cuerpo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    font-size: var(--text-base);
+    line-height: 1.7;
+    color: var(--color-ink-900);
+  }
+
+  .guia-cuerpo h2 {
+    font-size: var(--text-xl);
+    line-height: 1.3;
+    color: var(--color-ink-900);
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-3);
+  }
+
+  .guia-cuerpo p {
+    margin: 0 0 var(--space-4);
+  }
+
+  .guia-cuerpo ul {
+    margin: 0 0 var(--space-4);
+    padding-left: 1.5rem;
+  }
+
+  .guia-cuerpo li + li {
+    margin-top: var(--space-2);
+  }
+</style>

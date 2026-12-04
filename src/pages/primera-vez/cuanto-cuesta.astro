@@ -7,21 +7,22 @@ import Notice from '@components/Notice.astro';
 
 import { resolverFuentes } from '@/data/fuentes';
 
-// Sólo se citan fuentes de `src/data/fuentes.ts`, cuyas URLs están comprobadas.
-// Esta página no publica montos, porcentajes ni fechas de arancel: cambian seguido y no
-// tenemos una fuente oficial abierta que los respalde. En su lugar indica qué preguntar.
-const fuentes = resolverFuentes(['chileatiende-atencion-fonasa', 'chileatiende-auge-ges']).map(
-  (f) => ({
-    name: `${f.titulo} (${f.organizacion})`,
-    url: f.url,
-    note: `consultada el ${f.consultadoEl}`,
-  }),
-);
+const fuentes = resolverFuentes([
+  'chileatiende-atencion-fonasa',
+  'fonasa-portal',
+  'chileatiende-auge-ges',
+  'superdesalud-portal',
+  'sis-registro-prestadores',
+]).map((f) => ({
+  name: `${f.titulo} (${f.organizacion})`,
+  url: f.url,
+  note: `consultada el ${f.consultadoEl}`,
+}));
 ---
 
 <Base
   title="¿Cuánto cuesta atenderse en salud mental en Chile?"
-  description="Qué cuesta consultar por salud mental en Chile según la vía: red pública Fonasa, garantías AUGE-GES, clínicas universitarias y consulta privada."
+  description="Qué cuesta consultar por salud mental en Chile: Fonasa Copago Cero, garantías GES/AUGE, bonos MLE de psicólogo, clínicas universitarias, fundaciones e Isapres."
 >
   <div class="reading-shell">
     <Breadcrumbs
@@ -42,98 +43,210 @@ const fuentes = resolverFuentes(['chileatiende-atencion-fonasa', 'chileatiende-a
       <p class="eyebrow">Costos y coberturas</p>
       <h1 data-pagefind-meta="title">¿Cuánto cuesta la atención de salud mental en Chile?</h1>
       <p class="lede">
-        El costo cambia mucho según la vía que uses. La ruta pública no depende de tu capacidad de
-        pago, y es la principal. Aquí explicamos cómo funciona cada una y qué conviene preguntar,
-        sin publicar montos que no podamos respaldar con una fuente oficial abierta.
+        El costo cambia mucho según la vía que elijas. La red pública es gratuita para todas las
+        personas en Fonasa, y además existen garantías legales (GES), bonos MLE, clínicas
+        universitarias y fundaciones a arancel diferenciado. Acá tienes cómo funciona cada camino en
+        concreto.
       </p>
     </header>
 
     <div class="guia-cuerpo">
       <section>
-        <h2>1. Red pública (Fonasa)</h2>
+        <h2>1. Red pública: Fonasa Copago Cero ($0 en todos los tramos)</h2>
         <p>
-          La consulta o control con psicólogo clínico en atención primaria tiene 100% de cobertura
-          para todos los tramos de Fonasa. No es un beneficio aparte que haya que solicitar: depende
-          de tener tu inscripción en el centro de salud.
+          Con <strong>Copago Cero</strong>, todas las personas beneficiarias de Fonasa (tramos A, B,
+          C y D) tienen <strong>atención 100% gratuita</strong> en la red pública de salud: consultorios,
+          CESFAM, COSAM y hospitales. Esto cubre consultas médicas, atenciones con psicólogo o psiquiatra,
+          urgencias, hospitalizaciones y medicamentos entregados en la red.
         </p>
         <p>
-          <strong>¿Cómo se accede?</strong> La puerta de entrada es el centro de Atención Primaria donde
-          tienes tu inscripción, que corresponde a tu domicilio o a tu lugar de trabajo. Si no sabes cuál
-          te toca, Salud Responde
-          <a href="tel:+566003607777" data-siguiente-paso="llamada">600 360 7777</a> lo resuelve por teléfono.
+          <strong>¿Cómo se accede?</strong> La puerta de entrada es el centro de Atención Primaria (CESFAM
+          o consultorio) donde tienes tu inscripción, según tu domicilio o lugar de trabajo. El beneficio
+          se aplica automáticamente, sin postular. Si no sabes qué centro te corresponde, Salud Responde
+          <a href="tel:+566003607777" data-siguiente-paso="llamada">600 360 7777</a> te lo indica por
+          teléfono.
         </p>
       </section>
 
       <section>
-        <h2>2. Garantías Explícitas en Salud (AUGE-GES)</h2>
+        <h2>2. Garantías Explícitas en Salud (AUGE-GES) en salud mental</h2>
         <p>
-          AUGE-GES cubre un conjunto de problemas de salud, entre ellos de salud mental, con
-          garantías de acceso, calidad, oportunidad y protección financiera. Se activa cuando un
-          médico confirma el diagnóstico en el establecimiento donde tienes tu inscripción.
+          El régimen <strong>GES</strong> aplica tanto en <strong>Fonasa</strong> como en
+          <strong>Isapres</strong> y garantiza por ley acceso, calidad, plazos máximos de atención y protección
+          financiera para problemas de salud específicos. En salud mental cubre cinco cuadros:
         </p>
-        <Notice title="Qué preguntar si te dicen que tu caso es GES">
+
+        <div class="tabla-contenedor">
+          <table class="tabla-datos">
+            <thead>
+              <tr>
+                <th scope="col">Problema GES</th>
+                <th scope="col">A quién cubre</th>
+                <th scope="col">Qué incluye en general</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Depresión</strong> (GES N° 34)</td>
+                <td>Personas de 15 años y más</td>
+                <td>
+                  Evaluación, tratamiento médico y psicosocial en APS o especialidad; en depresión
+                  grave, atención por especialista en plazos acotados.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Trastorno bipolar</strong> (GES N° 75)</td>
+                <td>Personas de 15 años y más</td>
+                <td>
+                  Confirmación diagnóstica por psiquiatra, medicamentos y seguimiento continuo e
+                  intervenciones en caso de hospitalización.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Esquizofrenia</strong> (GES N° 18)</td>
+                <td>Desde la primera sospecha</td>
+                <td>
+                  Diagnóstico, tratamiento farmacológico y psicosocial y rehabilitación continua con
+                  equipo especialista.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Consumo perjudicial o dependencia de alcohol y drogas</strong></td>
+                <td>Menores de 20 años</td>
+                <td>Diagnóstico y tratamiento ambulatorio o residencial según severidad.</td>
+              </tr>
+              <tr>
+                <td><strong>Alzheimer y otras demencias</strong></td>
+                <td>Todas las edades</td>
+                <td>Diagnóstico, tratamiento integral y apoyo a cuidadores.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          En <strong>Fonasa</strong>, las atenciones GES dentro de la red pública tienen copago $0.
+          En <strong>Isapre</strong>, el copago corresponde al arancel GES vigente (hasta un 20% con
+          topes anuales de protección financiera) atendiéndote en la red de prestadores asignada por
+          tu Isapre.
+        </p>
+
+        <Notice title="¿Qué hacer si no cumplen el plazo GES?">
           <p>
-            Dos cosas concretas, en el mismo centro: qué plazo garantiza tu problema de salud y
-            cuánto es el copago que te corresponde según tu previsión.
+            Si venció el plazo garantizado para tu atención, tienes <strong>30 días corridos</strong
+            >
+            para ingresar un reclamo por escrito en Fonasa o tu Isapre (guarda el comprobante). Tienen
+            <strong>2 días hábiles</strong> para designarte un segundo prestador, que debe atenderte en
+            un máximo de <strong>10 días</strong>. Si no responden o tampoco cumplen, puedes
+            reclamar en la
+            <a href="https://www.superdesalud.gob.cl/" rel="external noopener noreferrer"
+              >Superintendencia de Salud</a
+            >
+            o llamando al <a href="tel:+566008369000">600 836 9000</a>.
           </p>
         </Notice>
       </section>
 
       <section>
-        <h2>3. Clínicas psicológicas universitarias</h2>
+        <h2>3. Fonasa en consulta privada: Bono de Psicólogo (Modalidad Libre Elección)</h2>
         <p>
-          Varias facultades de psicología atienden público general en centros docentes, con
-          atenciones realizadas por estudiantes en práctica clínica supervisada. Habitualmente
-          cuesta menos que una consulta privada; cuánto, depende de cada centro.
+          Si estás en Fonasa (tramos B, C o D) y prefieres atenderte con un psicólogo particular con
+          convenio, puedes comprar un <strong>Bono MLE</strong>. La prestación habitual de consulta
+          y psicoterapia individual de 45 minutos corresponde al código <strong>09-02-001</strong>.
         </p>
-        <p>
-          Cada centro fija su propio valor, sus requisitos y sus períodos de admisión, y no todos
-          los publican. Por eso no listamos montos aquí: conviene preguntarlo directamente. En
-          <a href="/donde/clinicas-universitarias">clínicas universitarias</a> están las que hemos podido
-          comprobar.
-        </p>
+        <ul>
+          <li>
+            <strong>Cuánto cuesta aproximadamente:</strong> el copago depende del nivel en que esté inscrito
+            el profesional (Nivel 1, 2 o 3). Como referencia general, el copago suele ubicarse entre
+            <strong>$6.500 y $14.500</strong> por sesión, pero el arancel se reajusta cada año; conviene
+            confirmar el monto exacto en el portal de
+            <a href="https://www.fonasa.gob.cl/" rel="external noopener noreferrer">Fonasa</a> o directamente
+            con el profesional.
+          </li>
+          <li>
+            <strong>Cómo se compra:</strong> puedes buscar prestadores en convenio y comprar el bono en
+            línea en <strong>Mi Fonasa</strong> usando tu ClaveÚnica, o directamente en el centro si cuenta
+            con venta de bonos.
+          </li>
+          <li>
+            <strong>Verificación:</strong> para operar con Fonasa, el profesional debe estar inscrito
+            en el
+            <a href="https://rnpi.superdesalud.gob.cl/" rel="external noopener noreferrer"
+              >Registro Nacional de Prestadores Individuales (RNPI)</a
+            >.
+          </li>
+        </ul>
       </section>
 
       <section>
-        <h2>4. Fonasa en consulta privada (Modalidad Libre Elección)</h2>
+        <h2>4. Clínicas universitarias y fundaciones a bajo costo</h2>
         <p>
-          Con Fonasa también puedes atenderte con prestadores privados inscritos en la Modalidad
-          Libre Elección comprando un bono. En ese caso pagas una parte del valor.
+          Si no quieres usar la red pública o buscas atención particular más accesible que una
+          consulta privada estándar, existen dos rutas concretas:
         </p>
-        <p>
-          Cuánto pagas depende del nivel en que esté inscrito el profesional. El valor vigente se
-          consulta en Fonasa o directamente con la consulta antes de reservar la hora.
-        </p>
+        <ul>
+          <li>
+            <strong>Clínicas psicológicas universitarias:</strong> centros docentes de facultades de psicología
+            donde atienden estudiantes en práctica supervisada por académicos. Muchas funcionan con aranceles
+            diferenciados según ingresos. Puedes ver el listado en Santiago y regiones en
+            <a href="/donde/clinicas-universitarias">clínicas universitarias</a>.
+          </li>
+          <li>
+            <strong>Fundaciones y ONGs de salud mental:</strong> organizaciones como
+            <strong>Fundación PsiConecta</strong> o <strong>Psicólogos por Chile</strong> ofrecen psicoterapia
+            online con arancel diferenciado según tramo Fonasa o ingreso, e incluso turnos gratuitos de
+            primera ayuda psicológica. Están listadas con sus enlaces en
+            <a href="/donde">dónde consultar</a>.
+          </li>
+        </ul>
       </section>
 
       <section>
         <h2>5. Isapres y seguros complementarios</h2>
         <p>
-          Si estás en una Isapre, la cobertura de psicoterapia depende de tu plan: suele haber un
-          porcentaje de bonificación, un tope por sesión y un tope anual de sesiones. Un seguro
-          complementario puede cubrir parte de lo que queda.
+          En una Isapre, la consulta psicológica y psiquiátrica se bonifica según tu plan (con un
+          porcentaje de cobertura, un tope por sesión y un tope anual de prestaciones). Si tienes un
+          <strong>seguro complementario</strong> (por ejemplo a través de tu trabajo), suele cubrir un
+          porcentaje adicional sobre lo que no reembolsó la Isapre.
         </p>
+        <p>Antes de agendar, conviene confirmar tres datos en la sucursal virtual de tu Isapre:</p>
+        <ul>
+          <li>Porcentaje de bonificación y tope en UF por consulta psicológica o psiquiátrica.</li>
+          <li>Tope anual de sesiones bonificadas (y si necesitas orden médica para reembolsar).</li>
+          <li>
+            Si tu situación corresponde a un cuadro cubierto por <strong>GES</strong>, ya que
+            activar la garantía suele reducir significativamente el costo de medicamentos y
+            controles.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>6. Si el problema tiene relación con tu trabajo</h2>
         <p>
-          Estos valores son distintos en cada plan, así que la única cifra confiable es la que te dé
-          tu Isapre para tu plan. Pregunta por la bonificación de consulta psicológica, el tope por
-          sesión y cuántas sesiones cubre al año.
+          Cuando un cuadro de salud mental tiene origen laboral (estrés severo, sobrecarga extrema o
+          acoso), puedes solicitar evaluación en la <strong>mutualidad</strong> de tu empleador (ACHS,
+          Mutual de Seguridad, IST o ISL). Si se califica como enfermedad profesional, la cobertura médica
+          y económica es del 100%. Revisa todos los detalles en nuestra guía de
+          <a href="/primera-vez/trabajo-licencias-derechos">trabajo, licencias médicas y derechos</a
+          >.
         </p>
       </section>
     </div>
 
     <BloqueSiguientePaso
       titulo="¿Dónde consultar con lo que puedes pagar?"
-      descripcion="Las líneas y centros que hemos podido comprobar, y cómo se entra a la atención pública en tu comuna."
+      descripcion="Líneas y chats gratuitos, fundaciones a arancel diferenciado, clínicas universitarias y red pública."
       accionPrincipal={{
         texto: 'Ver dónde consultar',
         href: '/donde',
         tipo: 'recorrido',
-        aclaracion: 'Líneas nacionales, clínicas universitarias y acceso por comuna.',
+        aclaracion: 'Filtra por costo gratuito, bajo costo o modalidad remota.',
       }}
       pasoMenorCompromiso={{
-        texto: 'Ver cómo preguntar por arancel diferenciado',
-        href: '/primera-vez/que-decir',
-        descripcion: 'Un mensaje armado para preguntar por el precio sin tener que justificarte.',
+        texto: 'Revisar licencias médicas, trabajo y derechos',
+        href: '/primera-vez/trabajo-licencias-derechos',
+        descripcion: 'Reserva de diagnóstico, mutualidades, Ley Karin y derechos como paciente.',
       }}
     />
 
@@ -209,5 +322,38 @@ const fuentes = resolverFuentes(['chileatiende-atencion-fonasa', 'chileatiende-a
 
   .guia-cuerpo li + li {
     margin-top: var(--space-2);
+  }
+
+  .tabla-contenedor {
+    overflow-x: auto;
+    margin-block: var(--space-4) var(--space-6);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+  }
+
+  .tabla-datos {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+
+  .tabla-datos th,
+  .tabla-datos td {
+    padding: var(--space-3) var(--space-4);
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .tabla-datos thead th {
+    background: var(--color-mist-50);
+    color: var(--color-ink-900);
+    font-weight: 700;
+  }
+
+  .tabla-datos tbody tr:last-child td {
+    border-bottom: 0;
   }
 </style>

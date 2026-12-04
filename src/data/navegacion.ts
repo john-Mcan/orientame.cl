@@ -121,6 +121,11 @@ export const SECCIONES: readonly SeccionNavegacion[] = [
         etiqueta: 'Cómo elegir profesional',
         detalle: 'Psicología y psiquiatría, y cómo verificar el registro oficial.',
       },
+      {
+        href: '/primera-vez/trabajo-licencias-derechos',
+        etiqueta: 'Trabajo, licencias y derechos',
+        detalle: 'Licencias médicas, mutualidades, Ley Karin y derechos en salud mental.',
+      },
     ],
   },
   {

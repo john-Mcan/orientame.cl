@@ -5,22 +5,32 @@ import EditorialStatus from '@components/EditorialStatus.astro';
 import Notice from '@components/Notice.astro';
 import SourceList from '@components/SourceList.astro';
 import Base from '@layouts/Base.astro';
+import { resolverFuentes } from '@/data/fuentes';
+
+const fuentesRegistro = resolverFuentes([
+  'minsal-linea-4141',
+  'chileatiende-salud-responde',
+  'senda-fono-1412',
+  'sernameg-portal',
+  'injuv-hablemos-de-todo',
+  'senama-portal',
+]).map((f) => ({
+  name: `${f.titulo} (${f.organizacion})`,
+  url: f.url,
+  note: `consulta realizada el ${f.consultadoEl}`,
+}));
 
 const sources = [
-  {
-    name: 'Línea de atención *4141 — Ministerio de Salud',
-    url: 'https://www.minsal.cl/linea-de-atencion-4141-no-estas-solo-no-estas-sola/',
-    note: 'consulta realizada el 31 de agosto de 2026',
-  },
-  {
-    name: 'Salud Responde — ChileAtiende',
-    url: 'https://www.chileatiende.gob.cl/fichas/2467-salud-responde',
-    note: 'consulta realizada el 31 de agosto de 2026',
-  },
+  ...fuentesRegistro,
   {
     name: 'Preguntas frecuentes — SAMU Metropolitano',
     url: 'https://www.samu.cl/preguntas-frecuentes/',
     note: 'consulta realizada el 31 de agosto de 2026',
+  },
+  {
+    name: 'Fundación Para la Confianza — Línea Libre 1515',
+    url: 'https://www.linealibre.cl/',
+    note: 'consulta realizada el 4 de diciembre de 2026',
   },
 ];
 ---
@@ -103,6 +113,45 @@ const sources = [
         llamas al 131, indica qué ocurre y entrega la dirección y referencias del lugar.
       </p>
     </Notice>
+
+    <section class="otros-canales" aria-labelledby="otros-canales-titulo">
+      <h2 id="otros-canales-titulo">Otros canales gratuitos y especializados en Chile</h2>
+      <p>
+        Si buscas apoyo por chat o una línea dedicada a una situación específica, estos servicios
+        son gratuitos y confidenciales:
+      </p>
+      <ul class="lista-canales">
+        <li>
+          <strong>Violencia de género (SernamEG):</strong> llama al
+          <a href="tel:1455">1455</a> (gratis, incluso sin saldo) o escribe al WhatsApp Mujer
+          <strong>+56 9 9700 7000</strong>.
+        </li>
+        <li>
+          <strong>Niñas, niños y adolescentes (Línea Libre):</strong> llama al
+          <a href="tel:1515">1515</a> o escribe por chat en
+          <a href="https://www.linealibre.cl/" rel="external noopener noreferrer">linealibre.cl</a>.
+        </li>
+        <li>
+          <strong>Jóvenes de 15 a 29 años por chat (INJUV — Hablemos de Todo):</strong> orientación psicológica
+          gratuita por texto en
+          <a href="https://www.injuv.gob.cl/hablemosdetodo" rel="external noopener noreferrer"
+            >injuv.gob.cl/hablemosdetodo</a
+          >.
+        </li>
+        <li>
+          <strong>Consumo de drogas o alcohol (SENDA):</strong> llama al
+          <a href="tel:1412">1412</a>.
+        </li>
+        <li>
+          <strong>Personas mayores (SENAMA — Fono Mayor):</strong> llama al
+          <a href="tel:+56800400035">800 400 035</a>.
+        </li>
+      </ul>
+      <p>
+        Puedes revisar más líneas, chats, fundaciones y centros por comuna en el
+        <a href="/donde">directorio completo de atención en Chile</a>.
+      </p>
+    </section>
 
     <section class="outside" aria-labelledby="fuera-chile">
       <h2 id="fuera-chile">Si estás fuera de Chile</h2>
@@ -199,6 +248,26 @@ const sources = [
   .outside {
     padding-block: var(--space-6);
     border-top: 1px solid var(--color-line);
+  }
+
+  .otros-canales {
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .otros-canales p {
+    margin-top: var(--space-3);
+    color: var(--color-ink-600);
+  }
+
+  .lista-canales {
+    margin: var(--space-4) 0 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    color: var(--color-ink-900);
+    line-height: 1.6;
   }
 
   .outside p,

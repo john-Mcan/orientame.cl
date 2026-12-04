@@ -4,16 +4,13 @@ import Breadcrumbs from '@components/Breadcrumbs.astro';
 import BloqueSiguientePaso from '@components/BloqueSiguientePaso.astro';
 import SourceList from '@components/SourceList.astro';
 import Notice from '@components/Notice.astro';
+import { resolverFuentes } from '@/data/fuentes';
 
-// La cita al Código de Ética del Colegio de Psicólogos se retiró en la auditoría de fase 3:
-// el dominio no responde y no fue posible comprobar que respaldara lo afirmado.
-const fuentes = [
-  {
-    name: 'Ley Chile · Biblioteca del Congreso Nacional',
-    url: 'https://www.bcn.cl/leychile/navegar?idNorma=1039348',
-    note: 'Texto oficial de la ley que regula los derechos y deberes de las personas en su atención de salud.',
-  },
-];
+const fuentes = resolverFuentes(['bcn-ley-20584', 'bcn-ley-21331']).map((f) => ({
+  name: `${f.titulo} (${f.organizacion})`,
+  url: f.url,
+  note: `consultada el ${f.consultadoEl}`,
+}));
 ---
 
 <Base
