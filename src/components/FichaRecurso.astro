@@ -11,8 +11,9 @@ const { recurso } = Astro.props;
 const tipoEtiquetas: Record<string, string> = {
   cesfam: 'CESFAM · Atención primaria',
   cecosf: 'CECOSF · Centro comunitario',
-  cosam: 'COSAM · Nivel secundario',
-  hospital: 'Hospital',
+  cosam: 'COSAM · Salud mental comunitaria',
+  hospital: 'Hospital público',
+  psr: 'Posta de Salud Rural (PSR)',
   'clinica-universitaria': 'Clínica universitaria',
   ong: 'Organización comunitaria / ONG',
   linea: 'Línea de orientación / crisis',
@@ -63,9 +64,9 @@ const modalidadEtiquetas: Record<string, string> = {
 
   <div class="ficha-resumen">
     {recurso.direccion && <p class="ficha-direccion">{recurso.direccion}</p>}
-    {
-      recurso.telefono && (
-        <p>
+    <div class="ficha-acciones">
+      {
+        recurso.telefono && (
           <a
             href={`tel:${recurso.telefonoMarcar ?? recurso.telefono.replace(/\s+/g, '')}`}
             class="enlace-telefono"
@@ -73,12 +74,10 @@ const modalidadEtiquetas: Record<string, string> = {
           >
             Llamar al {recurso.telefono}
           </a>
-        </p>
-      )
-    }
-    {
-      !recurso.telefono && recurso.web && (
-        <p>
+        )
+      }
+      {
+        !recurso.telefono && recurso.web && (
           <a
             href={recurso.web}
             class="enlace-telefono"
@@ -88,9 +87,22 @@ const modalidadEtiquetas: Record<string, string> = {
             Abrir canal oficial en línea
             <span class="sr-only"> (enlace externo)</span>
           </a>
-        </p>
-      )
-    }
+        )
+      }
+      {
+        recurso.lat !== undefined && recurso.lon !== undefined && (
+          <a
+            href={`https://www.openstreetmap.org/?mlat=${recurso.lat}&mlon=${recurso.lon}#map=16/${recurso.lat}/${recurso.lon}`}
+            class="enlace-mapa"
+            rel="external noopener noreferrer"
+            referrerpolicy="no-referrer"
+          >
+            Ver ubicación en mapa
+            <span class="sr-only"> (enlace externo)</span>
+          </a>
+        )
+      }
+    </div>
   </div>
 
   <details class="ficha-detalle">
@@ -259,6 +271,18 @@ const modalidadEtiquetas: Record<string, string> = {
 
   .ficha-direccion {
     color: var(--color-ink-600);
+  }
+
+  .ficha-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    align-items: center;
+  }
+
+  .enlace-mapa {
+    color: var(--color-ink-600);
+    font-weight: 600;
   }
 
   .ficha-detalle > summary {

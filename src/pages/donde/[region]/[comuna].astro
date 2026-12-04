@@ -6,24 +6,27 @@ import Notice from '@components/Notice.astro';
 import FichaRecurso from '@components/FichaRecurso.astro';
 import BloqueSiguientePaso from '@components/BloqueSiguientePaso.astro';
 import SourceList from '@components/SourceList.astro';
-import { COMUNAS_PILOTO, getRecursosPorComuna, type ComunaPiloto } from '@/lib/resources';
+import { COMUNAS, getRecursosPorComuna, type ComunaDirectorio } from '@/lib/resources';
 import { resolverFuentes } from '@/data/fuentes';
 
-const fuentesAcceso = resolverFuentes(['chileatiende-atencion-fonasa']).map((f) => ({
+const fuentesAcceso = resolverFuentes([
+  'chileatiende-atencion-fonasa',
+  'deis-registro-establecimientos',
+]).map((f) => ({
   name: `${f.titulo} (${f.organizacion})`,
   url: f.url,
   note: `consultada el ${f.consultadoEl}`,
 }));
 
 export function getStaticPaths() {
-  return COMUNAS_PILOTO.map((c) => ({
+  return COMUNAS.map((c) => ({
     params: { region: c.regionSlug, comuna: c.slug },
     props: { comunaInfo: c },
   }));
 }
 
 interface Props {
-  comunaInfo: ComunaPiloto;
+  comunaInfo: ComunaDirectorio;
 }
 
 const { comunaInfo } = Astro.props;
@@ -31,8 +34,8 @@ const recursosComuna = getRecursosPorComuna(comunaInfo.regionSlug, comunaInfo.sl
 ---
 
 <Base
-  title={`Salud mental en ${comunaInfo.nombre}`}
-  description={`Cómo se accede a la atención de salud mental pública si vives o trabajas en ${comunaInfo.nombre} (${comunaInfo.region}): por dónde se entra, qué cubre Fonasa y a quién preguntar.`}
+  title={`Salud mental en ${comunaInfo.nombre} (${comunaInfo.region})`}
+  description={`Centros públicos de salud mental y atención primaria vigentes en ${comunaInfo.nombre}, Región ${comunaInfo.region} (${comunaInfo.resumen}), y cómo acceder gratis con Fonasa.`}
 >
   <div class="reading-shell" data-pagefind-body data-pagefind-filter="seccion:Dónde consultar">
     <Breadcrumbs
@@ -45,24 +48,23 @@ const recursosComuna = getRecursosPorComuna(comunaInfo.regionSlug, comunaInfo.sl
 
     <EncabezadoSeccion
       indexable
-      eyebrow="Red de salud comunal"
+      eyebrow={`Red de salud · ${comunaInfo.region}`}
       titulo={`Salud mental en ${comunaInfo.nombre}`}
-      descripcion={`${comunaInfo.descripcion} Aquí explicamos por dónde se entra a la atención de salud mental si vives o trabajas en la comuna, y qué hemos podido confirmar hasta ahora.`}
-      descripcionMovil={`Por dónde se entra a la atención de salud mental si vives o trabajas en ${comunaInfo.nombre}.`}
+      descripcion={`Establecimientos vigentes en ${comunaInfo.nombre} según el registro oficial DEIS/MINSAL (${comunaInfo.resumen}), más centros docentes si existen en la comuna.`}
+      descripcionMovil={`Centros vigentes en ${comunaInfo.nombre} (${comunaInfo.resumen}) y cómo acceder con Fonasa.`}
     />
 
     <div class="aviso-inscripcion">
-      <Notice title="Cómo funciona la atención pública en la comuna">
+      <Notice title="Cómo funciona la atención pública en tu comuna">
         <p>
-          La puerta de entrada a la red pública es el centro de Atención Primaria donde tienes tu
-          inscripción, que corresponde a tu domicilio o a tu lugar de trabajo. La consulta o control
-          con psicólogo clínico en ese nivel tiene 100% de cobertura para todos los tramos de
-          Fonasa.
+          La puerta de entrada es el centro de Atención Primaria (CESFAM, consultorio o posta) donde
+          tienes tu inscripción, según tu domicilio o lugar de trabajo. Con
+          <strong>Fonasa Copago Cero</strong>, la atención en toda la red pública es 100% gratuita
+          para todos los tramos (A, B, C y D).
         </p>
         <p>
-          Para saber qué centro te corresponde, su dirección y sus horarios, puedes llamar a Salud
-          Responde al <a href="tel:+566003607777" data-siguiente-paso="llamada">600 360 7777</a>,
-          que atiende las 24 horas.
+          Si no sabes qué centro te corresponde, llama a Salud Responde al
+          <a href="tel:+566003607777" data-siguiente-paso="llamada">600 360 7777</a> (24 horas).
         </p>
       </Notice>
       <div class="fuentes-aviso">
@@ -72,7 +74,7 @@ const recursosComuna = getRecursosPorComuna(comunaInfo.regionSlug, comunaInfo.sl
 
     <section class="seccion-recursos" aria-labelledby="recursos-titulo">
       <h2 id="recursos-titulo" class="seccion-subtitulo">
-        Centros y recursos en {comunaInfo.nombre}
+        Centros y recursos en {comunaInfo.nombre} ({recursosComuna.length})
       </h2>
 
       {
@@ -83,16 +85,13 @@ const recursosComuna = getRecursosPorComuna(comunaInfo.regionSlug, comunaInfo.sl
             ))}
           </div>
         ) : (
-          <Notice title="Todavía no publicamos fichas de centros en esta comuna">
+          <Notice title="No encontramos establecimientos publicados en esta comuna">
             <p>
-              Una ficha nuestra sólo se publica cuando alguien confirmó, uno por uno, la dirección,
-              el teléfono y los pasos reales para conseguir hora. Para {comunaInfo.nombre} eso
-              todavía no está hecho, y preferimos no listar datos que no hemos comprobado: una
-              dirección equivocada te hace perder un viaje.
-            </p>
-            <p>
-              Mientras tanto, el camino que sí podemos respaldar es el de arriba: llamar a Salud
-              Responde para que te indiquen el centro que te corresponde.
+              Puedes llamar a Salud Responde al
+              <a href="tel:+566003607777" data-siguiente-paso="llamada">
+                600 360 7777
+              </a>{' '}
+              para que te indiquen el centro de atención primaria asignado a tu sector.
             </p>
           </Notice>
         )
@@ -100,8 +99,8 @@ const recursosComuna = getRecursosPorComuna(comunaInfo.regionSlug, comunaInfo.sl
     </section>
 
     <BloqueSiguientePaso
-      titulo="¿No sabes qué decir al acudir al centro?"
-      descripcion="Hay mensajes ya escritos que puedes copiar y adaptar para pedir hora en el mesón o por teléfono."
+      titulo="¿No sabes qué decir al pedir hora o prefieres una vía remota?"
+      descripcion="Tenemos guiones listos para el mesón o teléfono, y líneas/chats gratuitos disponibles desde todo Chile."
       accionPrincipal={{
         texto: 'Ver guiones para pedir hora',
         href: '/primera-vez/que-decir',
@@ -109,9 +108,9 @@ const recursosComuna = getRecursosPorComuna(comunaInfo.regionSlug, comunaInfo.sl
         aclaracion: 'Mensajes preparados para mesón de CESFAM y solicitudes de salud mental.',
       }}
       pasoMenorCompromiso={{
-        texto: 'Ver directorio general de comunas',
+        texto: 'Buscar otra comuna o ver líneas nacionales',
         href: '/donde',
-        descripcion: 'Líneas nacionales, clínicas universitarias y otras comunas.',
+        descripcion: 'Buscador nacional de 344 comunas, chats gratuitos, fundaciones y clínicas.',
       }}
     />
   </div>

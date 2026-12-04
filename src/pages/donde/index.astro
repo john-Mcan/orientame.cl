@@ -5,19 +5,23 @@ import Desplegable from '@components/Desplegable.astro';
 import EncabezadoSeccion from '@components/EncabezadoSeccion.astro';
 import Icon from '@components/Icon.astro';
 import FichaRecurso from '@components/FichaRecurso.astro';
+import ComunaFinder from '@components/islands/ComunaFinder';
 import ResourceFinder from '@components/islands/ResourceFinder';
-import { getRecursos, COMUNAS_PILOTO } from '@/lib/resources';
+import {
+  COMUNAS,
+  COMUNAS_PILOTO,
+  FECHA_DEIS,
+  REGIONES,
+  getRecursosCurados,
+  recursosDeis,
+} from '@/lib/resources';
 
-const recursos = getRecursos();
+const recursosCurados = getRecursosCurados();
 
 const ETIQUETAS_TIPO: Record<string, string> = {
-  cesfam: 'CESFAM · Atención primaria',
-  cecosf: 'CECOSF · Centro comunitario',
-  cosam: 'COSAM · Nivel secundario',
-  hospital: 'Hospital',
   'clinica-universitaria': 'Clínica universitaria',
   ong: 'Organización comunitaria / ONG',
-  linea: 'Línea de orientación',
+  linea: 'Línea o chat de orientación',
   otro: 'Servicio de salud',
 };
 
@@ -29,63 +33,108 @@ const ETIQUETAS_COSTO: Record<string, string> = {
   desconocido: 'Costo por confirmar',
 };
 
-// Los filtros sólo ofrecen valores presentes en el dataset: un filtro que siempre devuelve
-// cero resultados es ruido. Con pocos recursos publicados, directamente no se muestran.
 const unicos = <T,>(valores: readonly T[]) => [...new Set(valores)];
-const tipos = unicos(recursos.map((r) => r.tipo)).map((valor) => ({
+const tipos = unicos(recursosCurados.map((r) => r.tipo)).map((valor) => ({
   valor,
   etiqueta: ETIQUETAS_TIPO[valor] ?? valor,
 }));
-const costos = unicos(recursos.map((r) => r.costo)).map((valor) => ({
+const costos = unicos(recursosCurados.map((r) => r.costo)).map((valor) => ({
   valor,
   etiqueta: ETIQUETAS_COSTO[valor] ?? valor,
 }));
-const valeLaPenaFiltrar = recursos.length > 6;
+const regionesResumen = REGIONES.map((r) => ({ nombre: r.nombre, slug: r.slug }));
 ---
 
 <Base
   title="Dónde encontrar ayuda en salud mental en Chile"
-  description="Cómo se entra a la atención de salud mental en Chile: líneas oficiales de orientación, atención primaria pública y clínicas universitarias, con la fuente de cada dato."
+  description="Busca CESFAM, COSAM y centros públicos en las 344 comunas de Chile, además de líneas y chats gratuitos, fundaciones y clínicas psicológicas universitarias."
 >
   <div class="reading-shell" data-pagefind-body data-pagefind-filter="seccion:Dónde consultar">
     <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Dónde consultar' }]} />
 
     <EncabezadoSeccion
       indexable
-      eyebrow="Directorio y piloto de acceso"
+      eyebrow="Directorio nacional"
       titulo="Dónde encontrar atención de salud mental en Chile"
-      descripcion="Las alternativas públicas, gratuitas y de bajo costo van primero. Cada ficha indica de qué fuente oficial salieron sus datos y cuándo la consultamos."
+      descripcion="Busca tu comuna para ver los centros públicos vigentes (COSAM, CESFAM, CECOSF, hospitales y postas rurales), o revisa más abajo las líneas, chats gratuitos, fundaciones y clínicas universitarias."
     />
   </div>
 
-  {
-    /* El buscador va inmediatamente después del encabezado. Antes quedaba a 1.541 px en un
-      viewport de 844: había que pasar por el desplegable de sellos y por 665 px de tarjetas de
-      comuna para encontrar el campo. La guía por comuna baja después de los resultados: es
-      lectura de cómo funciona el acceso, no la forma rápida de llegar a un centro. */
-  }
+  <section
+    id="buscar-comuna"
+    class="seccion-comunas-nacional reading-shell"
+    aria-labelledby="buscar-comuna-titulo"
+  >
+    <h2 id="buscar-comuna-titulo" class="seccion-subtitulo">
+      Centros públicos por comuna ({COMUNAS.length} comunas · {recursosDeis.length} centros)
+    </h2>
+    <p class="comunas-bajada">
+      Establecimientos públicos vigentes del registro oficial DEIS/MINSAL (actualizado al {
+        FECHA_DEIS
+      }), con cobertura gratuita para todos los tramos de Fonasa (Copago Cero).
+    </p>
+
+    <ComunaFinder client:idle comunas={COMUNAS} regiones={regionesResumen} />
+
+    <div class="accesos-rapidos">
+      <a href="/donde/clinicas-universitarias" class="tarjeta-comuna especial">
+        <span class="comuna-region">Atención docente-asistencial</span>
+        <span class="comuna-nombre">
+          Clínicas psicológicas universitarias
+          <span class="comuna-flecha">
+            <Icon name="flecha-derecha" size={18} />
+          </span>
+        </span>
+        <span class="comuna-detalle">
+          Centros docentes de facultades de psicología en Santiago y regiones con aranceles
+          accesibles.
+        </span>
+      </a>
+    </div>
+
+    <div class="explorar-regiones">
+      <Desplegable titulo={`Explorar todas las comunas por región (${REGIONES.length} regiones)`}>
+        <div class="lista-regiones">
+          {
+            REGIONES.map((region) => (
+              <details class="region-grupo">
+                <summary>
+                  <span>
+                    {region.nombre} ({region.comunas.length} comunas)
+                  </span>
+                </summary>
+                <ul class="lista-enlaces-comunas">
+                  {region.comunas.map((c) => (
+                    <li>
+                      <a href={`/donde/${c.regionSlug}/${c.slug}`}>{c.nombre}</a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ))
+          }
+        </div>
+      </Desplegable>
+    </div>
+  </section>
+
   <section class="seccion-buscador reading-shell" aria-labelledby="buscador-titulo">
-    <h2 id="buscador-titulo" class="seccion-subtitulo">Buscar un centro</h2>
+    <h2 id="buscador-titulo" class="seccion-subtitulo">
+      Líneas y chats gratuitos, fundaciones y clínicas universitarias
+    </h2>
+    <p class="comunas-bajada">
+      Canales de orientación sin requisito de comuna, organizaciones con arancel diferenciado y
+      clínicas docentes verificadas.
+    </p>
 
-    {
-      /* `client:idle` y no `client:visible`: el island no pinta nada hasta montar —para no
-        mostrar filtros que todavía no filtran— y `client:visible` observa los hijos que el
-        servidor dejó dentro de `<astro-island>`. Sin hijos no hay nada que observar y los
-        filtros no aparecían nunca. */
-    }
-    {
-      valeLaPenaFiltrar && (
-        <ResourceFinder
-          client:idle
-          comunas={COMUNAS_PILOTO}
-          tipos={tipos}
-          costos={costos}
-          total={recursos.length}
-        />
-      )
-    }
+    <ResourceFinder
+      client:idle
+      comunas={COMUNAS_PILOTO}
+      tipos={tipos}
+      costos={costos}
+      total={recursosCurados.length}
+    />
 
-    {/* El sello aparece dentro de cada ficha, así que su explicación vive junto a ellas. */}
     <div class="aviso-niveles">
       <Desplegable titulo="¿Qué significa cada sello en este directorio?">
         <p>
@@ -94,109 +143,146 @@ const valeLaPenaFiltrar = recursos.length > 6;
         </p>
         <ul>
           <li>
-            <strong>Acceso verificado:</strong> alguien abrió la fuente oficial y confirmó los datos de
-            contacto y los pasos para pedir hora, con la fecha en que lo hizo.
+            <strong>Acceso verificado:</strong> revisamos la fuente oficial o institucional y confirmamos
+            los canales de contacto y el procedimiento general de ingreso.
           </li>
           <li>
-            <strong>Pasos por confirmar:</strong> sabemos que el servicio existe, pero no hemos comprobado
-            directamente sus horarios, su costo o su procedimiento de ingreso. Conviene confirmarlos en
-            la fuente oficial antes de ir o llamar.
+            <strong>Pasos por confirmar:</strong> el centro está vigente en el registro oficial (DEIS/MINSAL),
+            pero horarios y cupos cambian por comuna y conviene confirmarlos antes de ir.
           </li>
         </ul>
-        <p>
-          El directorio es todavía corto a propósito. Preferimos pocas fichas comprobadas antes que
-          una lista larga con datos que no hemos verificado.
-        </p>
       </Desplegable>
     </div>
 
     <div class="lista-fichas">
-      {recursos.map((recurso) => <FichaRecurso recurso={recurso} />)}
-    </div>
-  </section>
-
-  <section class="seccion-comunas-piloto reading-shell" aria-labelledby="comunas-piloto-titulo">
-    <h2 id="comunas-piloto-titulo" class="seccion-subtitulo">Cómo se accede, comuna por comuna</h2>
-    <p class="comunas-bajada">
-      Cada comuna tiene su propia página con la vía de entrada a la red pública y lo que hemos
-      podido confirmar ahí.
-    </p>
-    <div class="enlaces-comunas">
-      {
-        COMUNAS_PILOTO.map((c) => (
-          <a href={`/donde/${c.regionSlug}/${c.slug}`} class="tarjeta-comuna">
-            <span class="comuna-region">{c.region}</span>
-            <span class="comuna-nombre">
-              {c.nombre}
-              <span class="comuna-flecha">
-                <Icon name="flecha-derecha" size={18} />
-              </span>
-            </span>
-            <span class="comuna-detalle">{c.descripcion}</span>
-          </a>
-        ))
-      }
-      <a href="/donde/clinicas-universitarias" class="tarjeta-comuna especial">
-        <span class="comuna-region">Atención docente-asistencial</span>
-        <span class="comuna-nombre">
-          Clínicas universitarias
-          <span class="comuna-flecha">
-            <Icon name="flecha-derecha" size={18} />
-          </span>
-        </span>
-        <span class="comuna-detalle"
-          >Centros docentes de facultades de psicología, con atención supervisada.</span
-        >
-      </a>
+      {recursosCurados.map((recurso) => <FichaRecurso recurso={recurso} />)}
     </div>
   </section>
 </Base>
 
 <style>
-  .aviso-niveles {
-    margin-bottom: var(--space-8);
+  .seccion-comunas-nacional {
+    margin-block: var(--space-4) var(--space-12);
   }
 
-  .seccion-comunas-piloto {
-    margin-block: var(--space-6) var(--space-12);
+  .comunas-bajada {
+    margin: 0 0 var(--space-6);
+    color: var(--color-ink-600);
+    font-size: var(--text-base);
+    line-height: 1.6;
+  }
+
+  .accesos-rapidos {
+    margin-top: var(--space-6);
+  }
+
+  .explorar-regiones {
+    margin-top: var(--space-4);
+  }
+
+  .lista-regiones {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+
+  .region-grupo {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .region-grupo > summary {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--color-green-900);
+    list-style: none;
+  }
+
+  .region-grupo > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .lista-enlaces-comunas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    list-style: none;
+    margin: var(--space-2) 0 var(--space-3);
+    padding: 0;
+    font-size: var(--text-sm);
+  }
+
+  .aviso-niveles {
+    margin-bottom: var(--space-8);
   }
 
   .seccion-subtitulo {
     font-size: var(--text-xl);
     color: var(--color-ink-900);
-    margin: 0 0 var(--space-4);
+    margin: 0 0 var(--space-3);
   }
 
-  .enlaces-comunas {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  .seccion-comunas-nacional :global(.comuna-finder) {
+    display: flex;
+    flex-direction: column;
     gap: var(--space-4);
   }
 
-  .tarjeta-comuna {
+  .seccion-comunas-nacional :global(.comuna-finder-controles) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  @media (max-width: 36rem) {
+    .seccion-comunas-nacional :global(.comuna-finder-controles) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .seccion-comunas-nacional :global(.comuna-finder-resultados) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .seccion-comunas-nacional :global(.enlaces-comunas) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: var(--space-3);
+  }
+
+  .tarjeta-comuna,
+  .seccion-comunas-nacional :global(.tarjeta-comuna) {
     display: flex;
     flex-direction: column;
     gap: var(--space-1);
-    padding: var(--space-4) var(--space-4);
+    padding: var(--space-4);
     border: 1px solid var(--color-line);
     border-radius: var(--radius-md);
     background: var(--color-white);
     text-decoration: none;
   }
 
-  .tarjeta-comuna:hover {
+  .tarjeta-comuna:hover,
+  .seccion-comunas-nacional :global(.tarjeta-comuna:hover) {
     background: var(--color-mist-50);
     border-color: var(--color-green-700);
   }
 
-  /* La flecha dice que la tarjeta lleva a otra página: sin ella se leía como un recuadro
-     informativo más. */
-  .comuna-nombre {
+  .comuna-nombre,
+  .seccion-comunas-nacional :global(.comuna-nombre) {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
-    font-size: var(--text-lg);
+    font-size: var(--text-base);
     font-weight: 700;
     color: var(--color-green-900);
   }
@@ -206,7 +292,8 @@ const valeLaPenaFiltrar = recursos.length > 6;
     color: var(--color-sage-400);
   }
 
-  .tarjeta-comuna:hover .comuna-nombre {
+  .tarjeta-comuna:hover .comuna-nombre,
+  .seccion-comunas-nacional :global(.tarjeta-comuna:hover .comuna-nombre) {
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
@@ -216,7 +303,8 @@ const valeLaPenaFiltrar = recursos.length > 6;
     transform: translateX(0.2rem);
   }
 
-  .comuna-region {
+  .comuna-region,
+  .seccion-comunas-nacional :global(.comuna-region) {
     font-size: var(--text-xs);
     font-weight: 600;
     color: var(--color-green-700);
@@ -235,7 +323,8 @@ const valeLaPenaFiltrar = recursos.length > 6;
     }
   }
 
-  .comuna-detalle {
+  .comuna-detalle,
+  .seccion-comunas-nacional :global(.comuna-detalle) {
     font-size: var(--text-xs);
     color: var(--color-ink-600);
     line-height: 1.4;
@@ -252,30 +341,12 @@ const valeLaPenaFiltrar = recursos.length > 6;
     border-top: 1px solid var(--color-line);
   }
 
-  .buscador-cabecera {
-    margin-bottom: var(--space-6);
-  }
-
-  .buscador-cabecera h2 {
-    font-size: var(--text-xl);
-    color: var(--color-ink-900);
-    margin: 0 0 var(--space-2);
-  }
-
-  .buscador-cabecera p {
-    font-size: var(--text-base);
-    color: var(--color-ink-600);
-    margin: 0;
-  }
-
   .lista-fichas {
     display: flex;
     flex-direction: column;
     gap: var(--space-6);
   }
 
-  /* Controles del island ResourceFinder. Sólo existen cuando hay JavaScript:
-     el listado de fichas se renderiza en el servidor y funciona sin ellos. */
   .lista-fichas :global([data-recurso][hidden]) {
     display: none;
   }
@@ -287,14 +358,14 @@ const valeLaPenaFiltrar = recursos.length > 6;
     margin-bottom: var(--space-6);
   }
 
-  /* Búsqueda libre del directorio: es el control principal del bloque, así que se ve como
-     un campo de búsqueda completo y no como un filtro más. */
+  .seccion-comunas-nacional :global(.finder-texto label),
   .seccion-buscador :global(.finder-texto label) {
     color: var(--color-ink-900);
     font-size: var(--text-sm);
     font-weight: 700;
   }
 
+  .seccion-comunas-nacional :global(.finder-texto input),
   .seccion-buscador :global(.finder-texto input) {
     min-width: 0;
     min-height: 3rem;
@@ -306,28 +377,29 @@ const valeLaPenaFiltrar = recursos.length > 6;
     font: inherit;
   }
 
-  /* `minmax(9rem, …)` deja dos columnas ya a 390 px en vez de una sola: los cuatro filtros
-     pasan de cuatro filas a dos, sin marco ni fondo propios. */
   .seccion-buscador :global(.finder-filtros) {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
     gap: var(--space-3);
   }
 
+  .seccion-comunas-nacional :global(.campo-filtro),
   .seccion-buscador :global(.campo-filtro) {
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
   }
 
+  .seccion-comunas-nacional :global(.campo-filtro label),
   .seccion-buscador :global(.campo-filtro label) {
     color: var(--color-ink-900);
     font-size: var(--text-xs);
     font-weight: 700;
   }
 
+  .seccion-comunas-nacional :global(.campo-filtro select),
   .seccion-buscador :global(.campo-filtro select) {
-    min-height: 2.75rem;
+    min-height: 3rem;
     padding: var(--space-2) var(--space-3);
     border: 1px solid var(--color-line);
     border-radius: var(--radius-sm);
@@ -337,12 +409,14 @@ const valeLaPenaFiltrar = recursos.length > 6;
     font-size: var(--text-sm);
   }
 
+  .seccion-comunas-nacional :global(.finder-estado),
   .seccion-buscador :global(.finder-estado) {
     margin: 0;
     color: var(--color-ink-600);
     font-size: var(--text-sm);
   }
 
+  .seccion-comunas-nacional :global(.finder-limpiar),
   .seccion-buscador :global(.finder-limpiar) {
     min-height: 2.75rem;
     padding-inline: var(--space-2);
@@ -355,6 +429,7 @@ const valeLaPenaFiltrar = recursos.length > 6;
     cursor: pointer;
   }
 
+  .seccion-comunas-nacional :global(.finder-vacio),
   .seccion-buscador :global(.finder-vacio) {
     margin: 0;
     padding: var(--space-6);

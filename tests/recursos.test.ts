@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
   recursos,
+  COMUNAS,
   COMUNAS_PILOTO,
+  REGIONES,
   atributosDe,
   coincideConFiltros,
   filtrarRecursos,
@@ -37,6 +39,7 @@ describe('Integridad del dataset de recursos', () => {
           'cecosf',
           'cosam',
           'hospital',
+          'psr',
           'clinica-universitaria',
           'ong',
           'linea',
@@ -133,8 +136,8 @@ describe('Integridad del dataset de recursos', () => {
     }
   });
 
-  it('toda ficha con comuna apunta a una comuna piloto declarada', () => {
-    const slugs = new Set(COMUNAS_PILOTO.map((c) => `${c.regionSlug}/${c.slug}`));
+  it('toda ficha con comuna apunta a una comuna declarada en el directorio nacional', () => {
+    const slugs = new Set(COMUNAS.map((c) => `${c.regionSlug}/${c.slug}`));
     for (const r of recursos) {
       if (!r.comunaSlug) continue;
       assert.ok(
@@ -142,6 +145,11 @@ describe('Integridad del dataset de recursos', () => {
         `El recurso "${r.id}" apunta a ${r.regionSlug}/${r.comunaSlug}, que no tiene página`,
       );
     }
+  });
+
+  it('el directorio nacional cubre las 16 regiones y más de 300 comunas', () => {
+    assert.equal(REGIONES.length, 16, 'Deben estar presentes las 16 regiones de Chile');
+    assert.ok(COMUNAS.length > 300, `Se esperaban >300 comunas, hay ${COMUNAS.length}`);
   });
 });
 
