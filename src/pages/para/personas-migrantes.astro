@@ -1,0 +1,220 @@
+---
+import Base from '@layouts/Base.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import BloqueSiguientePaso from '@components/BloqueSiguientePaso.astro';
+import SourceList from '@components/SourceList.astro';
+import Notice from '@components/Notice.astro';
+import { resolverFuentes } from '@/data/fuentes';
+
+const fuentes = resolverFuentes([
+  'minsal-salud-inmigrante',
+  'fonasa-portal',
+  'chileatiende-salud-responde',
+  'minsal-linea-4141',
+  'sernameg-portal',
+]).map((f) => ({
+  name: `${f.titulo} (${f.organizacion})`,
+  url: f.url,
+  note: `consultada el ${f.consultadoEl}`,
+}));
+---
+
+<Base
+  title="Salud mental para personas migrantes en Chile"
+  description="Cómo acceder a atención pública de salud mental en Chile siendo persona migrante —con o sin RUT chileno— y qué líneas gratuitas funcionan sin requisitos."
+>
+  <div class="reading-shell">
+    <Breadcrumbs
+      items={[
+        { label: 'Inicio', href: '/' },
+        { label: 'Guías por etapa', href: '/para' },
+        { label: 'Personas migrantes' },
+      ]}
+    />
+  </div>
+
+  <article
+    class="reading-shell articulo-guia"
+    data-pagefind-body
+    data-pagefind-filter="seccion:Guías por etapa"
+  >
+    <header class="guia-encabezado">
+      <p class="eyebrow">Derecho a la salud en Chile</p>
+      <h1 data-pagefind-meta="title">Salud mental para personas migrantes en Chile</h1>
+      <p class="lede">
+        Migrar implica adaptarse a un país nuevo, muchas veces lejos de tu red afectiva y con
+        presión laboral o de trámites. En Chile, tu situación migratoria no puede ser una barrera
+        para recibir atención de salud pública ni apoyo en crisis.
+      </p>
+    </header>
+
+    <div class="guia-cuerpo">
+      <section>
+        <h2>1. Cómo atenderte en la red pública (con o sin RUT)</h2>
+        <ul>
+          <li>
+            <strong>Si tienes RUT chileno (provisorio o definitivo):</strong> puedes afiliarte a
+            <a href="https://www.fonasa.gob.cl/" rel="external noopener noreferrer">Fonasa</a> e inscribirte
+            en el CESFAM de tu comuna (según domicilio o trabajo). Con <strong>Copago Cero</strong>,
+            todas las atenciones en la red pública son gratuitas en los tramos A, B, C y D.
+          </li>
+          <li>
+            <strong>Si todavía no tienes RUT o estás en proceso de regularización:</strong> acude al
+            <strong>CESFAM</strong> más cercano a tu domicilio y pregunta en el mesón (SOME) o por la
+            oficina de calificación de derechos / trabajador social. Si no cuentas con recursos ni previsión,
+            puedes firmar una declaración de <strong>carencia de recursos</strong> para incorporarte a
+            <strong>Fonasa Tramo A</strong> con un número identificador provisorio y acceder gratis a
+            la atención primaria y derivaciones de la red pública.
+          </li>
+          <li>
+            <strong>Atenciones siempre garantizadas sin importar documentos:</strong> urgencias vitales,
+            controles de embarazo y posparto, y atención de salud para niñas, niños y adolescentes menores
+            de 18 años.
+          </li>
+        </ul>
+
+        <Notice title="Si te rechazan la inscripción o atención por falta de documentos">
+          <p>
+            Puedes pedir hablar con la jefatura del centro o dejar constancia en la oficina
+            <strong>OIRS</strong> del CESFAM, y llamar a <strong>Salud Responde</strong> al
+            <a href="tel:+566003607777">600 360 7777</a> para recibir orientación sobre tus derechos en
+            la red pública.
+          </p>
+        </Notice>
+      </section>
+
+      <section>
+        <h2>2. Líneas y chats gratuitos que no piden RUT ni previsión</h2>
+        <ul>
+          <li>
+            <strong>Línea *4141 (MINSAL):</strong> prevención del suicidio y crisis emocionales, gratuita
+            y confidencial 24/7 desde cualquier celular (<a href="tel:*4141">llamar al *4141</a>).
+          </li>
+          <li>
+            <strong>Salud Responde (600 360 7777):</strong> orientación de salud y primera ayuda psicológica
+            las 24 horas (<a href="tel:+566003607777">600 360 7777</a>).
+          </li>
+          <li>
+            <strong>Fono 1455 (SernamEG):</strong> orientación y apoyo gratuito frente a violencia de
+            género (<a href="tel:1455">1455</a> o WhatsApp Mujer <strong>+56 9 9700 7000</strong>).
+          </li>
+          <li>
+            <strong>Fono Infancia (800 200 818):</strong> apoyo psicológico gratuito para madres, padres
+            y cuidadores (<a href="tel:+56800200818">800 200 818</a>).
+          </li>
+          <li>
+            <strong>Línea Libre (1515) y Hablemos de Todo (INJUV):</strong> canales gratuitos para niñas,
+            niños, adolescentes y jóvenes hasta 29 años.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. El peso emocional de migrar</h2>
+        <p>
+          Sentir nostalgia intensa, cansancio crónico, hiperalerta por incertidumbre laboral o
+          sensación de soledad es una experiencia real conocida como <strong
+            >duelo migratorio</strong
+          >. No significa que estés fallando ni que seas desagradecido por estar acá: cambiar de
+          país, vínculos y códigos cotidianos exige un esfuerzo emocional enorme.
+        </p>
+        <p>
+          Si además estás enfrentando sobrecarga o maltrato en tu trabajo en Chile, recuerda que las
+          leyes laborales (incluidas las licencias médicas y la <strong>Ley Karin</strong>) protegen
+          a todas las personas que trabajan en el país; revisa
+          <a href="/primera-vez/trabajo-licencias-derechos">trabajo, licencias médicas y derechos</a
+          >.
+        </p>
+      </section>
+    </div>
+
+    <BloqueSiguientePaso
+      titulo="Encuentra el CESFAM más cercano en tu comuna"
+      descripcion="Busca tu comuna en las 16 regiones de Chile para ver direcciones, teléfonos y mapa de la red pública."
+      accionPrincipal={{
+        texto: 'Buscar centros en tu comuna',
+        href: '/donde',
+        tipo: 'recorrido',
+        aclaracion: '344 comunas, líneas nacionales y clínicas universitarias.',
+      }}
+      pasoMenorCompromiso={{
+        texto: 'Ver guiones para pedir hora en un CESFAM',
+        href: '/primera-vez/que-decir',
+        descripcion: 'Mensajes cortos listos para llevar anotados al mesón.',
+      }}
+    />
+
+    <footer class="guia-fuentes">
+      <SourceList sources={fuentes} />
+    </footer>
+  </article>
+</Base>
+
+<style>
+  .articulo-guia {
+    margin-block: var(--space-8) var(--space-16);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .guia-encabezado {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .eyebrow {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-green-700);
+    margin: 0;
+  }
+
+  h1 {
+    line-height: 1.2;
+    color: var(--color-ink-900);
+    margin: 0;
+  }
+
+  .lede {
+    font-size: var(--text-lg);
+    line-height: 1.6;
+    color: var(--color-ink-600);
+    margin: 0;
+  }
+
+  .guia-cuerpo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    font-size: var(--text-base);
+    line-height: 1.7;
+    color: var(--color-ink-900);
+  }
+
+  .guia-cuerpo h2 {
+    font-size: var(--text-xl);
+    line-height: 1.3;
+    color: var(--color-ink-900);
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-3);
+  }
+
+  .guia-cuerpo p {
+    margin: 0 0 var(--space-4);
+  }
+
+  .guia-cuerpo ul {
+    margin: 0 0 var(--space-4);
+    padding-left: 1.5rem;
+  }
+
+  .guia-cuerpo li + li {
+    margin-top: var(--space-2);
+  }
+</style>

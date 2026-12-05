@@ -13,7 +13,7 @@ Este documento ordena el plan de enriquecimiento de información, recursos, guí
 | **Ruta 3** | Cobertura nacional en `/donde` (346 comunas con DEIS + coordenadas)                | Dejar de depender de 3 comunas piloto                                         | Implementada |
 | **Ruta 4** | Expansión psicoeducativa (`/temas`, `/siento`, `/acompanar`)                       | Cubrir cuadros y situaciones de alta búsqueda hoy ausentes                    | Implementada |
 | **Ruta 5** | Herramientas prácticas client-side del «mientras tanto»                            | Apoyo concreto mientras se decide consultar o se espera hora                  | Implementada |
-| **Ruta 6** | Rutas por etapa de vida y audiencias específicas                                   | Orientación diferenciada para jóvenes, familias, personas mayores y migrantes | Pendiente    |
+| **Ruta 6** | Rutas por etapa de vida y audiencias específicas                                   | Orientación diferenciada para jóvenes, familias, personas mayores y migrantes | Implementada |
 
 ---
 

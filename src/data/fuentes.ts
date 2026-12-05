@@ -147,6 +147,34 @@ export const fuentes: readonly Fuente[] = [
     url: 'https://www.paho.org/es/documentos/tiempos-estres-haz-lo-que-importa-guia-ilustrada',
     consultadoEl: '2026-12-04',
   },
+  {
+    id: 'minsal-salud-inmigrante',
+    titulo: 'Salud del Inmigrante',
+    organizacion: 'Ministerio de Salud · Gobierno de Chile',
+    url: 'https://www.minsal.cl/salud-del-inmigrante/',
+    consultadoEl: '2026-12-05',
+  },
+  {
+    id: 'rsh-cuidadores',
+    titulo: 'Registro Social de Hogares y Credencial de Persona Cuidadora',
+    organizacion: 'Ministerio de Desarrollo Social y Familia · Gobierno de Chile',
+    url: 'https://www.registrosocial.gob.cl/',
+    consultadoEl: '2026-12-05',
+  },
+  {
+    id: 'chile-crece-contigo',
+    titulo: 'Chile Crece Más (Chile Crece Contigo)',
+    organizacion: 'Ministerio de Desarrollo Social y Familia · Gobierno de Chile',
+    url: 'https://www.crececontigo.gob.cl/',
+    consultadoEl: '2026-12-05',
+  },
+  {
+    id: 'integra-fono-infancia',
+    titulo: 'Fono Infancia 800 200 818',
+    organizacion: 'Fundación Integra',
+    url: 'https://www.integra.cl/',
+    consultadoEl: '2026-12-05',
+  },
 ];
 
 // Retiradas en la auditoría de fase 3 (2026-09-03) porque su URL no resuelve y por tanto

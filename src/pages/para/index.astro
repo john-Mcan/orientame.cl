@@ -1,0 +1,81 @@
+---
+import Base from '@layouts/Base.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import Card from '@components/Card.astro';
+import EncabezadoSeccion from '@components/EncabezadoSeccion.astro';
+import BloqueSiguientePaso from '@components/BloqueSiguientePaso.astro';
+---
+
+<Base
+  title="Guías de salud mental según etapa de vida en Chile"
+  description="Rutas concretas de acceso, derechos y canales gratuitos en Chile para jóvenes y estudiantes, personas mayores, madres, padres, cuidadores y personas migrantes."
+>
+  <div class="reading-shell" data-pagefind-body data-pagefind-filter="seccion:Guías por etapa">
+    <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Guías por etapa' }]} />
+
+    <EncabezadoSeccion
+      indexable
+      eyebrow="Rutas específicas en Chile"
+      titulo="Según tu momento de vida"
+      descripcion="Las barreras y los programas disponibles cambian según la edad, el rol de cuidado o la situación migratoria. Elige la ruta que más se parezca a tu contexto."
+      descripcionMovil="Programas, derechos y canales gratuitos en Chile según tu etapa de vida o situación."
+    />
+
+    <section class="grilla-etapas" aria-labelledby="etapas-titulo">
+      <h2 id="etapas-titulo" class="sr-only">Rutas por audiencia</h2>
+
+      <Card title="Jóvenes y estudiantes (15 a 29 años)" href="/para/jovenes">
+        <p>
+          Chats gratuitos sin previsión (Hablemos de Todo, Línea Libre, Hora Segura), bienestar
+          estudiantil universitario, Espacios Amigables en CESFAM y cobertura GES.
+        </p>
+      </Card>
+
+      <Card title="Personas mayores" href="/para/personas-mayores">
+        <p>
+          Fono Mayor SENAMA (800 400 035), EMPAM en tu CESFAM, Copago Cero, GES depresión y
+          demencias, y cuándo consultar más allá de la edad.
+        </p>
+      </Card>
+
+      <Card title="Madres, padres y personas cuidadoras" href="/para/familias-y-cuidadores">
+        <p>
+          Fono Infancia, Chile Crece Más, salud mental perinatal, Credencial de Persona Cuidadora
+          (atención preferente en salud) y prevención del desgaste.
+        </p>
+      </Card>
+
+      <Card title="Personas migrantes en Chile" href="/para/personas-migrantes">
+        <p>
+          Cómo atenderte gratis en el CESFAM incluso sin RUT chileno (Tramo A por carencia de
+          recursos), líneas gratuitas sin requisitos y salud mental en la migración.
+        </p>
+      </Card>
+    </section>
+
+    <BloqueSiguientePaso
+      titulo="¿Prefieres buscar centros directamente en tu comuna?"
+      descripcion="El directorio cubre 344 comunas en las 16 regiones de Chile, además de líneas nacionales y clínicas universitarias."
+      accionPrincipal={{
+        texto: 'Buscar en el directorio nacional',
+        href: '/donde',
+        tipo: 'recorrido',
+        aclaracion: 'CESFAM, COSAM, hospitales, fundaciones y líneas gratuitas.',
+      }}
+      pasoMenorCompromiso={{
+        texto: 'Probar el orientador de primer paso',
+        href: '/empezar',
+        descripcion: 'Un recorrido breve según la barrera que hoy te frena.',
+      }}
+    />
+  </div>
+</Base>
+
+<style>
+  .grilla-etapas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    gap: var(--space-6);
+    margin-block: var(--space-6) var(--space-12);
+  }
+</style>

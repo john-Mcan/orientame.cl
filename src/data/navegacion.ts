@@ -76,6 +76,11 @@ export const SECCIONES: readonly SeccionNavegacion[] = [
         etiqueta: 'Herramientas prácticas',
         detalle: 'Respiración guiada, preparador de consulta y plan semanal.',
       },
+      {
+        href: '/para',
+        etiqueta: 'Guías según etapa de vida',
+        detalle: 'Jóvenes, personas mayores, familias, cuidadores y personas migrantes.',
+      },
     ],
   },
   {
