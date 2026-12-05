@@ -63,10 +63,20 @@ const selloEditorial =
     </header>
 
     <Notice title="Acompañar no es reemplazar atención profesional">
-      <p>
-        Estas ideas están dirigidas a acompañar a una persona adulta. No sirven para evaluar su
-        situación, diagnosticarla ni asumir decisiones en su nombre.
-      </p>
+      {
+        data.incluyeMenores ? (
+          <p>
+            Esta guía entrega orientación general para madres, padres y personas adultas que
+            acompañan a un adolescente. No reemplaza una evaluación médica o psicológica
+            profesional.
+          </p>
+        ) : (
+          <p>
+            Estas ideas ofrecen orientación práctica para acompañar a una persona cercana. No sirven
+            para diagnosticar ni reemplazan atención profesional.
+          </p>
+        )
+      }
     </Notice>
 
     <div class="articulo-contenido"><slot /></div>

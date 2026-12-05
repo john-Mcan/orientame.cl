@@ -11,7 +11,7 @@ Este documento ordena el plan de enriquecimiento de información, recursos, guí
 | **Ruta 1** | Red de líneas, chats, fundaciones y clínicas universitarias                        | Acceso inmediato gratuito y de bajo costo en todo Chile                       | Implementada |
 | **Ruta 2** | Guías prácticas de sistema chileno: GES, Fonasa MLE, trabajo, licencias y derechos | Resuelve las dudas más frecuentes sobre plata, trabajo y derechos             | Implementada |
 | **Ruta 3** | Cobertura nacional en `/donde` (346 comunas con DEIS + coordenadas)                | Dejar de depender de 3 comunas piloto                                         | Implementada |
-| **Ruta 4** | Expansión psicoeducativa (`/temas`, `/siento`, `/acompanar`)                       | Cubrir cuadros y situaciones de alta búsqueda hoy ausentes                    | Pendiente    |
+| **Ruta 4** | Expansión psicoeducativa (`/temas`, `/siento`, `/acompanar`)                       | Cubrir cuadros y situaciones de alta búsqueda hoy ausentes                    | Implementada |
 | **Ruta 5** | Herramientas prácticas client-side del «mientras tanto»                            | Apoyo concreto mientras se decide consultar o se espera hora                  | Pendiente    |
 | **Ruta 6** | Rutas por etapa de vida y audiencias específicas                                   | Orientación diferenciada para jóvenes, familias, personas mayores y migrantes | Pendiente    |
 

@@ -135,8 +135,8 @@ export const SECCIONES: readonly SeccionNavegacion[] = [
     etiquetaDestino: 'Ir a las guías de acompañamiento',
     icono: 'personas',
     descripcion:
-      'Formas concretas de escuchar y ofrecer ayuda a una persona adulta sin presionarla ni decidir por ella.',
-    descripcionMovil: 'Cómo escuchar y ayudar sin presionar.',
+      'Formas concretas de escuchar, acompañar a personas adultas o adolescentes y cuidarte mientras acompañas.',
+    descripcionMovil: 'Cómo escuchar, acompañar y cuidarte sin presionar.',
     enlaces: [
       {
         href: '/acompanar/preguntar-y-escuchar',
@@ -144,14 +144,19 @@ export const SECCIONES: readonly SeccionNavegacion[] = [
         detalle: 'Una forma directa de abrir la conversación.',
       },
       {
-        href: '/acompanar/ofrecer-ayuda-sin-presionar',
-        etiqueta: 'Ofrecer ayuda sin presionar',
-        detalle: 'Respetar lo que decide y lo que tú puedes ofrecer.',
+        href: '/acompanar/acompanar-adolescente',
+        etiqueta: 'Acompañar a un adolescente',
+        detalle: 'Señales, conversación sin invadir y canales gratuitos en Chile.',
       },
       {
-        href: '/acompanar/acompanar-primer-contacto',
-        etiqueta: 'Acompañar un primer contacto',
-        detalle: 'Ayudar con una llamada sin hablar por la otra persona.',
+        href: '/acompanar/cuando-alguien-habla-de-suicidio',
+        etiqueta: 'Si alguien habla de suicidio',
+        detalle: 'Pasos calmados y conexión directa con la Línea *4141.',
+      },
+      {
+        href: '/acompanar/cuidarte-mientras-acompanas',
+        etiqueta: 'Cuidarte mientras acompañas',
+        detalle: 'Límites sanos y prevención del desgaste del cuidador.',
       },
     ],
   },
