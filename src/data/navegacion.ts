@@ -71,6 +71,11 @@ export const SECCIONES: readonly SeccionNavegacion[] = [
         etiqueta: 'Autoevaluaciones',
         detalle: 'Instrumentos breves que se puntúan en tu dispositivo.',
       },
+      {
+        href: '/herramientas',
+        etiqueta: 'Herramientas prácticas',
+        detalle: 'Respiración guiada, preparador de consulta y plan semanal.',
+      },
     ],
   },
   {
@@ -125,6 +130,11 @@ export const SECCIONES: readonly SeccionNavegacion[] = [
         href: '/primera-vez/trabajo-licencias-derechos',
         etiqueta: 'Trabajo, licencias y derechos',
         detalle: 'Licencias médicas, mutualidades, Ley Karin y derechos en salud mental.',
+      },
+      {
+        href: '/herramientas/preparar-consulta',
+        etiqueta: 'Preparar primera consulta',
+        detalle: 'Apunte interactivo listo para copiar o imprimir antes de tu hora.',
       },
     ],
   },

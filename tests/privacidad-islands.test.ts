@@ -6,20 +6,24 @@ import { describe, it } from 'node:test';
 const raiz = process.cwd();
 
 describe('Privacidad de las herramientas sensibles', () => {
-  it('la autoevaluación no usa almacenamiento ni APIs de red', () => {
-    const codigo = fs.readFileSync(
-      path.join(raiz, 'src', 'components', 'islands', 'Test.tsx'),
-      'utf8',
-    );
+  it('la autoevaluación y las herramientas prácticas no usan almacenamiento ni APIs de red', () => {
+    const islas = ['Test.tsx', 'EjerciciosCalma.tsx', 'PreparadorConsulta.tsx', 'PlanPractico.tsx'];
 
-    for (const api of [
-      'fetch(',
-      'XMLHttpRequest',
-      'sendBeacon',
-      'localStorage',
-      'sessionStorage',
-    ]) {
-      assert.ok(!codigo.includes(api), `Test.tsx no debe usar ${api}`);
+    for (const archivo of islas) {
+      const codigo = fs.readFileSync(
+        path.join(raiz, 'src', 'components', 'islands', archivo),
+        'utf8',
+      );
+
+      for (const api of [
+        'fetch(',
+        'XMLHttpRequest',
+        'sendBeacon',
+        'localStorage',
+        'sessionStorage',
+      ]) {
+        assert.ok(!codigo.includes(api), `${archivo} no debe usar ${api}`);
+      }
     }
   });
 

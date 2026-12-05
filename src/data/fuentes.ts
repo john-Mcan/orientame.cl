@@ -140,6 +140,13 @@ export const fuentes: readonly Fuente[] = [
     url: 'https://www.senama.gob.cl/',
     consultadoEl: '2026-12-04',
   },
+  {
+    id: 'ops-tiempos-estres',
+    titulo: 'En tiempos de estrés, haz lo que importa: una guía ilustrada',
+    organizacion: 'Organización Panamericana de la Salud (OPS/OMS)',
+    url: 'https://www.paho.org/es/documentos/tiempos-estres-haz-lo-que-importa-guia-ilustrada',
+    consultadoEl: '2026-12-04',
+  },
 ];
 
 // Retiradas en la auditoría de fase 3 (2026-09-03) porque su URL no resuelve y por tanto

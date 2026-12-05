@@ -1,0 +1,96 @@
+---
+import Base from '@layouts/Base.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import EncabezadoSeccion from '@components/EncabezadoSeccion.astro';
+import Notice from '@components/Notice.astro';
+import SourceList from '@components/SourceList.astro';
+import BloqueSiguientePaso from '@components/BloqueSiguientePaso.astro';
+import EjerciciosCalma from '@components/islands/EjerciciosCalma';
+import { resolverFuentes } from '@/data/fuentes';
+
+const fuentes = resolverFuentes(['ops-tiempos-estres']).map((f) => ({
+  name: `${f.titulo} (${f.organizacion})`,
+  url: f.url,
+  note: `consultada el ${f.consultadoEl}`,
+}));
+---
+
+<Base
+  title="Respiración guiada y anclaje 5–4–3–2–1"
+  description="Ejercicios prácticos breves para bajar la activación física y volver al presente, inspirados en la guía ilustrada de la OPS/OMS."
+>
+  <div
+    class="reading-shell pagina-herramienta"
+    data-pagefind-body
+    data-pagefind-filter="seccion:Herramientas"
+  >
+    <Breadcrumbs
+      items={[
+        { label: 'Inicio', href: '/' },
+        { label: 'Herramientas prácticas', href: '/herramientas' },
+        { label: 'Respiración y anclaje' },
+      ]}
+    />
+
+    <EncabezadoSeccion
+      indexable
+      eyebrow="Pausa breve"
+      titulo="Respiración guiada y anclaje"
+      descripcion="Dos ejercicios cortos que puedes hacer sentado, en el transporte o antes de dormir para bajar el ritmo del cuerpo cuando el estrés o la angustia suben."
+      descripcionMovil="Dos ejercicios breves para bajar la activación física y volver al presente."
+    />
+
+    <EjerciciosCalma client:idle />
+
+    <div class="recurso-ops">
+      <Notice title="Guía ilustrada y audios gratuitos de la OPS/OMS">
+        <p>
+          La Organización Panamericana de la Salud publica de forma gratuita la guía
+          <strong>«En tiempos de estrés, haz lo que importa»</strong> en español, con ilustraciones y
+          audios guiados para practicar habilidades de manejo del estrés. Puedes abrirla desde
+          <a
+            href="https://www.paho.org/es/documentos/tiempos-estres-haz-lo-que-importa-guia-ilustrada"
+            rel="external noopener noreferrer"
+          >
+            el repositorio oficial de la OPS
+          </a>
+          .
+        </p>
+      </Notice>
+    </div>
+
+    <BloqueSiguientePaso
+      titulo="Si necesitas un paso más allá de esta pausa"
+      descripcion="Estos ejercicios ayudan a regular el momento, pero no reemplazan apoyo profesional si el malestar se repite."
+      accionPrincipal={{
+        texto: 'Armar un plan práctico para esta semana',
+        href: '/herramientas/plan-practico',
+        tipo: 'recorrido',
+        aclaracion: '4 preguntas breves para elegir pasos acotados según tu energía.',
+      }}
+      pasoMenorCompromiso={{
+        texto: 'Ver canales de ayuda inmediata',
+        href: '/urgencia',
+        descripcion: 'Línea *4141, Salud Responde 600 360 7777 y canales gratuitos en Chile.',
+      }}
+    />
+
+    <footer class="pie-fuentes">
+      <SourceList sources={fuentes} />
+    </footer>
+  </div>
+</Base>
+
+<style>
+  .pagina-herramienta {
+    padding-bottom: var(--space-16);
+  }
+
+  .recurso-ops {
+    margin-block: var(--space-8);
+  }
+
+  .pie-fuentes {
+    margin-top: var(--space-8);
+  }
+</style>

@@ -1,0 +1,77 @@
+---
+import Base from '@layouts/Base.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import EncabezadoSeccion from '@components/EncabezadoSeccion.astro';
+import Notice from '@components/Notice.astro';
+import BloqueSiguientePaso from '@components/BloqueSiguientePaso.astro';
+import PreparadorConsulta from '@components/islands/PreparadorConsulta';
+---
+
+<Base
+  title="Preparador de primera consulta psicológica o médica"
+  description="Ordena en 2 minutos qué te pesa, desde cuándo ocurre y qué preguntas llevar a tu primera consulta de salud mental. Procesado solo en tu dispositivo."
+>
+  <div
+    class="reading-shell pagina-herramienta"
+    data-pagefind-body
+    data-pagefind-filter="seccion:Herramientas"
+  >
+    <div class="no-print">
+      <Breadcrumbs
+        items={[
+          { label: 'Inicio', href: '/' },
+          { label: 'Herramientas prácticas', href: '/herramientas' },
+          { label: 'Preparar primera consulta' },
+        ]}
+      />
+
+      <EncabezadoSeccion
+        indexable
+        eyebrow="Antes de ir a tu hora"
+        titulo="Preparador de primera consulta"
+        descripcion="Es habitual ponerse nervioso y olvidar cosas importantes al sentarse frente a un médico o psicólogo. Acá puedes armar un apunte breve para copiar a tu teléfono o imprimir."
+        descripcionMovil="Arma un apunte claro para tu primera consulta y cópialo a tu teléfono o imprímelo."
+      />
+    </div>
+
+    <PreparadorConsulta client:idle />
+
+    <div class="aviso-final no-print">
+      <Notice title="No tienes que llevar un relato perfecto">
+        <p>
+          Las respuestas que entregas en nuestras herramientas se procesan en tu dispositivo y
+          orientame.cl no las almacena en sus servidores. Si en la consulta prefieres leer solo una
+          parte del apunte o entregarlo por escrito, también es válido.
+        </p>
+      </Notice>
+    </div>
+
+    <div class="no-print">
+      <BloqueSiguientePaso
+        titulo="¿Todavía no tienes hora agendada?"
+        descripcion="Puedes revisar qué decir al pedirla o buscar centros públicos y de bajo costo en tu comuna."
+        accionPrincipal={{
+          texto: 'Ver dónde consultar en Chile',
+          href: '/donde',
+          tipo: 'recorrido',
+          aclaracion: 'Centros públicos por comuna, clínicas universitarias y fundaciones.',
+        }}
+        pasoMenorCompromiso={{
+          texto: 'Leer qué pasa en una primera sesión',
+          href: '/primera-vez/que-pasa-en-sesion',
+          descripcion: 'Duración, confidencialidad y dudas habituales antes de entrar.',
+        }}
+      />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .pagina-herramienta {
+    padding-bottom: var(--space-16);
+  }
+
+  .aviso-final {
+    margin-block: var(--space-8);
+  }
+</style>

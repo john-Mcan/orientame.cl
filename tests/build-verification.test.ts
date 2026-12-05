@@ -67,6 +67,10 @@ describe('Build output verification', () => {
     'autoevaluacion/oms-5/index.html',
     'autoevaluacion/gad-7/index.html',
     'autoevaluacion/phq-8/index.html',
+    'herramientas/index.html',
+    'herramientas/respiracion-y-anclaje/index.html',
+    'herramientas/preparar-consulta/index.html',
+    'herramientas/plan-practico/index.html',
     'acompanar/index.html',
     'acompanar/preguntar-y-escuchar/index.html',
     'acompanar/ofrecer-ayuda-sin-presionar/index.html',
@@ -229,6 +233,10 @@ describe('HTML válido en las páginas generadas', () => {
     'autoevaluacion/oms-5/index.html',
     'autoevaluacion/gad-7/index.html',
     'autoevaluacion/phq-8/index.html',
+    'herramientas/index.html',
+    'herramientas/respiracion-y-anclaje/index.html',
+    'herramientas/preparar-consulta/index.html',
+    'herramientas/plan-practico/index.html',
     'acompanar/index.html',
     'acompanar/preguntar-y-escuchar/index.html',
     'acompanar/ofrecer-ayuda-sin-presionar/index.html',
@@ -357,6 +365,10 @@ describe('La portada abre el recorrido sin controles engañosos', () => {
       'temas/index.html',
       'primera-vez/index.html',
       'autoevaluacion/index.html',
+      'herramientas/index.html',
+      'herramientas/respiracion-y-anclaje/index.html',
+      'herramientas/preparar-consulta/index.html',
+      'herramientas/plan-practico/index.html',
     ];
 
     for (const pagina of debenEstarIndexadas) {

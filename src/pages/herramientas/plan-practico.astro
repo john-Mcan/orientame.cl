@@ -1,0 +1,93 @@
+---
+import Base from '@layouts/Base.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import EncabezadoSeccion from '@components/EncabezadoSeccion.astro';
+import Notice from '@components/Notice.astro';
+import SourceList from '@components/SourceList.astro';
+import BloqueSiguientePaso from '@components/BloqueSiguientePaso.astro';
+import PlanPractico from '@components/islands/PlanPractico';
+import { resolverFuentes } from '@/data/fuentes';
+
+const fuentes = resolverFuentes(['ops-tiempos-estres']).map((f) => ({
+  name: `${f.titulo} (${f.organizacion})`,
+  url: f.url,
+  note: `consultada el ${f.consultadoEl}`,
+}));
+---
+
+<Base
+  title="Plan práctico para esta semana"
+  description="Responde 4 preguntas breves sobre lo que más pesa hoy y tu nivel de energía para armar un plan simple y realista para esta semana."
+>
+  <div
+    class="reading-shell pagina-herramienta"
+    data-pagefind-body
+    data-pagefind-filter="seccion:Herramientas"
+  >
+    <div class="no-print">
+      <Breadcrumbs
+        items={[
+          { label: 'Inicio', href: '/' },
+          { label: 'Herramientas prácticas', href: '/herramientas' },
+          { label: 'Plan práctico' },
+        ]}
+      />
+
+      <EncabezadoSeccion
+        indexable
+        eyebrow="Paso a paso"
+        titulo="Plan práctico para esta semana"
+        descripcion="Cuando todo se siente cuesta arriba, elegir pasos pequeños y acordes a tu energía real funciona mejor que exigirse grandes cambios. Responde 4 preguntas breves para ver sugerencias concretas."
+        descripcionMovil="4 preguntas breves para armar cuatro pasos pequeños acordes a tu energía de hoy."
+      />
+    </div>
+
+    <PlanPractico client:idle />
+
+    <div class="aviso-final no-print">
+      <Notice title="Orientación práctica, no evaluación clínica">
+        <p>
+          Este plan no diagnostica ni reemplaza atención profesional. Las respuestas que entregas en
+          nuestras herramientas se procesan en tu dispositivo y orientame.cl no las almacena en sus
+          servidores.
+        </p>
+      </Notice>
+    </div>
+
+    <div class="no-print">
+      <BloqueSiguientePaso
+        titulo="¿Quieres explorar más recursos?"
+        descripcion="Puedes probar un ejercicio de respiración ahora o revisar centros de atención en tu comuna."
+        accionPrincipal={{
+          texto: 'Ver todas las herramientas prácticas',
+          href: '/herramientas',
+          tipo: 'recorrido',
+          aclaracion: 'Ejercicios breves, preparador de consulta y autoevaluaciones.',
+        }}
+        pasoMenorCompromiso={{
+          texto: 'Explorar qué estás sintiendo',
+          href: '/siento',
+          descripcion: 'Vivencias cotidianas explicadas en lenguaje claro.',
+        }}
+      />
+    </div>
+
+    <footer class="pie-fuentes no-print">
+      <SourceList sources={fuentes} />
+    </footer>
+  </div>
+</Base>
+
+<style>
+  .pagina-herramienta {
+    padding-bottom: var(--space-16);
+  }
+
+  .aviso-final {
+    margin-block: var(--space-8);
+  }
+
+  .pie-fuentes {
+    margin-top: var(--space-8);
+  }
+</style>

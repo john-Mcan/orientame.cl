@@ -1,0 +1,99 @@
+---
+import Base from '@layouts/Base.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import Card from '@components/Card.astro';
+import EncabezadoSeccion from '@components/EncabezadoSeccion.astro';
+import Notice from '@components/Notice.astro';
+import BloqueSiguientePaso from '@components/BloqueSiguientePaso.astro';
+---
+
+<Base
+  title="Herramientas prácticas para el mientras tanto"
+  description="Ejercicios breves de respiración y anclaje, preparador de primera consulta y plan práctico de 4 pasos. Todo se procesa en tu dispositivo sin guardar datos."
+>
+  <div class="reading-shell" data-pagefind-body data-pagefind-filter="seccion:Herramientas">
+    <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Herramientas prácticas' }]} />
+
+    <EncabezadoSeccion
+      indexable
+      eyebrow="Mientras decides o esperas hora"
+      titulo="Herramientas prácticas para hoy"
+      descripcion="Pequeños apoyos que puedes usar ahora mismo en tu dispositivo: para bajar la activación física, ordenar qué contar en tu primera consulta o armar un plan simple para esta semana."
+      descripcionMovil="Apoyos concretos para usar hoy en tu dispositivo, sin cuentas ni registro."
+    />
+
+    <section class="grilla-herramientas" aria-labelledby="herramientas-titulo">
+      <h2 id="herramientas-titulo" class="sr-only">Herramientas disponibles</h2>
+
+      <Card
+        title="Respiración guiada y anclaje 5–4–3–2–1"
+        href="/herramientas/respiracion-y-anclaje"
+      >
+        <p>
+          Dos ejercicios breves (1 a 3 minutos) inspirados en la guía ilustrada de la OPS/OMS para
+          bajar la tensión física y volver al presente.
+        </p>
+      </Card>
+
+      <Card title="Preparador de primera consulta" href="/herramientas/preparar-consulta">
+        <p>
+          Arma un apunte breve con lo que te pesa, desde cuándo pasa y qué preguntas quieres hacer,
+          listo para copiar al teléfono o imprimir.
+        </p>
+      </Card>
+
+      <Card title="Plan práctico para esta semana" href="/herramientas/plan-practico">
+        <p>
+          Responde 4 preguntas breves sobre cómo andas y tu nivel de energía para obtener cuatro
+          pasos acotados y realistas para estos días.
+        </p>
+      </Card>
+
+      <Card title="Autoevaluaciones breves (OMS-5, GAD-7, PHQ-8)" href="/autoevaluacion">
+        <p>
+          Instrumentos estandarizados con fuente y scoring verificados para observar cómo han estado
+          tus últimas semanas.
+        </p>
+      </Card>
+    </section>
+
+    <div class="aviso-privacidad">
+      <Notice title="Privacidad por diseño">
+        <p>
+          Las respuestas que entregas en nuestras herramientas se procesan en tu dispositivo y
+          orientame.cl no las almacena en sus servidores. Al cerrar o recargar la página, todo se
+          limpia.
+        </p>
+      </Notice>
+    </div>
+
+    <BloqueSiguientePaso
+      titulo="¿Prefieres buscar directamente dónde consultar?"
+      descripcion="Puedes explorar los centros públicos de tu comuna, líneas y chats gratuitos o clínicas universitarias."
+      accionPrincipal={{
+        texto: 'Ver dónde consultar en Chile',
+        href: '/donde',
+        tipo: 'recorrido',
+        aclaracion: '344 comunas, líneas gratuitas 24/7 y alternativas a bajo costo.',
+      }}
+      pasoMenorCompromiso={{
+        texto: 'Ver guiones para pedir hora',
+        href: '/primera-vez/que-decir',
+        descripcion: 'Mensajes armados para copiar y adaptar sin tener que improvisar.',
+      }}
+    />
+  </div>
+</Base>
+
+<style>
+  .grilla-herramientas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    gap: var(--space-6);
+    margin-block: var(--space-6) var(--space-8);
+  }
+
+  .aviso-privacidad {
+    margin-bottom: var(--space-12);
+  }
+</style>
