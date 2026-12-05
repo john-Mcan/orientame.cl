@@ -37,7 +37,7 @@ afirmacionesTrazables:
 
 Según el NIMH, los trastornos de la alimentación son enfermedades médicas graves y tratables que pueden afectar a personas de cualquier edad, género o tamaño corporal. No son una moda, un capricho ni algo que se pueda reconocer simplemente mirando el cuerpo de alguien.
 
-Detrás de una relación rígida o dolorosa con la comida suele haber intentos de regular emociones intensas, angustia, sensación de falta de control o autocrítica extrema.
+Si te preocupa tu relación con la comida, puedes contar qué te pasa al comer y cuánto espacio ocupa esa preocupación en tu día. No necesitas saber el nombre de un trastorno para hablarlo.
 
 ## Formas habituales y señales de alerta
 
@@ -52,12 +52,12 @@ Algunas señales cotidianas que ameritan conversar con un profesional:
 
 ## Qué tratamiento tiene respaldo
 
-La recuperación es posible y suele funcionar mejor con un **abordaje interdisciplinario** que combina:
+El NIMH describe opciones de atención que pueden combinarse según la evaluación:
 
-- **Psicoterapia basada en evidencia** (por ejemplo, terapia cognitivo-conductual focalizada en TCA o terapia basada en la familia en adolescentes).
+- **Psicoterapia** individual, grupal o familiar.
 - **Acompañamiento médico** para cuidar la salud física y descartar complicaciones.
 - **Orientación nutricional especializada** orientada a reconstruir una relación segura y flexible con la alimentación, sin dietas punitivas.
 
 ## Dónde consultar en Chile
 
-Puedes iniciar una evaluación en tu [CESFAM](/donde) (donde el equipo médico puede evaluar salud física y derivar a salud mental o nivel secundario/COSAM), o buscar profesionales con experiencia en TCA en clínicas universitarias y consulta privada. Si estás acompañando a un hijo o hija adolescente, revisa nuestra guía para [acompañar a un adolescente](/acompanar/acompanar-adolescente).
+Puedes iniciar una evaluación en tu [CESFAM](/donde) (donde el equipo médico puede evaluar salud física y derivar a salud mental o nivel secundario/COSAM), o buscar profesionales con experiencia en TCA y preguntar si el centro cuenta con un equipo con experiencia en este tipo de atención. Si estás acompañando a un hijo o hija adolescente, revisa nuestra guía para [acompañar a un adolescente](/acompanar/acompanar-adolescente).

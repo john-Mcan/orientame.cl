@@ -81,7 +81,16 @@ export default function Buscador({ compacto = false }: Props) {
       const respuesta = await api.current.search(normalizada);
       const cargados = (
         await Promise.all(respuesta.results.slice(0, 12).map((item) => item.data()))
-      ).map((resultado) => ({ ...resultado, excerpt: extractoEnTexto(resultado.excerpt) }));
+      ).map((resultado) => {
+        // Pagefind enlaza los index.html con barra final, pero Astro sirve rutas sin ella.
+        const destino = new URL(resultado.url, window.location.origin);
+        destino.pathname = destino.pathname.replace(/\/+$/, '') || '/';
+        return {
+          ...resultado,
+          url: destino.pathname + destino.search + destino.hash,
+          excerpt: extractoEnTexto(resultado.excerpt),
+        };
+      });
       setResultados(cargados);
       setEstado(
         cargados.length === 0

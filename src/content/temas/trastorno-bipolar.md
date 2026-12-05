@@ -28,31 +28,31 @@ fuentes:
     url: 'https://www.nimh.nih.gov/health/publications/espanol/trastorno-bipolar'
     consultadoEl: 2026-12-04
     notas: 'Guía oficial del NIMH en español sobre tipos, síntomas y tratamientos.'
-  - id: chileatiende-auge-ges
-    titulo: 'Plan AUGE-GES'
-    organizacion: 'ChileAtiende · Gobierno de Chile'
-    url: 'https://www.chileatiende.gob.cl/fichas/2464'
+  - id: superdesalud-ges-bipolar
+    titulo: 'Trastorno bipolar en personas de 15 años y más'
+    organizacion: 'Superintendencia de Salud'
+    url: 'https://www.superdesalud.gob.cl/orientacion-en-salud/trastorno-bipolar-en-personas-de-15-anos-y-mas/'
     consultadoEl: 2026-12-04
     notas: 'El trastorno bipolar en personas de 15 años y más es una patología cubierta por AUGE-GES.'
 afirmacionesTrazables:
-  - texto: 'Según la OMS, el trastorno bipolar se caracteriza por la alternancia de episodios depresivos con episodios de síntomas maníacos o hipomaníacos, separados por períodos de estabilidad.'
+  - texto: 'El trastorno bipolar implica episodios que cambian el ánimo y la energía de forma marcada. La OMS describe episodios de manía o hipomanía y, según el tipo y la historia de la persona, episodios de depresión.'
     fuenteIds:
       - oms-bipolar
-  - texto: 'En Chile, el trastorno bipolar en personas de 15 años y más cuenta con Garantías Explícitas en Salud (GES N° 75) tanto en Fonasa como en Isapres.'
+  - texto: 'En Chile, el trastorno bipolar en personas de 15 años y más cuenta con Garantías Explícitas en Salud (GES N° 75) tanto en Fonasa como en Isapres, con diagnóstico confirmado.'
     fuenteIds:
-      - chileatiende-auge-ges
+      - superdesalud-ges-bipolar
 ---
 
 ## Qué es (y en qué se diferencia de cambiar de humor)
 
-Tener altibajos emocionales en un mismo día no es trastorno bipolar. Según la OMS, el trastorno bipolar se caracteriza por la alternancia de episodios depresivos con episodios de síntomas maníacos o hipomaníacos, separados por períodos de estabilidad que pueden durar meses o años.
+Tener altibajos emocionales en un mismo día no es trastorno bipolar. El trastorno bipolar implica episodios que cambian el ánimo y la energía de forma marcada. La OMS describe episodios de manía o hipomanía y, según el tipo y la historia de la persona, episodios de depresión.
 
 Estos episodios implican cambios profundos y sostenidos (por días o semanas) en la energía, el sueño, el ritmo del pensamiento y la conducta.
 
 ## Cómo se ven las distintas fases
 
 - **Episodio depresivo:** tristeza persistente o vacío, pérdida marcada de energía e interés, dificultad para levantarse o concentrarse, y cambios importantes en el sueño o el apetito.
-- **Episodio de hipomanía o manía:** energía inusualmente alta, necesidad muy reducida de dormir (dormir 2 o 3 horas y sentirse «acelerado»), hablar muy rápido, ideas que corren sin pausa, irritabilidad intensa o decisiones impulsivas con consecuencias importantes (gastos excesivos, riesgos físicos o laborales).
+- **Episodio de hipomanía o manía:** energía inusualmente alta, necesidad muy reducida de dormir, hablar muy rápido, ideas que corren sin pausa, irritabilidad intensa o decisiones impulsivas con consecuencias importantes (gastos excesivos, riesgos físicos o laborales).
 
 ## Por qué importa una evaluación cuidadosa
 
@@ -62,8 +62,8 @@ Muchas personas consultan primero durante un episodio depresivo. Contar al médi
 
 - **Estabilizadores del ánimo y seguimiento psiquiátrico:** son la base del tratamiento médico para prevenir recaídas y reducir la intensidad de los episodios.
 - **Psicoterapia y psicoeducación:** ayuda a reconocer señales tempranas de descompensación, cuidar rutinas de sueño estables y fortalecer redes de apoyo familiar.
-- **Cuidado del sueño y hábitos:** los cambios bruscos en el ciclo sueño-vigilia suelen ser uno de los principales detonantes de episodios, por lo que proteger el descanso es parte activa del tratamiento.
+- **Cuidado del sueño y hábitos:** el equipo tratante puede incluir el cuidado de los horarios de sueño como parte del seguimiento.
 
 ## Cobertura GES en Chile
 
-En Chile, el trastorno bipolar en personas de 15 años y más cuenta con Garantías Explícitas en Salud (GES N° 75) tanto en Fonasa como en Isapres. Esto garantiza plazos máximos para confirmación diagnóstica por especialista, acceso a tratamiento continuo y protección financiera ($0 en red pública Fonasa gracias a Copago Cero). Puedes revisar los detalles y cómo exigir el cumplimiento de plazos en [cuánto cuesta la atención](/primera-vez/cuanto-cuesta) o buscar tu centro en [dónde consultar](/donde).
+En Chile, el trastorno bipolar en personas de 15 años y más cuenta con Garantías Explícitas en Salud (GES N° 75) tanto en Fonasa como en Isapres, con diagnóstico confirmado. Esto incluye garantías de acceso, plazos y protección financiera en la red que corresponda. Puedes revisar los detalles y cómo exigir el cumplimiento de plazos en [cuánto cuesta la atención](/primera-vez/cuanto-cuesta) o buscar tu centro en [dónde consultar](/donde).

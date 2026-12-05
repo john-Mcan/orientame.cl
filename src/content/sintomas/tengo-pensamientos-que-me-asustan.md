@@ -1,7 +1,7 @@
 ---
 titulo: 'Tengo pensamientos que me asustan y no puedo sacar de la cabeza'
-descripcion: 'Por qué aparecen pensamientos intrusivos no deseados, por qué intentar borrarlos a la fuerza los intensifica y cuándo conviene consultar.'
-descripcionMovil: 'Por qué aparecen pensamientos intrusivos que asustan y qué ayuda a reducir la angustia.'
+descripcion: 'Por qué aparecen pensamientos intrusivos no deseados, cómo describir lo que te pasa y cuándo conviene consultar.'
+descripcionMovil: 'Por qué aparecen pensamientos intrusivos que asustan y cómo empezar a hablar de ellos.'
 autor: 'Equipo editorial orientame.cl'
 creadoConIA: true
 creadoEl: 2026-12-04
@@ -24,23 +24,23 @@ fuentes:
     notas: 'Describe las obsesiones como pensamientos, impulsos o imágenes mentales repetitivos e indeseados que generan ansiedad.'
   - id: ops-tiempos-estres
     titulo: 'En tiempos de estrés, haz lo que importa: una guía ilustrada'
-    organizacion: 'Organización Panamericana de la Salud (OPS/OMS)'
-    url: 'https://www.paho.org/es/documentos/tiempos-estres-haz-lo-que-importa-guia-ilustrada'
+    organizacion: 'Organización Mundial de la Salud (OMS)'
+    url: 'https://www.who.int/es/publications/b/53604'
     consultadoEl: 2026-12-04
     notas: 'Propone la habilidad de desengancharse de pensamientos difíciles sin luchar contra ellos.'
 afirmacionesTrazables:
-  - texto: 'El NIMH describe las obsesiones como pensamientos, impulsos o imágenes repetitivos y no deseados que causan ansiedad significativa, aun cuando la persona reconoce que no desea actuar sobre ellos.'
+  - texto: 'El NIMH describe las obsesiones como pensamientos, impulsos o imágenes repetitivos y no deseados que causan ansiedad significativa.'
     fuenteIds:
       - nimh-toc
 ---
 
-Que aparezca de golpe una imagen o una idea perturbadora —miedo a perder el control y dañar a alguien, dudas angustiantes sobre tu seguridad o la de tu familia, o recuerdos que irrumpen sin aviso— puede dar mucho susto y vergüenza. Muchas personas guardan esto en silencio durante años por miedo a que las juzguen o piensen que «se están volviendo locas».
+Que aparezca de golpe una imagen o una idea perturbadora —miedo a perder el control y dañar a alguien, dudas angustiantes sobre tu seguridad o la de tu familia, o recuerdos que irrumpen sin aviso— puede dar mucho susto y vergüenza.
 
-El NIMH describe las obsesiones como pensamientos, impulsos o imágenes repetitivos y no deseados que causan ansiedad significativa, aun cuando la persona reconoce que no desea actuar sobre ellos.
+El NIMH describe las obsesiones como pensamientos, impulsos o imágenes repetitivos y no deseados que causan ansiedad significativa.
 
 ## Pensar algo no es querer hacerlo
 
-Un pensamiento automático es ruido mental, no una intención ni una predicción. De hecho, los pensamientos intrusivos suelen apuntar exactamente a lo que más te importa cuidar (tus seres queridos, tu integridad, tus valores): por eso te generan tanta alarma.
+Una imagen o idea involuntaria puede asustarte incluso cuando no quieres actuar sobre ella.
 
 ## Por qué luchar contra el pensamiento lo hace volver más fuerte
 
@@ -48,9 +48,8 @@ Cuando un pensamiento te asusta, la reacción natural es tratar de expulsarlo de
 
 ## Qué puede ayudar
 
-- **Nombrarlo sin pelear con él:** la guía de la OPS/OMS propone observar el pensamiento como un evento mental pasajero («estoy teniendo el pensamiento de que…») y volver la atención a lo que estás haciendo en el presente.
-- **No quedarte a solas con la vergüenza:** para un profesional de salud mental formado en ansiedad, trauma o TOC, escuchar sobre pensamientos intrusivos es completamente habitual y confidencial.
-- **Psicoterapia basada en evidencia:** enfoques como la terapia cognitivo-conductual con exposición y prevención de respuesta ayudan a que estos pensamientos pierdan su fuerza.
+- **Nombrarlo sin pelear con él:** la guía de la OMS propone observar el pensamiento como un evento mental pasajero («estoy teniendo el pensamiento de que…») y volver la atención a lo que estás haciendo en el presente.
+- **Poner en palabras lo que te pasa:** puedes anotar cuándo aparece la idea, qué te preocupa de ella y cómo te afecta. Si decides contarlo, puedes empezar por esa nota.
 
 ## Qué podría estar relacionado
 

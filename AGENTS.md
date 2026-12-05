@@ -44,17 +44,19 @@ Lee [`docs/plan/fase-3-decisiones.md`](docs/plan/fase-3-decisiones.md) §Auditor
 [`docs/plan/fase-4-revision-guias.md`](docs/plan/fase-4-revision-guias.md) (D38–D47) antes de tocar
 `/empezar`, `src/lib/orientador.ts` o el lenguaje de cualquier guía.
 
-Rutas que existen hoy (65 páginas estáticas):
+Rutas del sitio:
 
 ```
 /  /urgencia  /404
 /empezar  +  15 rutas del orientador bajo /empezar/[...ruta]   (3 pasos intermedios y 12 guías)
-/siento   +  12 vivencias cotidianas bajo /siento/[slug]
-/temas    +  7 cuadros clínicos bajo /temas/[slug]
-/primera-vez  +  4 guías (/que-pasa-en-sesion, /que-decir, /cuanto-cuesta, /como-elegir)
-/donde    +  3 comunas piloto (/donde/metropolitana/{santiago,providencia,puente-alto}) y /donde/clinicas-universitarias
+/siento   +  17 vivencias cotidianas bajo /siento/[slug]
+/temas    +  14 temas de salud mental bajo /temas/[slug]
+/primera-vez  +  5 guías, incluida /trabajo-licencias-derechos
+/donde    +  344 comunas bajo /donde/[region]/[comuna] y /donde/clinicas-universitarias
 /autoevaluacion  +  3 instrumentos (/oms-5, /gad-7, /phq-8)
-/acompanar  +  3 guías iniciales
+/acompanar  +  7 guías
+/herramientas  +  3 herramientas
+/para  +  4 guías por etapa de vida
 /buscar
 /sobre  /metodologia  /metodologia/protocolo-crisis  /legal  /legal/{privacidad,alcance,terminos}
 ```
@@ -69,12 +71,10 @@ ninguna barrera se quede sin entrada.
 una, ábrela y compruébala: hay un test que bloquea que una misma URL respalde documentos distintos,
 porque así se detectó que 16 citas colgaban de dos PDFs de MINSAL inventados.
 
-**`/donde` no aguanta el dataset nacional y hay que rehacerla antes de cargarlo.** Sirve una ficha
-completa por establecimiento dentro del documento y el filtro sólo las oculta con `hidden`, así que
-el navegador las construye todas. Con 31 registros son 133 KB; con los ~2.500 establecimientos del
-DEIS serían ~10 MB. Plegar el detalle bajó el alto, no el peso. Antes de subir más de una o dos
-comunas, lee `docs/pendientes.md` §0.1: la ruta acordada es que el índice busque comunas y las
-fichas vivan en la página de cada comuna.
+**El directorio nacional publica las fichas DEIS en cada comuna.** El índice busca comunas y
+presenta un catálogo acotado de líneas, fundaciones y clínicas universitarias. La presencia de
+un recinto en el registro acredita su inclusión. Los cupos, horarios y vías de ingreso se
+confirman con cada centro. Ver [la revisión del directorio](docs/pendientes.md#01-confirmación-de-acceso).
 
 **La ruta que NO existe es `/historias/`.** No la enlaces hasta contar con testimonios cuyo
 consentimiento y procedencia estén documentados. Enviar a alguien a un 404 al final de un recorrido

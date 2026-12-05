@@ -26,11 +26,11 @@ fuentes:
   - id: oms-estres
     titulo: 'Estrés'
     organizacion: 'Organización Mundial de la Salud (OMS)'
-    url: 'https://www.who.int/es/news-room/questions-and-answers/item/stress'
+    url: 'https://www.who.int/news-room/questions-and-answers/item/stress'
     consultadoEl: 2026-12-04
     notas: 'Explica cómo el estrés sostenido impacta la concentración y el funcionamiento diario.'
 afirmacionesTrazables:
-  - texto: 'La OMS indica que el estrés prolongado dificulta la relajación y afecta directamente la capacidad de concentrarse en tareas cotidianas.'
+  - texto: 'La OMS explica que el estrés puede dificultar la concentración y la relajación.'
     fuenteIds:
       - oms-estres
   - texto: 'MedlinePlus señala que en personas adultas el TDAH suele manifestarse como dificultad para organizarse, sostener la atención y completar tareas.'
@@ -38,22 +38,20 @@ afirmacionesTrazables:
       - medlineplus-tdah
 ---
 
-Abrir diez pestañas, empezar un correo, recordar un trámite, mirar el teléfono y terminar el día sintiendo que estuviste ocupado todo el tiempo sin cerrar nada es una experiencia profundamente frustrante.
+Abrir diez pestañas, empezar un correo, recordar un trámite, mirar el teléfono y terminar el día sintiendo que estuviste haciendo cosas todo el tiempo sin cerrar nada es una experiencia profundamente frustrante.
 
-A menudo las personas se culpan diciendo que «perdieron la disciplina», cuando en realidad la atención es una de las primeras funciones en resentirse cuando el cerebro está saturado o funciona con otro ritmo.
+Puede dar rabia sentir que hiciste mucho esfuerzo y aun así quedó todo a medias. Fíjate si esto empezó hace poco o si recuerdas que también te pasaba en otras etapas.
 
 ## Qué puede estar detrás
 
-- **Estrés crónico o agotamiento:** La OMS indica que el estrés prolongado dificulta la relajación y afecta directamente la capacidad de concentrarse en tareas cotidianas.
-- **Falta de sueño o descanso fragmentado:** dormir poco o mal reduce la memoria de trabajo y hace que cualquier tarea parezca cuesta arriba.
-- **Ansiedad o depresión:** cuando la mente está ocupada anticipando problemas o cargando tristeza persistente, queda poco ancho de banda disponible para estudiar o trabajar.
-- **TDAH en personas adultas:** MedlinePlus señala que en personas adultas el TDAH suele manifestarse como dificultad para organizarse, sostener la atención y completar tareas —especialmente cuando este patrón ha estado presente desde la infancia o adolescencia—.
-- **Causas médicas generales:** anemia, alteraciones tiroideas o déficit de vitaminas también pueden provocar «niebla mental» y vale la pena descartarlas en un control médico.
+- **Estrés crónico o agotamiento:** La OMS explica que el estrés puede dificultar la concentración y la relajación.
+- **Sueño y descanso:** anota si la dificultad aparece después de dormir poco o si persiste también cuando descansas.
+- **TDAH en personas adultas:** MedlinePlus señala que en personas adultas el TDAH suele manifestarse como dificultad para organizarse, sostener la atención y completar tareas —especialmente cuando este patrón ha estado presente desde la infancia—.
 
 ## Pequeños ajustes mientras decides si consultar
 
-- **Elige una sola tarea visible a la vez:** anotar máximo tres prioridades reales para el día reduce la parálisis por saturación.
-- **Bloques cortos (15–20 minutos):** comprometerte solo con empezar diez minutos baja la fricción inicial mucho más que exigirte terminar todo de una vez.
+- **Elige una sola tarea visible a la vez:** anotar máximo tres prioridades reales para el día puede ayudarte a decidir por dónde partir.
+- **Prueba con un bloque breve:** puedes partir con diez minutos y decidir después si sigues.
 - **Anota desde cuándo te ocurre:** diferenciar si esto comenzó hace unos meses (por estrés, duelo o sobrecarga) o si te acompaña desde el colegio es un dato muy valioso para llevar a una consulta.
 
 ## Cuándo conviene consultarlo

@@ -22,19 +22,27 @@ fuentes:
     consultadoEl: 2026-12-04
     notas: 'Nota descriptiva de la OMS sobre impactos del consumo de alcohol y opciones de tratamiento.'
   - id: senda-1412
-    titulo: 'Fono Drogas y Alcohol 1412'
-    organizacion: 'Servicio Nacional para la Prevención y Rehabilitación del Consumo de Drogas y Alcohol (SENDA)'
-    url: 'https://www.senda.gob.cl/informacion-sobre-drogas/fono-drogas-y-alcohol-1412/'
+    titulo: 'Fono Drogas y Alcohol en la campaña Prevenir es Cuidar'
+    organizacion: 'Servicio de Salud Chiloé'
+    url: 'https://sschiloe.redsalud.gob.cl/reforzando-el-llamado-a-la-prevencion-y-el-autocuidado-servicio-de-salud-chiloe-impulsa-campana-prevenir-es-cuidar/'
     consultadoEl: 2026-12-04
     notas: 'Canal oficial de orientación de SENDA en Chile.'
-  - id: chileatiende-auge-ges
-    titulo: 'Plan AUGE-GES'
-    organizacion: 'ChileAtiende · Gobierno de Chile'
-    url: 'https://www.chileatiende.gob.cl/fichas/2464'
+  - id: superdesalud-ges-alcohol-drogas
+    titulo: 'Consumo perjudicial o dependencia de riesgo bajo a moderado en menores de 20 años'
+    organizacion: 'Superintendencia de Salud'
+    url: 'https://www.superdesalud.gob.cl/orientacion-en-salud/consumo-perjudicial-o-dependencia-de-riesgo-bajo-a-moderado-de-alcohol-y-drogas-en-personas-menores-de-20-anos/'
     consultadoEl: 2026-12-04
     notas: 'Garantías Explícitas en Salud vigentes en Chile, incluyendo consumo perjudicial en menores de 20 años.'
+  - id: niaaa-abstinencia-alcohol
+    titulo: 'Should You Cut Down or Quit?'
+    organizacion: 'National Institute on Alcohol Abuse and Alcoholism (NIAAA)'
+    url: 'https://rethinkingdrinking.niaaa.nih.gov/thinking-about-change/cut-down-or-quit'
+    consultadoEl: 2026-12-05
 afirmacionesTrazables:
-  - texto: 'Según la OMS, los trastornos por consumo de alcohol y otras sustancias son condiciones de salud tratables que pueden abordarse con intervenciones psicológicas, apoyo psicosocial y manejo médico cuando corresponde.'
+  - texto: 'Suspender de golpe un consumo intenso y prolongado de alcohol puede provocar abstinencia grave.'
+    fuenteIds:
+      - niaaa-abstinencia-alcohol
+  - texto: 'La OMS señala que existen intervenciones para el consumo de alcohol, incluido el apoyo de servicios de salud.'
     fuenteIds:
       - oms-alcohol
   - texto: 'En Chile, SENDA dispone del Fono Drogas y Alcohol 1412 para entregar orientación confidencial tanto a quien consume como a personas cercanas.'
@@ -46,7 +54,7 @@ afirmacionesTrazables:
 
 Hablar de consumo problemático no significa esperar a «tocar fondo». El consumo de alcohol u otras sustancias se vuelve un problema cuando empieza a interferir con tu salud, tu sueño, tu estado de ánimo, tus relaciones, tu trabajo o tus finanzas, o cuando notas que lo usas principalmente para apagar la angustia, el estrés o el insomnio.
 
-Según la OMS, los trastornos por consumo de alcohol y otras sustancias son condiciones de salud tratables que pueden abordarse con intervenciones psicológicas, apoyo psicosocial y manejo médico cuando corresponde. No es una falla moral ni falta de carácter.
+La OMS señala que existen intervenciones para el consumo de alcohol, incluido el apoyo de servicios de salud. No es una falla moral ni falta de carácter.
 
 ## Señales de que conviene revisarlo
 
@@ -59,12 +67,10 @@ Según la OMS, los trastornos por consumo de alcohol y otras sustancias son cond
 ## Qué ayuda (sin exigir todo de golpe)
 
 - **Conversar sin juicio con un servicio de orientación:** aclarar dónde estás parado ya es un primer paso concreto.
-- **Evaluación integral de salud mental:** con frecuencia el consumo coexiste con ansiedad, depresión, trauma o insomnio; tratar solo el consumo sin mirar lo que lo sostiene suele quedarse corto.
-- **Apoyo médico ante dependencia física:** si hay consumo diario intenso de alcohol o sedantes, dejarlo bruscamente puede provocar síntomas de abstinencia que requieren supervisión médica.
-- **Red de apoyo y programas ambulatorios o comunitarios:** combinan psicoterapia, intervención familiar y acompañamiento continuo.
+- **Si llevas tiempo tomando mucho alcohol:** pide orientación médica antes de reducir o suspender el consumo. Dejarlo de golpe puede provocar abstinencia grave.
 
 ## Dónde pedir orientación en Chile
 
 - **Fono Drogas y Alcohol 1412 (SENDA):** En Chile, SENDA dispone del Fono Drogas y Alcohol 1412 para entregar orientación confidencial tanto a quien consume como a personas cercanas. Puedes encontrar su ficha en [dónde consultar](/donde).
-- **Red pública (CESFAM y convenios MINSAL–SENDA):** en tu consultorio puedes acceder gratuitamente con Fonasa a evaluación y derivación a programas ambulatorios básicos, intensivos o residenciales según necesidad.
-- **Garantía GES para menores de 20 años:** el consumo perjudicial o dependencia de alcohol y drogas en menores de 20 años cuenta con cobertura **AUGE-GES** tanto en Fonasa como en Isapres. Revisa cómo funciona en [cuánto cuesta la atención](/primera-vez/cuanto-cuesta).
+- **Red pública (CESFAM y convenios MINSAL–SENDA):** en tu consultorio puedes pedir una evaluación y preguntar si corresponde una derivación y cómo se cubre.
+- **Garantía GES para menores de 20 años:** las personas menores de 20 años con diagnóstico confirmado de consumo perjudicial o dependencia de riesgo bajo a moderado pueden acceder a la cobertura **AUGE-GES** tanto en Fonasa como en Isapres. Revisa cómo funciona en [cuánto cuesta la atención](/primera-vez/cuanto-cuesta).

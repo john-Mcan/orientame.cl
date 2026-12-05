@@ -581,6 +581,22 @@ a:hover {
   background: var(--color-mist-50);
 }
 
+.boton-chip[aria-pressed='true']::before {
+  content: '';
+  display: inline-block;
+  inline-size: 0.55em;
+  block-size: 0.3em;
+  margin-inline-end: var(--space-2);
+  border-bottom: 2px solid currentColor;
+  border-left: 2px solid currentColor;
+  transform: rotate(-45deg);
+  vertical-align: 0.2em;
+}
+
+#plan-resultado-titulo {
+  scroll-margin-block: 7rem;
+}
+
 .boton-chip.activo {
   border-color: var(--color-green-700);
   background: var(--color-green-900);
@@ -876,4 +892,8 @@ a:hover {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+.guia-cuerpo > section[id] {
+  scroll-margin-block-start: 7rem;
 }

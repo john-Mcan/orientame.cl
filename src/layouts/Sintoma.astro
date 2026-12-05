@@ -39,7 +39,6 @@ const fuentesFormateadas = data.fuentes.map((f) => ({
       items={[
         { label: 'Inicio', href: '/' },
         { label: 'Lo que sientes', href: '/siento' },
-        { label: data.titulo },
       ]}
     />
   </div>
@@ -50,12 +49,6 @@ const fuentesFormateadas = data.fuentes.map((f) => ({
     data-pagefind-filter="seccion:Lo que sientes"
   >
     <header class="articulo-encabezado">
-      <div class="meta-editorial">
-        <EditorialStatus
-          status={data.estadoEditorial === 'verificado-con-fuentes' ? 'sources' : 'draft'}
-          date={fechaVerificacion}
-        />
-      </div>
       <h1 class="articulo-titulo" data-pagefind-meta="title">{data.titulo}</h1>
       <p class:list={['articulo-bajada', { 'texto-amplio': data.descripcionMovil }]}>
         {data.descripcion}
@@ -117,6 +110,13 @@ const fuentesFormateadas = data.fuentes.map((f) => ({
     {
       fuentesFormateadas.length > 0 && (
         <footer class="articulo-fuentes">
+          <div class="meta-editorial" data-pagefind-ignore>
+            <EditorialStatus
+              status={data.estadoEditorial === 'verificado-con-fuentes' ? 'sources' : 'draft'}
+              date={fechaVerificacion}
+            />
+          </div>
+
           <SourceList sources={fuentesFormateadas} />
         </footer>
       )
@@ -141,6 +141,7 @@ const fuentesFormateadas = data.fuentes.map((f) => ({
   }
 
   .meta-editorial {
+    margin-bottom: var(--space-3);
     display: flex;
     align-items: center;
   }

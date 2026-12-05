@@ -29,29 +29,29 @@ fuentes:
     consultadoEl: 2026-12-04
     notas: 'Incluye el retraimiento social entre las repercusiones habituales del ánimo deprimido.'
 afirmacionesTrazables:
-  - texto: 'La OMS subraya que la conexión social es un factor protector clave para la salud mental, mientras que el aislamiento prolongado incrementa el riesgo de depresión y ansiedad.'
+  - texto: 'La OMS subraya que la conexión social es un parte importante de la salud mental. La desconexión social se asocia con más riesgo de depresión y ansiedad.'
     fuenteIds:
       - oms-conexion-social
 ---
 
 A veces no te alejas porque no quieras a las personas, sino porque estás sin energía. Dejas un par de mensajes sin responder, cancelas una junta, pasan semanas y de pronto la vergüenza de «haber desaparecido» se vuelve más pesada que el cansancio original.
 
-La OMS subraya que la conexión social es un factor protector clave para la salud mental, mientras que el aislamiento prolongado incrementa el riesgo de depresión y ansiedad. Y al mismo tiempo, cuando el ánimo baja o la ansiedad sube, aislarse suele parecer lo más fácil en el corto plazo.
+La OMS subraya que la conexión social es un parte importante de la salud mental. La desconexión social se asocia con más riesgo de depresión y ansiedad. Y al mismo tiempo, cuando el ánimo baja o la ansiedad sube, aislarse suele parecer lo más fácil en el corto plazo.
 
 ## Cómo se arma el círculo del aislamiento
 
-1. Estás agotado o sobrepasado y pospones responder un mensaje.
+1. Te falta energía y pospones responder un mensaje.
 2. Pasan días y piensas que ahora tendrías que dar una explicación larga o pedir perdón.
 3. Evitar ese momento incómodo te hace seguir en silencio, reforzando la idea de que «molestas» o «ya nadie te espera».
 
 ## Cómo volver a escribir sin dar una explicación perfecta
 
-No tienes que retomar todas tus relaciones al mismo tiempo ni contar todo lo que te pasa. Alcanza con elegir **una sola persona** con la que te sientas relativamente seguro y enviar un mensaje breve y honesto:
+No tienes que retomar todas tus relaciones al mismo tiempo ni contar todo lo que te pasa. Alcanza con elegir **una sola persona** con quien te dé confianza hablar y enviar un mensaje breve y honesto:
 
-> Hola, sé que estuve desconectado este último tiempo porque he andado con poca energía. No hace falta hablar largo, solo quería saludarte y saber cómo estás.
+> Hola, he estado con poca energía y me ha costado responder. No hace falta hablar largo, solo quería saludarte y saber cómo estás.
 
-También sirve proponer algo de baja exigencia: un audio corto, un café de media hora o caminar un rato sin la presión de estar «entretenido».
+También sirve proponer algo de baja exigencia: un audio corto, un café de media hora o caminar un rato sin tener que sostener una conversación larga.
 
 ## Si sientes que no tienes a quién escribir hoy
 
-No estar acompañado ahora no cierra el camino. Puedes conversar de forma confidencial con un servicio de orientación gratuito (como Salud Responde `600 360 7777` o el chat de Hablemos de Todo si tienes entre 15 y 29 años) o explorar opciones de atención en [dónde consultar en Chile](/donde).
+Si hoy no tienes a quién escribir, puedes revisar las [líneas y chats de orientación](/donde) y elegir según el canal que te acomode. Si prefieres dejarlo para después, puedes partir con una nota de lo que te gustaría decir.

@@ -1,5 +1,7 @@
 ---
 import Base from '@layouts/Base.astro';
+import '@/styles/guia.css';
+import AtajosArticulo from '@components/AtajosArticulo.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import BloqueSiguientePaso from '@components/BloqueSiguientePaso.astro';
 import SourceList from '@components/SourceList.astro';
@@ -11,8 +13,11 @@ const fuentes = resolverFuentes([
   'bcn-ley-21331',
   'bcn-ley-20584',
   'bcn-ley-21643-karin',
-  'suseso-portal',
-  'dt-portal',
+  'suseso-compendio-licencias',
+  'suseso-reserva-licencia',
+  'chileatiende-licencia-isapre',
+  'chileatiende-licencia-fonasa',
+  'dt-denuncia-karin',
   'superdesalud-portal',
 ]).map((f) => ({
   name: `${f.titulo} (${f.organizacion})`,
@@ -44,14 +49,22 @@ const fuentes = resolverFuentes([
       <p class="eyebrow">Derechos y ámbito laboral</p>
       <h1 data-pagefind-meta="title">Trabajo, licencias médicas y derechos en salud mental</h1>
       <p class="lede">
-        Muchas personas postergamos pedir ayuda por miedo a que se enteren en el trabajo, a perder
-        el empleo o a no saber cómo funciona una licencia médica. En Chile existen leyes concretas
-        que resguardan tu privacidad, tu salud laboral y tu trato como paciente.
+        Revisa qué información recibe tu empleador, cómo reclamar una licencia y dónde acudir si el
+        trabajo está afectando tu salud.
       </p>
     </header>
 
+    <AtajosArticulo
+      enlaces={[
+        { id: 'licencias', texto: 'Licencia y diagnóstico' },
+        { id: 'mutualidades', texto: 'Consultar por el trabajo' },
+        { id: 'ley-karin', texto: 'Denunciar acoso o violencia' },
+        { id: 'derechos', texto: 'Derechos al atenderte' },
+      ]}
+    />
+
     <div class="guia-cuerpo">
-      <section>
+      <section id="licencias">
         <h2>1. Licencias médicas psiquiátricas: lo esencial</h2>
         <p>
           Una licencia médica por salud mental tiene el mismo respaldo legal que cualquier licencia
@@ -60,39 +73,34 @@ const fuentes = resolverFuentes([
         </p>
         <ul>
           <li>
-            <strong>Quién puede emitirla:</strong> en Chile, las licencias médicas solo pueden ser emitidas
-            por un <strong>médico cirujano</strong> (por ejemplo, médico general en un CESFAM o consulta)
-            o un <strong>médico psiquiatra</strong>. Los psicólogos no emiten licencias médicas,
-            aunque su informe clínico suele ser muy útil como respaldo para la evaluación médica.
+            <strong>Quién puede emitir una licencia por salud mental:</strong> un médico habilitado, como
+            un médico general o psiquiatra, puede indicarla si corresponde tras una evaluación.
           </li>
           <li>
             <strong>Tu empleador no ve tu diagnóstico:</strong> por ley, el diagnóstico es un dato sensible
-            y reservado. El empleador recibe la notificación de los días de reposo autorizados, pero no
-            tiene derecho a conocer el diagnóstico ni a exigir tu ficha clínica.
+            y reservado. Tu empleador recibe los datos necesarios para tramitar el reposo. El diagnóstico
+            queda reservado.
           </li>
           <li>
-            <strong>Cumplimiento de reposo:</strong> durante una licencia debes respetar el reposo indicado.
-            La jurisprudencia de la
-            <a href="https://www.suseso.gob.cl/" rel="external noopener noreferrer">SUSESO</a> ha aclarado
-            que, en licencias psiquiátricas, salir de casa o realizar actividades recreativas no constituye
-            automáticamente incumplimiento si responde a indicaciones terapéuticas o no interfiere con
-            tu recuperación (se evalúa caso a caso; conviene conversar con tu médico qué actividades son
-            parte del tratamiento).
+            <strong>Cumplimiento de reposo:</strong> pregunta al equipo tratante qué condiciones debes
+            seguir. El compendio de SUSESO indica que salir del domicilio dentro de Chile durante una
+            licencia por causa psiquiátrica no constituye por sí solo incumplimiento de reposo.
           </li>
         </ul>
 
         <Notice title="¿Qué hacer si rechazan o reducen tu licencia médica?">
           <p>
-            Si tu Isapre o COMPIN rechaza o acorta una licencia, puedes presentar un
-            <strong>recurso de reposición o reclamo</strong> adjuntando un informe médico detallado (evolución,
-            tratamiento, medicamentos o respaldo de psicoterapia). Si el rechazo se mantiene, puedes apelar
-            en línea ante la
-            <a href="https://www.suseso.gob.cl/" rel="external noopener noreferrer">SUSESO</a>.
+            Si rechazó o redujo la licencia tu Isapre, <a
+              href="https://www.chileatiende.gob.cl/fichas/682/1/pdf">reclama ante la COMPIN</a
+            >. Si la resolución fue de la COMPIN, revisa cómo <a
+              href="https://www.chileatiende.gob.cl/fichas/53052/1/pdf">pedir reposición</a
+            > y cuándo puedes acudir a la SUSESO. Guarda la resolución y revisa el plazo aplicable en
+            la ficha del trámite.
           </p>
         </Notice>
       </section>
 
-      <section>
+      <section id="mutualidades">
         <h2>2. Estrés laboral y mutualidades: origen común vs. enfermedad profesional</h2>
         <p>
           Cuando tu malestar está directamente provocado por las condiciones de tu trabajo (carga
@@ -115,14 +123,13 @@ const fuentes = resolverFuentes([
         </ul>
         <p>
           Si se califica que el origen es laboral, la mutualidad cubre el
-          <strong>100% de las atenciones, medicamentos y subsidios por reposo</strong>, además de
-          indicar medidas de corrección al empleador. Si dictamina origen común, te deriva al
-          sistema común (Fonasa/Isapre) y puedes reclamar esa calificación ante la SUSESO si no
-          estás de acuerdo.
+          <strong>las prestaciones del seguro laboral que correspondan</strong>, además de indicar
+          medidas de corrección al empleador. Si dictamina origen común, te deriva al sistema común
+          (Fonasa/Isapre) y puedes reclamar esa calificación ante la SUSESO si no estás de acuerdo.
         </p>
       </section>
 
-      <section>
+      <section id="ley-karin">
         <h2>3. Acoso laboral, sexual o violencia en el trabajo (Ley Karin)</h2>
         <p>
           La <strong>Ley N° 21.643 (Ley Karin)</strong> refuerza la protección frente al acoso laboral,
@@ -131,7 +138,7 @@ const fuentes = resolverFuentes([
         </p>
         <ul>
           <li>
-            <strong>No exige reiteración para denunciar:</strong> un solo acto grave de acoso laboral
+            <strong>No exige reiteración para denunciar:</strong> un solo acto que constituya acoso laboral
             o violencia puede ser denunciado e investigado.
           </li>
           <li>
@@ -143,14 +150,15 @@ const fuentes = resolverFuentes([
           <li>
             <strong>Dónde denunciar:</strong> puedes denunciar por los canales internos de tu empleador
             o directamente ante la
-            <a href="https://www.dt.gob.cl/" rel="external noopener noreferrer"
-              >Dirección del Trabajo (DT)</a
+            <a
+              href="https://www.dt.gob.cl/portal/1626/w3-article-126452.html"
+              rel="external noopener noreferrer">Dirección del Trabajo (DT)</a
             >.
           </li>
         </ul>
       </section>
 
-      <section>
+      <section id="derechos">
         <h2>4. Tus derechos al atenderte en salud mental</h2>
         <p>
           Dos leyes chilenas resguardan tu relación con cualquier profesional, consultorio, clínica
@@ -196,72 +204,3 @@ const fuentes = resolverFuentes([
     </footer>
   </article>
 </Base>
-
-<style>
-  .articulo-guia {
-    margin-block: var(--space-8) var(--space-16);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-8);
-  }
-
-  .guia-encabezado {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    padding-bottom: var(--space-6);
-    border-bottom: 1px solid var(--color-line);
-  }
-
-  .eyebrow {
-    font-size: var(--text-xs);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--color-green-700);
-    margin: 0;
-  }
-
-  h1 {
-    line-height: 1.2;
-    color: var(--color-ink-900);
-    margin: 0;
-  }
-
-  .lede {
-    font-size: var(--text-lg);
-    line-height: 1.6;
-    color: var(--color-ink-600);
-    margin: 0;
-  }
-
-  .guia-cuerpo {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
-    font-size: var(--text-base);
-    line-height: 1.7;
-    color: var(--color-ink-900);
-  }
-
-  .guia-cuerpo h2 {
-    font-size: var(--text-xl);
-    line-height: 1.3;
-    color: var(--color-ink-900);
-    margin-top: var(--space-6);
-    margin-bottom: var(--space-3);
-  }
-
-  .guia-cuerpo p {
-    margin: 0 0 var(--space-4);
-  }
-
-  .guia-cuerpo ul {
-    margin: 0 0 var(--space-4);
-    padding-left: 1.5rem;
-  }
-
-  .guia-cuerpo li + li {
-    margin-top: var(--space-2);
-  }
-</style>

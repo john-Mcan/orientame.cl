@@ -15,25 +15,19 @@ nivelUrgencia: sin-regla
 fuentes:
   - id: ops-tiempos-estres
     titulo: 'En tiempos de estrés, haz lo que importa: una guía ilustrada'
-    organizacion: 'Organización Panamericana de la Salud (OPS/OMS)'
-    url: 'https://www.paho.org/es/documentos/tiempos-estres-haz-lo-que-importa-guia-ilustrada'
+    organizacion: 'Organización Mundial de la Salud (OMS)'
+    url: 'https://www.who.int/es/publications/b/53604'
     consultadoEl: 2026-12-04
     notas: 'Ofrece habilidades prácticas de autocuidado y manejo del estrés aplicables a personas que cuidan a otros.'
-  - id: midap-portal
-    titulo: 'Instituto Milenio de Investigación en Depresión y Personalidad (MIDAP)'
-    organizacion: 'Instituto Milenio MIDAP (Chile)'
-    url: 'https://midap.org/'
-    consultadoEl: 2026-12-04
-    notas: 'Centro chileno de investigación con recursos y divulgación para familias y cuidadores en salud mental.'
 afirmacionesTrazables:
-  - texto: 'La guía de la OPS/OMS destaca que practicar pausas breves, conectar con los propios valores y tratarse con amabilidad ayuda a sostener el bienestar en períodos de estrés prolongado.'
+  - texto: 'La guía de la OMS propone ejercicios breves para afrontar el estrés, entre ellos conectar con lo que te importa y tratarte con amabilidad.'
     fuenteIds:
       - ops-tiempos-estres
 ---
 
-Acompañar a una pareja, familiar o amigo que está atravesando un momento difícil en salud mental puede volverse silenciosamente agotador. Muchas personas cuidadoras sienten culpa si descansan, si salen con amigos o si reconocen que también están cansadas o frustradas.
+Acompañar a una pareja, familiar o amigo que está atravesando un momento difícil en salud mental puede volverse silenciosamente agotador. También puede aparecer culpa al descansar o al reconocer que necesitas apoyo.
 
-Cuidarte a ti no es egoísmo ni abandono: es la única forma de poder seguir presente en el tiempo sin enfermarte tú también.
+Puedes acompañar y reservar tiempo para tus propias necesidades.
 
 ## Señales de que estás cargando demasiado
 
@@ -45,13 +39,13 @@ Cuidarte a ti no es egoísmo ni abandono: es la única forma de poder seguir pre
 ## Límites sanos que protegen a ambos
 
 - **Recuerda tu rol:** eres pareja, madre, padre, hermano o amigo —no su terapeuta ni su servicio de emergencias 24/7—.
-- **Sé honesto sobre lo que sí puedes dar:** es mucho más cuidadoso decir _«hoy puedo acompañarte media hora después del trabajo, después necesito descansar»_ que prometer disponibilidad total y terminar explotando por agotamiento.
-- **Comparte la carga:** siempre que sea posible, no seas la única persona que sabe lo que está pasando. Distribuir apoyos concretos entre familiares, amigos o equipos de salud alivia enormemente.
+- **Di qué apoyo puedes ofrecer hoy:** es mucho más cuidadoso decir _«hoy puedo acompañarte media hora después del trabajo, después necesito descansar»_ que prometer disponibilidad total y terminar explotando por agotamiento.
+- **Comparte la carga:** siempre que sea posible, no seas la única persona que sabe lo que está pasando. Puedes preguntar si alguien puede tomar una tarea concreta, como acompañar a una hora o llamar en la tarde.
 
 ## Pequeñas prácticas para sostenerte
 
-La guía de la OPS/OMS destaca que practicar pausas breves, conectar con los propios valores y tratarse con amabilidad ayuda a sostener el bienestar en períodos de estrés prolongado.
+La guía de la OMS propone ejercicios breves para afrontar el estrés, entre ellos conectar con lo que te importa y tratarte con amabilidad.
 
-- Reserva espacios innegociables de descanso, aunque sean cortos.
+- Si te sirve, reserva una pausa corta que puedas tomar hoy.
 - Permítete hablar con alguien de confianza sobre **cómo estás tú**, no solo sobre cómo está la persona a la que acompañas.
 - Si notas que el desgaste ya está afectando tu propio sueño o ánimo, tú también tienes derecho a consultar en tu [CESFAM](/donde) o con un profesional de salud mental.

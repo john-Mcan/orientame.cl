@@ -1,5 +1,7 @@
-import { useEffect, useMemo, useState } from 'preact/hooks';
-import { normalizarTexto, type ComunaDirectorio } from '@/lib/resources';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { ICONOS } from '@/lib/iconos';
+import { normalizarTexto } from '@/lib/filtros-recursos';
+import type { ComunaDirectorio } from '@/lib/resources';
 
 interface RegionOpcion {
   readonly nombre: string;
@@ -14,6 +16,7 @@ interface Props {
 export default function ComunaFinder({ comunas, regiones }: Props) {
   const [montado, setMontado] = useState(false);
   const [consulta, setConsulta] = useState('');
+  const campoBusqueda = useRef<HTMLInputElement>(null);
   const [region, setRegion] = useState('todas');
 
   useEffect(() => setMontado(true), []);
@@ -26,11 +29,12 @@ export default function ComunaFinder({ comunas, regiones }: Props) {
       const clave = normalizarTexto(`${c.nombre} ${c.region}`);
       return clave.includes(q);
     });
-    return q && region === 'todas' ? filtradas.slice(0, 18) : filtradas;
+    return filtradas;
   }, [comunas, consulta, region]);
 
   if (!montado) return null;
 
+  const visibles = consulta.trim() && region === 'todas' ? resultados.slice(0, 18) : resultados;
   const hayFiltro = consulta.trim() !== '' || region !== 'todas';
 
   return (
@@ -40,6 +44,7 @@ export default function ComunaFinder({ comunas, regiones }: Props) {
           <label for="buscar-comuna-input">Escribe tu comuna o región</label>
           <input
             id="buscar-comuna-input"
+            ref={campoBusqueda}
             type="search"
             value={consulta}
             placeholder="Ej.: Valdivia, Maipú, Concepción, Ñuñoa…"
@@ -70,29 +75,51 @@ export default function ComunaFinder({ comunas, regiones }: Props) {
           {resultados.length > 0 ? (
             <>
               <p class="finder-estado">
-                {resultados.length === 1
-                  ? '1 comuna encontrada.'
-                  : `${resultados.length} comunas encontradas.`}{' '}
+                {visibles.length < resultados.length
+                  ? 'Mostrando ' +
+                    visibles.length +
+                    ' de ' +
+                    resultados.length +
+                    ' comunas. Elige una región o precisa el nombre.'
+                  : resultados.length === 1
+                    ? '1 comuna encontrada.'
+                    : `${resultados.length} comunas encontradas.`}{' '}
                 <button
                   type="button"
                   class="finder-limpiar"
                   onClick={() => {
                     setConsulta('');
                     setRegion('todas');
+                    campoBusqueda.current?.focus();
                   }}
                 >
                   Limpiar búsqueda
                 </button>
               </p>
               <div class="enlaces-comunas">
-                {resultados.map((c) => (
+                {visibles.map((c) => (
                   <a
                     key={`${c.regionSlug}/${c.slug}`}
                     href={`/donde/${c.regionSlug}/${c.slug}`}
                     class="tarjeta-comuna"
                   >
                     <span class="comuna-region">{c.region}</span>
-                    <span class="comuna-nombre">{c.nombre}</span>
+                    <span class="comuna-nombre">
+                      {c.nombre}
+                      <svg
+                        class="comuna-flecha"
+                        aria-hidden="true"
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        dangerouslySetInnerHTML={{ __html: ICONOS['flecha-derecha'] }}
+                      />
+                    </span>
                     <span class="comuna-detalle">{c.resumen}</span>
                   </a>
                 ))}

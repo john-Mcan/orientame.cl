@@ -75,24 +75,22 @@
     "regionSlug": "nacional",
     "telefono": "1412",
     "telefonoMarcar": "1412",
-    "web": "https://www.senda.gob.cl/informacion-sobre-drogas/fono-drogas-y-alcohol-1412/",
-    "costo": "desconocido",
+    "web": "https://sschiloe.redsalud.gob.cl/reforzando-el-llamado-a-la-prevencion-y-el-autocuidado-servicio-de-salud-chiloe-impulsa-campana-prevenir-es-cuidar/",
+    "costo": "gratuito",
     "requisitos": ["No exige inscripción ni derivación"],
     "canales": ["telefono"],
     "modalidad": "remoto",
-    "pasosAcceso": [
-      "Marca 1412.",
-      "Consulta las condiciones vigentes de horario y costo en la página oficial de SENDA enlazada más abajo: no las hemos podido comprobar de forma directa."
-    ],
+    "pasosAcceso": ["Marca 1412."],
+    "horarios": "Las 24 horas, todos los días",
     "audiencias": ["adultos", "familias", "jovenes"],
-    "notas": "Línea de SENDA sobre consumo de drogas y alcohol, para quien consume y para personas cercanas. Ficha pendiente de verificación directa: la página oficial bloquea la consulta automatizada y no hemos confirmado horario ni costo en un navegador.",
+    "notas": "Línea de SENDA sobre consumo de drogas y alcohol, para quien consume y para personas cercanas.",
     "estado": "requiere-revision",
     "nivel": "A",
     "fuente": {
-      "nombre": "SENDA · Fono Drogas y Alcohol 1412",
-      "url": "https://www.senda.gob.cl/informacion-sobre-drogas/fono-drogas-y-alcohol-1412/",
+      "nombre": "Servicio de Salud Chiloé · Campaña Prevenir es Cuidar",
+      "url": "https://sschiloe.redsalud.gob.cl/reforzando-el-llamado-a-la-prevencion-y-el-autocuidado-servicio-de-salud-chiloe-impulsa-campana-prevenir-es-cuidar/",
       "tipo": "oficial",
-      "consultadoEl": "2026-09-03"
+      "consultadoEl": "2026-12-05"
     }
   },
   {
@@ -112,16 +110,16 @@
       "Accede al chat de orientación y contención psicosocial, atendido por profesionales de psicología.",
       "También ofrece guías sobre ansiedad, depresión, autocuidado y relaciones."
     ],
-    "horarios": "Consultar horarios vigentes del chat directamente en la plataforma",
+    "horarios": "Lunes a viernes de 10:00 a 22:00 y sábados de 11:00 a 17:00",
     "audiencias": ["jovenes"],
     "notas": "Alternativa gratuita por texto para jóvenes que prefieren no hablar por teléfono. Es un espacio de orientación y contención, no de psicoterapia continua.",
     "estado": "verificado",
     "nivel": "B",
     "fuente": {
       "nombre": "Instituto Nacional de la Juventud (INJUV) · Hablemos de Todo",
-      "url": "https://www.injuv.gob.cl/hablemosdetodo",
+      "url": "https://www.chileatiende.gob.cl/fichas/102492/1/pdf",
       "tipo": "oficial",
-      "consultadoEl": "2026-12-04"
+      "consultadoEl": "2026-12-05"
     },
     "verificadoPor": "Equipo editorial orientame.cl",
     "verificadoEl": "2026-12-04",
@@ -137,24 +135,24 @@
     "telefonoMarcar": "1515",
     "web": "https://www.linealibre.cl/",
     "costo": "gratuito",
-    "rangoPrecio": "Gratuito por teléfono y chat web",
+    "rangoPrecio": "Gratuito por teléfono y chat",
     "requisitos": ["Dirigido a niñas, niños y adolescentes en Chile"],
     "canales": ["telefono", "web"],
     "modalidad": "remoto",
     "pasosAcceso": [
-      "Llama gratis al 1515 o ingresa al chat en linealibre.cl.",
+      "Llama al 1515 o busca el chat en la app Línea Libre.",
       "Te atiende un profesional de psicología para contención, orientación o apoyo frente a situaciones de malestar o vulneración."
     ],
-    "horarios": "Consultar horarios vigentes en linealibre.cl",
+    "horarios": "Lunes a sábado de 10:00 a 22:00",
     "audiencias": ["jovenes", "familias"],
     "notas": "Canal confidencial de apoyo psicológico para infancia y adolescencia, disponible tanto por voz como por mensajería.",
     "estado": "verificado",
     "nivel": "B",
     "fuente": {
       "nombre": "Fundación Para la Confianza · Línea Libre 1515",
-      "url": "https://www.linealibre.cl/",
+      "url": "https://www.linealibre.cl/tuve-relaciones-sexuales-sin-proteccion/",
       "tipo": "institucional",
-      "consultadoEl": "2026-12-04"
+      "consultadoEl": "2026-12-05"
     },
     "verificadoPor": "Equipo editorial orientame.cl",
     "verificadoEl": "2026-12-04",
@@ -203,7 +201,7 @@
     "telefonoMarcar": "1455",
     "web": "https://www.sernameg.gob.cl/",
     "costo": "gratuito",
-    "rangoPrecio": "Gratuito desde teléfonos fijos y celulares (incluso sin saldo)",
+    "rangoPrecio": "Gratuito",
     "requisitos": ["Para mujeres que viven o presencian violencia de género, y su red de apoyo"],
     "canales": ["telefono", "web"],
     "modalidad": "remoto",
@@ -211,16 +209,16 @@
       "Marca 1455 para recibir orientación, contención e información sobre rutas de protección y apoyo psicosocial o jurídico.",
       "También puedes escribir al WhatsApp Mujer +56 9 9700 7000 si no puedes hablar por voz."
     ],
-    "horarios": "Todos los días del año (revisar extensión horaria vigente en sernameg.gob.cl)",
+    "horarios": "Todos los días, incluidos festivos, de 08:00 a medianoche",
     "audiencias": ["adultos", "jovenes", "familias"],
     "notas": "Servicio público del Ministerio de la Mujer y la Equidad de Género. Ante peligro físico inmediato, llama a Carabineros (133) o SAMU (131).",
     "estado": "verificado",
     "nivel": "B",
     "fuente": {
       "nombre": "Servicio Nacional de la Mujer y la Equidad de Género (SernamEG)",
-      "url": "https://www.sernameg.gob.cl/",
+      "url": "https://www.sernameg.gob.cl/2026/09/15/sernameg-los-rios-y-seremi-de-la-mujer-llaman-a-prevenir-y-denunciar-hechos-de-violencia-en-fiestas-patrias/",
       "tipo": "oficial",
-      "consultadoEl": "2026-12-04"
+      "consultadoEl": "2026-12-05"
     },
     "verificadoPor": "Equipo editorial orientame.cl",
     "verificadoEl": "2026-12-04",
@@ -276,16 +274,16 @@
     "pasosAcceso": [
       "Llama al 800 400 035 para recibir orientación, contención e información sobre derechos y programas públicos para personas mayores."
     ],
-    "horarios": "Horario hábil (confirmar detalle en senama.gob.cl)",
+    "horarios": "Lunes a viernes de 09:00 a 18:00",
     "audiencias": ["adultos", "personas-mayores", "familias"],
     "notas": "Línea nacional del Servicio Nacional del Adulto Mayor para consultas de apoyo social, derechos y acompañamiento.",
     "estado": "verificado",
     "nivel": "B",
     "fuente": {
       "nombre": "Servicio Nacional del Adulto Mayor (SENAMA)",
-      "url": "https://www.senama.gob.cl/",
+      "url": "https://www.ventanillaunicasocial.gob.cl/ficha/236/fono-mayor",
       "tipo": "oficial",
-      "consultadoEl": "2026-12-04"
+      "consultadoEl": "2026-12-05"
     },
     "verificadoPor": "Equipo editorial orientame.cl",
     "verificadoEl": "2026-12-04",

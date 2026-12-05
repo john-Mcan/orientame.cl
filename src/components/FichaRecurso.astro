@@ -1,12 +1,15 @@
 ---
 import { textoBusqueda, type Recurso } from '@/lib/resources';
+import { getFuente } from '@/data/fuentes';
 import SelloRevision from './SelloRevision.astro';
 
 interface Props {
   recurso: Recurso;
+  nivelTitulo?: 3 | 4;
 }
 
-const { recurso } = Astro.props;
+const { recurso, nivelTitulo = 3 } = Astro.props;
+const Titulo = nivelTitulo === 4 ? 'h4' : 'h3';
 
 const tipoEtiquetas: Record<string, string> = {
   cesfam: 'CESFAM · Atención primaria',
@@ -46,20 +49,19 @@ const modalidadEtiquetas: Record<string, string> = {
   data-modalidad={recurso.modalidad}
   data-busqueda={textoBusqueda(recurso)}
 >
-  {
-    /* Lo que se ve sin abrir nada es lo que sirve para decidir si este centro te sirve y para
-      llegar a él: qué es, dónde queda y a qué número llamar. El resto —requisitos, horarios,
-      pasos, fuente— vive en el desplegable. Antes la ficha mostraba todo y medía 1.100 px en
-      móvil: treinta y una fichas hacían una página de 23.000 px, y el objetivo es cubrir el
-      país entero. */
-  }
   <header class="ficha-encabezado">
     <p class="ficha-meta">
       <span class="ficha-tipo">{tipoEtiquetas[recurso.tipo] ?? recurso.tipo}</span>
       {recurso.comuna && <span>{recurso.comuna}</span>}
-      <span>{costoEtiquetas[recurso.costo]}</span>
+      <span
+        >{
+          recurso.fuente.url === getFuente('deis-registro-establecimientos')?.url
+            ? 'Copago Cero con Fonasa en la red pública'
+            : costoEtiquetas[recurso.costo]
+        }</span
+      >
     </p>
-    <h3 id={`titulo-${recurso.id}`} class="ficha-titulo">{recurso.nombre}</h3>
+    <Titulo id={`titulo-${recurso.id}`} class="ficha-titulo">{recurso.nombre}</Titulo>
   </header>
 
   <div class="ficha-resumen">

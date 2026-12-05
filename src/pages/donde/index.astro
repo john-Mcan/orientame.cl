@@ -7,14 +7,7 @@ import Icon from '@components/Icon.astro';
 import FichaRecurso from '@components/FichaRecurso.astro';
 import ComunaFinder from '@components/islands/ComunaFinder';
 import ResourceFinder from '@components/islands/ResourceFinder';
-import {
-  COMUNAS,
-  COMUNAS_PILOTO,
-  FECHA_DEIS,
-  REGIONES,
-  getRecursosCurados,
-  recursosDeis,
-} from '@/lib/resources';
+import { COMUNAS, FECHA_DEIS, REGIONES, getRecursosCurados, recursosDeis } from '@/lib/resources';
 
 const recursosCurados = getRecursosCurados();
 
@@ -42,6 +35,11 @@ const costos = unicos(recursosCurados.map((r) => r.costo)).map((valor) => ({
   valor,
   etiqueta: ETIQUETAS_COSTO[valor] ?? valor,
 }));
+const comunasDeRecursos = COMUNAS.filter((comuna) =>
+  recursosCurados.some(
+    (recurso) => recurso.comunaSlug === comuna.slug && recurso.regionSlug === comuna.regionSlug,
+  ),
+).map(({ slug, nombre }) => ({ slug, nombre }));
 const regionesResumen = REGIONES.map((r) => ({ nombre: r.nombre, slug: r.slug }));
 ---
 
@@ -56,7 +54,7 @@ const regionesResumen = REGIONES.map((r) => ({ nombre: r.nombre, slug: r.slug })
       indexable
       eyebrow="Directorio nacional"
       titulo="Dónde encontrar atención de salud mental en Chile"
-      descripcion="Busca tu comuna para ver los centros públicos vigentes (COSAM, CESFAM, CECOSF, hospitales y postas rurales), o revisa más abajo las líneas, chats gratuitos, fundaciones y clínicas universitarias."
+      descripcion="Encuentra centros en tu comuna, líneas gratuitas y alternativas de atención."
     />
   </div>
 
@@ -65,13 +63,11 @@ const regionesResumen = REGIONES.map((r) => ({ nombre: r.nombre, slug: r.slug })
     class="seccion-comunas-nacional reading-shell"
     aria-labelledby="buscar-comuna-titulo"
   >
-    <h2 id="buscar-comuna-titulo" class="seccion-subtitulo">
-      Centros públicos por comuna ({COMUNAS.length} comunas · {recursosDeis.length} centros)
-    </h2>
+    <h2 id="buscar-comuna-titulo" class="seccion-subtitulo">Busca tu comuna</h2>
     <p class="comunas-bajada">
-      Establecimientos públicos vigentes del registro oficial DEIS/MINSAL (actualizado al {
+      {COMUNAS.length} comunas y {recursosDeis.length} establecimientos del registro DEIS/MINSAL ({
         FECHA_DEIS
-      }), con cobertura gratuita para todos los tramos de Fonasa (Copago Cero).
+      }).
     </p>
 
     <ComunaFinder client:idle comunas={COMUNAS} regiones={regionesResumen} />
@@ -129,7 +125,7 @@ const regionesResumen = REGIONES.map((r) => ({ nombre: r.nombre, slug: r.slug })
 
     <ResourceFinder
       client:idle
-      comunas={COMUNAS_PILOTO}
+      comunas={comunasDeRecursos}
       tipos={tipos}
       costos={costos}
       total={recursosCurados.length}
@@ -287,7 +283,8 @@ const regionesResumen = REGIONES.map((r) => ({ nombre: r.nombre, slug: r.slug })
     color: var(--color-green-900);
   }
 
-  .comuna-flecha {
+  .comuna-flecha,
+  .seccion-comunas-nacional :global(.comuna-flecha) {
     display: inline-flex;
     color: var(--color-sage-400);
   }
@@ -314,7 +311,8 @@ const regionesResumen = REGIONES.map((r) => ({ nombre: r.nombre, slug: r.slug })
 
   @media (prefers-reduced-motion: no-preference) {
     .tarjeta-comuna,
-    .comuna-flecha {
+    .comuna-flecha,
+    .seccion-comunas-nacional :global(.comuna-flecha) {
       transition:
         border-color 150ms ease,
         background-color 150ms ease,

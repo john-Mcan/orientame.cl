@@ -38,15 +38,13 @@ afirmacionesTrazables:
 
 El TDAH es un trastorno del neurodesarrollo que comienza en la infancia y en muchos casos continúa durante la vida adulta, afectando la atención, la organización y el control de impulsos. No es falta de voluntad, flojera ni desinterés: tiene que ver con cómo el cerebro regula la atención, la memoria de trabajo y la motivación frente a tareas cotidianas.
 
-Muchas personas llegan a la adultez sin un diagnóstico previo —en especial quienes tuvieron predominio inatento, compensaron con sobreexigencia o fueron evaluadas solo como «distraídas» o «ansiosas» en el colegio— y recién consultan cuando las exigencias del trabajo, la universidad o la vida familiar desbordan sus estrategias de compensación.
+El TDAH puede reconocerse en la adultez aunque las dificultades hayan empezado en la infancia. Si buscas una evaluación, puede servir anotar ejemplos de distintas etapas de tu vida.
 
 ## Cómo suele manifestarse en el día a día
 
 - **Dificultad para iniciar o cerrar tareas:** postergar tareas importantes aunque generen angustia, o saltar de una actividad a otra dejando varias a medias.
 - **Desorganización y manejo del tiempo:** perder objetos con frecuencia, olvidar citas o calcular mal cuánto tiempo tomará una tarea.
 - **Inquietud interna o impulsividad:** sensación de mente acelerada, dificultad para descansar sin culpa, interrumpir conversaciones o tomar decisiones apresuradas.
-- **Hiperfoco selectivo:** poder concentrarse durante horas en algo que genera interés inmediato, mientras tareas rutinarias parecen imposibles de sostener.
-- **Desgaste emocional secundario:** frustración crónica, baja autoestima o síntomas de ansiedad y agotamiento por el esfuerzo constante de «cumplir».
 
 ## Qué requiere una evaluación seria
 
@@ -60,4 +58,4 @@ Los problemas de concentración no siempre son TDAH: la falta de sueño, el estr
 
 ## Dónde consultar en Chile
 
-Puedes iniciar la consulta en tu [CESFAM](/donde) (donde el equipo médico puede evaluar y derivar a especialidad si corresponde) o consultar con neurología/psiquiatría y psicología clínica vía bono Fonasa MLE, clínicas universitarias o consulta privada. Si te cuesta concentrarte y quieres explorar más, revisa [no puedo concentrarme ni terminar lo que empiezo](/siento/no-puedo-concentrarme-ni-terminar-nada).
+Puedes iniciar la consulta en tu [CESFAM](/donde) (donde el equipo médico puede evaluar y derivar a especialidad si corresponde) o preguntar en un centro particular si evalúa TDAH en personas adultas y qué cobertura acepta. Si te cuesta concentrarte y quieres explorar más, revisa [no puedo concentrarme ni terminar lo que empiezo](/siento/no-puedo-concentrarme-ni-terminar-nada).

@@ -58,7 +58,6 @@ const puntajeMaximo = data.rangos.reduce((mayor, rango) => Math.max(mayor, rango
     data-pagefind-filter="seccion:Autoevaluaciones"
   >
     <header class="instrumento-encabezado">
-      <EditorialStatus status={selloEditorial} date={fechaVerificacion} />
       <h1 data-pagefind-meta="title">{data.titulo}</h1>
       <p class:list={['lede', { 'texto-amplio': data.descripcionMovil }]}>{data.descripcion}</p>
       {
@@ -141,13 +140,21 @@ const puntajeMaximo = data.rangos.reduce((mayor, rango) => Math.max(mayor, rango
       </dl>
     </section>
 
-    <footer>
+    <footer class="instrumento-fuentes">
+      <div data-pagefind-ignore>
+        <EditorialStatus status={selloEditorial} date={fechaVerificacion} />
+      </div>
       <SourceList sources={fuentes} />
     </footer>
   </article>
 </Base>
 
 <style>
+  .instrumento-fuentes {
+    display: grid;
+    gap: var(--space-3);
+  }
+
   .instrumento {
     display: flex;
     flex-direction: column;

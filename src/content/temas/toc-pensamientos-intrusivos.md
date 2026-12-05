@@ -38,14 +38,14 @@ Ese alivio suele durar poco, lo que atrapa a la persona en un ciclo que consume 
 
 ## Obsesiones y pensamientos intrusivos
 
-Los pensamientos intrusivos son ideas, imágenes o impulsos que aparecen sin que los busques y que generan incomodidad, miedo o culpa porque **van en contra de tus propios valores**. Pueden girar en torno a:
+Los pensamientos intrusivos son ideas, imágenes o impulsos que aparecen sin que los busques y que generan incomodidad, miedo o culpa. Pueden girar en torno a:
 
 - Miedo a contaminarse o enfermarse.
 - Duda persistente (revisar una y otra vez la llave del gas, la puerta o un correo ya enviado).
 - Pensamientos violentos, sexuales o dañinos indeseados que asustan a quien los tiene.
 - Necesidad rígida de simetría, orden exacto o certeza absoluta.
 
-Tener un pensamiento intrusivo no significa que quieras actuar sobre él ni que te defina como persona. Precisamente te genera tanta angustia porque choca con lo que valoras.
+Tener un pensamiento intrusivo no significa que quieras actuar sobre él ni que te defina como persona.
 
 ## Compulsiones visibles y mentales
 
@@ -54,8 +54,8 @@ Las compulsiones no siempre se ven desde afuera. Además de lavarse las manos, o
 ## Qué tratamientos tienen respaldo
 
 - **Psicoterapia especializada:** La terapia cognitivo-conductual con exposición y prevención de respuesta es uno de los tratamientos psicoterapéuticos con mayor respaldo clínico para el TOC. Ayuda a romper el ciclo aprendiendo gradualmente a tolerar la incertidumbre sin realizar la compulsión.
-- **Tratamiento farmacológico:** Cuando el cuadro es moderado o intenso, un médico psiquiatra puede indicar medicación específica (generalmente inhibidores selectivos de la recaptación de serotonina) combinada con psicoterapia.
+- **Tratamiento farmacológico:** El NIMH describe la medicación como otra opción. Un profesional puede evaluar si corresponde y si conviene combinarla con psicoterapia.
 
 ## Dónde consultar en Chile
 
-Si estos pensamientos o rituales te quitan más de una hora al día o te generan mucha vergüenza o sufrimiento, puedes consultar en tu [CESFAM](/donde) o buscar un profesional de psicología o psiquiatría con formación en terapia cognitivo-conductual. Al elegir profesional, en [cómo elegir](/primera-vez/como-elegir) te explicamos cómo preguntar por su experiencia en este abordaje.
+Si estos pensamientos o rituales te generan malestar o interfieren con tu día, puedes consultar en tu [CESFAM](/donde) o buscar un profesional de psicología o psiquiatría con formación en terapia cognitivo-conductual. Al elegir profesional, en [cómo elegir](/primera-vez/como-elegir) te explicamos cómo preguntar por su experiencia en este abordaje.

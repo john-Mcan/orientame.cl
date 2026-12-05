@@ -12,6 +12,7 @@ interface Props {
 
 const { pieza } = Astro.props;
 const data = pieza.data;
+const guiaUrgencia = pieza.id === 'cuando-alguien-habla-de-suicidio';
 const fechaVerificacion = data.verificadoEl?.toISOString().split('T')[0];
 const fuentes = data.fuentes.map((fuente) => ({
   name: `${fuente.titulo} (${fuente.organizacion})`,
@@ -35,7 +36,6 @@ const selloEditorial =
       items={[
         { label: 'Inicio', href: '/' },
         { label: 'Acompañar a alguien', href: '/acompanar' },
-        { label: data.titulo },
       ]}
     />
   </div>
@@ -46,9 +46,6 @@ const selloEditorial =
     data-pagefind-filter="seccion:Acompañar a alguien"
   >
     <header class="articulo-encabezado">
-      <div class="meta-editorial">
-        <EditorialStatus status={selloEditorial} date={fechaVerificacion} />
-      </div>
       <h1 class="articulo-titulo" data-pagefind-meta="title">{data.titulo}</h1>
       <p class:list={['articulo-bajada', { 'texto-amplio': data.descripcionMovil }]}>
         {data.descripcion}
@@ -62,39 +59,43 @@ const selloEditorial =
       }
     </header>
 
-    <Notice title="Acompañar no es reemplazar atención profesional">
-      {
-        data.incluyeMenores ? (
+    {
+      guiaUrgencia && (
+        <Notice title="Si hay peligro inmediato" tone="urgent">
           <p>
-            Esta guía entrega orientación general para madres, padres y personas adultas que
-            acompañan a un adolescente. No reemplaza una evaluación médica o psicológica
-            profesional.
+            <a href="/urgencia">Contacta ayuda inmediata</a>. Si puedes quedarte con la persona de
+            forma segura, acompáñala mientras llega la ayuda.
           </p>
-        ) : (
-          <p>
-            Estas ideas ofrecen orientación práctica para acompañar a una persona cercana. No sirven
-            para diagnosticar ni reemplazan atención profesional.
-          </p>
-        )
-      }
-    </Notice>
+        </Notice>
+      )
+    }
 
     <div class="articulo-contenido"><slot /></div>
 
-    <section class="siguiente" aria-labelledby="siguiente-titulo">
-      <p class="eyebrow">Siguiente paso</p>
-      <h2 id="siguiente-titulo">Un siguiente paso posible</h2>
-      <p>
-        Si la persona quiere conocer opciones, pueden revisar juntos
-        <a href="/donde">dónde consultar en Chile</a>. También pueden detenerse y volver después.
-      </p>
-      <p>
-        Si tú o alguien cercano corre peligro ahora, la página de
-        <a href="/urgencia">ayuda inmediata</a> reúne canales oficiales disponibles en Chile.
-      </p>
-    </section>
+    {
+      !guiaUrgencia && (
+        <section class="siguiente" aria-labelledby="siguiente-titulo">
+          <p class="eyebrow">Siguiente paso</p>
+          <h2 id="siguiente-titulo">Un siguiente paso posible</h2>
+          <p>
+            Si la persona quiere conocer opciones, pueden revisar juntos
+            <a href="/donde">dónde consultar en Chile</a>. También pueden detenerse y volver
+            después.
+          </p>
+          <p>
+            Si tú o alguien cercano corre peligro ahora, la página de
+            <a href="/urgencia">ayuda inmediata</a> reúne canales oficiales disponibles en Chile.
+          </p>
+        </section>
+      )
+    }
 
-    <footer><SourceList sources={fuentes} /></footer>
+    <footer>
+      <div class="meta-editorial" data-pagefind-ignore>
+        <EditorialStatus status={selloEditorial} date={fechaVerificacion} />
+      </div>
+      <SourceList sources={fuentes} />
+    </footer>
   </article>
 </Base>
 
@@ -117,6 +118,7 @@ const selloEditorial =
   }
 
   .meta-editorial {
+    margin-bottom: var(--space-3);
     display: flex;
     align-items: center;
   }

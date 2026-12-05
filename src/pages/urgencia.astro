@@ -11,9 +11,10 @@ const fuentesRegistro = resolverFuentes([
   'minsal-linea-4141',
   'chileatiende-salud-responde',
   'senda-fono-1412',
-  'sernameg-portal',
-  'injuv-hablemos-de-todo',
-  'senama-portal',
+  'sernameg-horarios',
+  'injuv-horarios',
+  'linea-libre-horarios',
+  'senama-fono-mayor',
 ]).map((f) => ({
   name: `${f.titulo} (${f.organizacion})`,
   url: f.url,
@@ -26,11 +27,6 @@ const sources = [
     name: 'Preguntas frecuentes — SAMU Metropolitano',
     url: 'https://www.samu.cl/preguntas-frecuentes/',
     note: 'consulta realizada el 31 de agosto de 2026',
-  },
-  {
-    name: 'Fundación Para la Confianza — Línea Libre 1515',
-    url: 'https://www.linealibre.cl/',
-    note: 'consulta realizada el 4 de diciembre de 2026',
   },
 ];
 ---
@@ -118,25 +114,27 @@ const sources = [
       <h2 id="otros-canales-titulo">Otros canales gratuitos y especializados en Chile</h2>
       <p>
         Si buscas apoyo por chat o una línea dedicada a una situación específica, estos servicios
-        son gratuitos y confidenciales:
+        ofrecen orientación gratuita. Revisa el horario antes de elegir un canal.
       </p>
       <ul class="lista-canales">
         <li>
           <strong>Violencia de género (SernamEG):</strong> llama al
-          <a href="tel:1455">1455</a> (gratis, incluso sin saldo) o escribe al WhatsApp Mujer
-          <strong>+56 9 9700 7000</strong>.
+          <a href="tel:1455">1455</a> o <a href="https://wa.me/56997007000"
+            >escribe a WhatsApp Mujer</a
+          >. Todos los días, incluidos festivos, de 08:00 a medianoche.
         </li>
         <li>
           <strong>Niñas, niños y adolescentes (Línea Libre):</strong> llama al
           <a href="tel:1515">1515</a> o escribe por chat en
           <a href="https://www.linealibre.cl/" rel="external noopener noreferrer">linealibre.cl</a>.
+          De lunes a sábado, de 10:00 a 22:00.
         </li>
         <li>
           <strong>Jóvenes de 15 a 29 años por chat (INJUV — Hablemos de Todo):</strong> orientación psicológica
           gratuita por texto en
           <a href="https://www.injuv.gob.cl/hablemosdetodo" rel="external noopener noreferrer"
-            >injuv.gob.cl/hablemosdetodo</a
-          >.
+            >Hablemos de Todo</a
+          >. De lunes a viernes, de 10:00 a 22:00, y sábados, de 11:00 a 17:00.
         </li>
         <li>
           <strong>Consumo de drogas o alcohol (SENDA):</strong> llama al
@@ -144,7 +142,7 @@ const sources = [
         </li>
         <li>
           <strong>Personas mayores (SENAMA — Fono Mayor):</strong> llama al
-          <a href="tel:+56800400035">800 400 035</a>.
+          <a href="tel:+56800400035">800 400 035</a>. De lunes a viernes, de 09:00 a 18:00.
         </li>
       </ul>
       <p>

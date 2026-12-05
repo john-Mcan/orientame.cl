@@ -42,7 +42,7 @@ afirmacionesTrazables:
 
 Según la OMS, el trastorno de estrés postraumático puede desarrollarse tras la exposición a un acontecimiento o serie de acontecimientos extremadamente amenazadores u horribles —como violencia física o sexual, un accidente grave, un asalto, un desastre natural o pérdidas súbitas—.
 
-Que el cuerpo quede en estado de alerta después de algo así es una reacción esperable durante los primeros días o semanas. Hablamos de estrés postraumático cuando, pasado un tiempo, el sistema nervioso sigue reaccionando como si el peligro continuara presente hoy.
+Que el cuerpo quede en estado de alerta después de algo así es una reacción esperable durante los primeros días o semanas. Si los recuerdos, la evitación o la sensación de alerta persisten y afectan tu vida diaria, puedes conversar con un profesional sobre lo que estás viviendo.
 
 ## Manifestaciones principales
 
@@ -53,10 +53,9 @@ Que el cuerpo quede en estado de alerta después de algo así es una reacción e
 
 ## Qué tratamientos tienen respaldo
 
-- **Psicoterapia focalizada en trauma:** Tanto la terapia cognitivo-conductual centrada en el trauma como la terapia EMDR cuentan con respaldo clínico recomendado por la OMS para el tratamiento del TEPT. Permiten procesar el recuerdo en un entorno seguro, sin quedar atrapado en él ni obligado a relatar todo el primer día.
-- **Apoyo farmacológico:** En algunos casos, un médico o psiquiatra puede sugerir medicación para reducir pesadillas, hiperalerta o síntomas depresivos asociados mientras avanza la psicoterapia.
-- **Ritmo propio:** una terapia respetuosa siempre construye primero estabilidad y herramientas de regulación antes de abordar memorias difíciles.
+- **Psicoterapia focalizada en trauma:** Tanto la terapia cognitivo-conductual centrada en el trauma como la terapia EMDR cuentan con respaldo clínico recomendado por la OMS para el tratamiento del TEPT. Puedes preguntar cómo se trabaja con los recuerdos y cómo acordarán el ritmo de las sesiones.
+- **Ritmo propio:** puedes hablar con el equipo sobre qué te preocupa y qué necesitas para sentirte con mayor seguridad en una sesión.
 
 ## Dónde consultar en Chile
 
-Puedes consultar en tu [CESFAM](/donde) (red pública gratuita con Fonasa) o buscar atención especializada en trauma en clínicas universitarias, fundaciones o consulta particular. Si el evento traumático ocurrió en el contexto de tu trabajo o trayecto laboral, también puedes solicitar evaluación en tu **mutualidad** (ACHS, Mutual de Seguridad, IST o ISL); revisa [trabajo, licencias y derechos](/primera-vez/trabajo-licencias-derechos). Si estás viviendo una situación de violencia de género, el Fono **1455** es gratuito y confidencial.
+Puedes consultar en tu [CESFAM](/donde) (red pública gratuita con Fonasa) o buscar atención especializada en trauma y preguntar por experiencia en trauma antes de pedir una hora. Si el evento traumático ocurrió en el contexto de tu trabajo o trayecto laboral, también puedes solicitar evaluación en tu **mutualidad** (ACHS, Mutual de Seguridad, IST o ISL); revisa [trabajo, licencias y derechos](/primera-vez/trabajo-licencias-derechos). Si estás viviendo una situación de violencia de género, el Fono **1455** es gratuito y confidencial.

@@ -24,19 +24,19 @@ fuentes:
     notas: 'Describe que la depresión puede cursar con malestar persistente aun cuando la persona mantiene responsabilidades cotidianas.'
   - id: ops-tiempos-estres
     titulo: 'En tiempos de estrés, haz lo que importa: una guía ilustrada'
-    organizacion: 'Organización Panamericana de la Salud (OPS/OMS)'
-    url: 'https://www.paho.org/es/documentos/tiempos-estres-haz-lo-que-importa-guia-ilustrada'
+    organizacion: 'Organización Mundial de la Salud (OMS)'
+    url: 'https://www.who.int/es/publications/b/53604'
     consultadoEl: 2026-12-04
     notas: 'Guía práctica gratuita en español sobre cómo manejar emociones difíciles sin quedar atrapado en ellas.'
 afirmacionesTrazables:
-  - texto: 'La OMS explica que un episodio depresivo no siempre impide cumplir obligaciones visibles, pero suele afectar el disfrute, la energía y la calidad de vida de forma sostenida.'
+  - texto: 'La OMS describe la pérdida de interés y la falta de energía entre los síntomas de la depresión.'
     fuenteIds:
       - oms-depresion
 ---
 
 Cumplir en el trabajo, responder mensajes con cordialidad y resolver lo urgente no significa que estés bien. Hay personas que pasan meses sosteniendo una rutina «funcional» mientras, apenas cierran la puerta de su casa, sienten vacío, llanto contenido o un cansancio que no se quita durmiendo.
 
-La OMS explica que un episodio depresivo no siempre impide cumplir obligaciones visibles, pero suele afectar el disfrute, la energía y la calidad de vida de forma sostenida. Por eso tanta gente duda de si «tiene derecho» a consultar: como sigue rindiendo hacia afuera, siente que lo suyo no es suficientemente grave.
+La OMS describe la pérdida de interés y la falta de energía entre los síntomas de la depresión. Puedes seguir cumpliendo con tu rutina y aun así encontrar difícil lo que estás viviendo.
 
 ## Cómo se nota ese desgaste silencioso
 
@@ -47,10 +47,10 @@ La OMS explica que un episodio depresivo no siempre impide cumplir obligaciones 
 
 ## Por qué conviene no esperar a «no dar más»
 
-No hace falta colapsar para merecer ayuda. Consultar cuando todavía tienes algo de energía hace más fácil encontrar hora, explicar lo que te pasa y probar cambios sin estar al límite.
+No hace falta colapsar para merecer ayuda. Si quieres hablarlo, puedes empezar por contar qué te cuesta sostener al final del día.
 
 ## Un primer paso pequeño
 
 - **Elegir una sola persona o un espacio profesional** donde no tengas que sostener la cara de que está todo perfecto.
 - **Usar un mensaje ya escrito** si te cuesta partir la conversación; en [qué decir para pedir hora](/primera-vez/que-decir) tienes guiones listos para copiar.
-- **Revisar una autoevaluación breve** como el [OMS-5](/autoevaluacion/oms-5) si te ayuda a ponerle nombre a cómo han estado tus últimas semanas.
+- **Revisar una autoevaluación breve** como el [OMS-5](/autoevaluacion/oms-5) si te ayuda a mirar cómo ha estado tu bienestar en las últimas dos semanas.

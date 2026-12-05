@@ -7,11 +7,13 @@ import Base from '@layouts/Base.astro';
 <Base title="Página no encontrada" description="La página solicitada no existe en orientame.cl.">
   <div class="reading-shell pagina-404">
     <EncabezadoSeccion
-      eyebrow="Error 404"
       titulo="No encontramos esta página"
-      descripcion="Puede que la dirección esté incompleta o que esta ruta todavía no forme parte de la etapa actual."
+      descripcion="Puede que el enlace haya cambiado. Busca lo que venías a leer o vuelve al inicio."
     >
-      <div class="accion-404"><ButtonLink href="/">Volver al inicio</ButtonLink></div>
+      <div class="acciones-404">
+        <ButtonLink href="/buscar">Buscar en el sitio</ButtonLink>
+        <ButtonLink href="/" variant="secondary">Volver al inicio</ButtonLink>
+      </div>
     </EncabezadoSeccion>
   </div>
 </Base>
@@ -21,9 +23,10 @@ import Base from '@layouts/Base.astro';
     padding-block: var(--space-12) var(--space-24);
   }
 
-  /* `ButtonLink` es `inline-flex`: sin un contenedor de bloque queda pegado a la bajada. */
-  .accion-404 {
+  .acciones-404 {
     display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
     margin-top: var(--space-4);
   }
 </style>

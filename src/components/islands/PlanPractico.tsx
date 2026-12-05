@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'preact/hooks';
+import { useMemo, useRef, useState } from 'preact/hooks';
 
 type Foco = 'cansancio' | 'ansiedad' | 'sueno' | 'desgano' | 'trabajo';
 type Energia = 'baja' | 'media' | 'alta';
@@ -148,6 +148,7 @@ export default function PlanPractico() {
   const [habloConAlguien, setHabloConAlguien] = useState(false);
   const [apoyo, setApoyo] = useState<Apoyo>('en-casa');
   const [mostrarPlan, setMostrarPlan] = useState(false);
+  const tituloResultado = useRef<HTMLHeadingElement>(null);
   const [copiado, setCopiado] = useState(false);
 
   const acciones = useMemo(
@@ -252,15 +253,24 @@ export default function PlanPractico() {
         </fieldset>
 
         <div class="controles-acciones">
-          <button type="button" class="boton-primario" onClick={() => setMostrarPlan(true)}>
-            {mostrarPlan ? 'Actualizar mi plan' : 'Ver mi plan práctico'}
+          <button
+            type="button"
+            class="boton-primario"
+            onClick={() => {
+              setMostrarPlan(true);
+              requestAnimationFrame(() => tituloResultado.current?.focus());
+            }}
+          >
+            Ver mi plan práctico
           </button>
         </div>
       </div>
 
       {mostrarPlan && (
         <section class="tarjeta-resumen" aria-labelledby="plan-resultado-titulo" aria-live="polite">
-          <h2 id="plan-resultado-titulo">Cuatro pasos acotados para esta semana</h2>
+          <h2 id="plan-resultado-titulo" ref={tituloResultado} tabIndex={-1}>
+            Cuatro pasos acotados para esta semana
+          </h2>
           <p class="nota-privacidad-resumen">
             No hace falta hacer los cuatro ni hacerlos perfectos. Quédate con los uno o dos que
             sientas posibles hoy.

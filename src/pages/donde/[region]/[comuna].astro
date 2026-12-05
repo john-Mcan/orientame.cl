@@ -10,7 +10,7 @@ import { COMUNAS, getRecursosPorComuna, type ComunaDirectorio } from '@/lib/reso
 import { resolverFuentes } from '@/data/fuentes';
 
 const fuentesAcceso = resolverFuentes([
-  'chileatiende-atencion-fonasa',
+  'ventanilla-copago-cero',
   'deis-registro-establecimientos',
 ]).map((f) => ({
   name: `${f.titulo} (${f.organizacion})`,
@@ -31,6 +31,29 @@ interface Props {
 
 const { comunaInfo } = Astro.props;
 const recursosComuna = getRecursosPorComuna(comunaInfo.regionSlug, comunaInfo.slug);
+const esPrimaria = (tipo: string) => ['cesfam', 'cecosf', 'psr'].includes(tipo);
+const grupos = [
+  {
+    id: 'primaria',
+    titulo: 'Atención primaria',
+    detalle: 'Si quieres consultar por primera vez, pregunta en el centro que te corresponde.',
+    recursos: recursosComuna.filter((r) => esPrimaria(r.tipo)),
+  },
+  {
+    id: 'otros-centros',
+    titulo: 'COSAM, hospitales y otros centros públicos',
+    detalle: 'Confirma qué servicios ofrece cada recinto y si necesitas derivación antes de ir.',
+    recursos: recursosComuna.filter(
+      (r) => !esPrimaria(r.tipo) && r.tipo !== 'clinica-universitaria',
+    ),
+  },
+  {
+    id: 'clinicas',
+    titulo: 'Clínicas universitarias',
+    detalle: 'Consulta los cupos, requisitos y el arancel directamente con la clínica.',
+    recursos: recursosComuna.filter((r) => r.tipo === 'clinica-universitaria'),
+  },
+];
 ---
 
 <Base
@@ -59,17 +82,14 @@ const recursosComuna = getRecursosPorComuna(comunaInfo.regionSlug, comunaInfo.sl
         <p>
           La puerta de entrada es el centro de Atención Primaria (CESFAM, consultorio o posta) donde
           tienes tu inscripción, según tu domicilio o lugar de trabajo. Con
-          <strong>Fonasa Copago Cero</strong>, la atención en toda la red pública es 100% gratuita
-          para todos los tramos (A, B, C y D).
+          <strong>Fonasa Copago Cero</strong>, las prestaciones en la Modalidad de Atención
+          Institucional (red pública) tienen copago $0 para todos los tramos.
         </p>
         <p>
           Si no sabes qué centro te corresponde, llama a Salud Responde al
           <a href="tel:+566003607777" data-siguiente-paso="llamada">600 360 7777</a> (24 horas).
         </p>
       </Notice>
-      <div class="fuentes-aviso">
-        <SourceList sources={fuentesAcceso} />
-      </div>
     </div>
 
     <section class="seccion-recursos" aria-labelledby="recursos-titulo">
@@ -79,11 +99,19 @@ const recursosComuna = getRecursosPorComuna(comunaInfo.regionSlug, comunaInfo.sl
 
       {
         recursosComuna.length > 0 ? (
-          <div class="lista-fichas">
-            {recursosComuna.map((recurso) => (
-              <FichaRecurso recurso={recurso} />
-            ))}
-          </div>
+          grupos
+            .filter((grupo) => grupo.recursos.length)
+            .map((grupo) => (
+              <section class="grupo-fichas" aria-labelledby={grupo.id}>
+                <h3 id={grupo.id}>{grupo.titulo}</h3>
+                <p>{grupo.detalle}</p>
+                <div class="lista-fichas">
+                  {grupo.recursos.map((recurso) => (
+                    <FichaRecurso recurso={recurso} nivelTitulo={4} />
+                  ))}
+                </div>
+              </section>
+            ))
         ) : (
           <Notice title="No encontramos establecimientos publicados en esta comuna">
             <p>
@@ -113,16 +141,26 @@ const recursosComuna = getRecursosPorComuna(comunaInfo.regionSlug, comunaInfo.sl
         descripcion: 'Buscador nacional de 344 comunas, chats gratuitos, fundaciones y clínicas.',
       }}
     />
+
+    <footer class="pie-fuentes">
+      <SourceList sources={fuentesAcceso} />
+    </footer>
   </div>
 </Base>
 
 <style>
+  .grupo-fichas {
+    margin-block: var(--space-8);
+  }
+  .grupo-fichas > p {
+    margin-bottom: var(--space-4);
+  }
   .aviso-inscripcion {
     margin-bottom: var(--space-8);
   }
 
-  .fuentes-aviso {
-    margin-top: var(--space-4);
+  .pie-fuentes {
+    margin-block: var(--space-8);
   }
 
   .seccion-recursos {

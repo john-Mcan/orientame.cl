@@ -1,5 +1,7 @@
 ---
 import Base from '@layouts/Base.astro';
+import '@/styles/guia.css';
+import AtajosArticulo from '@components/AtajosArticulo.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import BloqueSiguientePaso from '@components/BloqueSiguientePaso.astro';
 import SourceList from '@components/SourceList.astro';
@@ -47,14 +49,23 @@ const fuentes = resolverFuentes([
       </p>
     </header>
 
+    <AtajosArticulo
+      enlaces={[
+        { id: 'crianza', texto: 'Embarazo y crianza' },
+        { id: 'adolescencia', texto: 'Acompañar a un adolescente' },
+        { id: 'dependencia', texto: 'Apoyo para el cuidado' },
+        { id: 'descanso', texto: 'Cuidar tu descanso' },
+      ]}
+    />
+
     <div class="guia-cuerpo">
-      <section>
+      <section id="crianza">
         <h2>1. Embarazo, posparto y primera infancia</h2>
         <ul>
           <li>
-            <strong>Chile Crece Más (en tu CESFAM):</strong> los controles prenatales y de niño sano incluyen
-            evaluación de salud mental materna y acompañamiento psicosocial gratuito con Fonasa. Si sientes
-            tristeza intensa, angustia o desconexión en el embarazo o posparto, revisa nuestra guía sobre
+            <strong>Chile Crece Más (en tu CESFAM):</strong> pregunta en tu control prenatal o en el control
+            del bebé por el acompañamiento psicosocial disponible. Si sientes tristeza intensa, angustia
+            o desconexión en el embarazo o posparto, revisa nuestra guía sobre
             <a href="/temas/depresion-posparto-perinatal"
               >depresión posparto y salud mental perinatal</a
             >.
@@ -62,13 +73,15 @@ const fuentes = resolverFuentes([
           <li>
             <strong>Fono Infancia (Fundación Integra):</strong> orientación psicológica gratuita y confidencial
             para madres, padres y cuidadores sobre crianza, emociones y desarrollo infantil llamando al
-            <a href="tel:+56800200818">800 200 818</a> o por WhatsApp al
-            <strong>+56 9 3251 4935</strong>.
+            <a href="tel:+56800200818">800 200 818</a> o <a href="https://wa.me/56932514935"
+              >escribir a Fono Infancia</a
+            >. Atiende de lunes a viernes, de 08:30 a 19:00, para personas que cuidan a niñas y
+            niños menores de 15 años.
           </li>
         </ul>
       </section>
 
-      <section>
+      <section id="adolescencia">
         <h2>2. Si te preocupa tu hijo o hija adolescente</h2>
         <p>
           Preparamos una guía paso a paso sobre cómo abrir conversación sin invadir, qué señales
@@ -77,27 +90,26 @@ const fuentes = resolverFuentes([
         </p>
       </section>
 
-      <section>
+      <section id="dependencia">
         <h2>3. Si cuidas a una persona con dependencia o discapacidad</h2>
         <p>
-          Quienes ejercen cuidados no remunerados de forma continua tienen alto riesgo de desgaste
-          físico y emocional. En Chile puedes tramitar la
+          Si cuidas de forma permanente y sin remuneración, puedes revisar los requisitos de la
           <strong>Credencial de Persona Cuidadora</strong> a través del
-          <a href="https://www.registrosocial.gob.cl/" rel="external noopener noreferrer"
-            >Registro Social de Hogares (RSH)</a
+          <a
+            href="https://www.chileatiende.gob.cl/fichas/112779/1/pdf"
+            rel="external noopener noreferrer">Registro Social de Hogares (RSH)</a
           >.
         </p>
         <Notice title="¿Qué entrega la Credencial de Persona Cuidadora?">
           <p>
             Acredita tu labor de cuidado y otorga <strong>atención preferente</strong> en la red de atención
             primaria de salud (CESFAM), sucursales de Fonasa, ChileAtiende, Registro Civil y otros servicios
-            públicos, reduciendo tiempos de espera cuando necesitas hacer trámites o consultar por tu
-            propia salud.
+            públicos.
           </p>
         </Notice>
       </section>
 
-      <section>
+      <section id="descanso">
         <h2>4. Tu propio descanso y salud mental también importan</h2>
         <p>
           No tienes que esperar a agotarte por completo para pedir relevo o consultar por ti. Revisa
@@ -130,72 +142,3 @@ const fuentes = resolverFuentes([
     </footer>
   </article>
 </Base>
-
-<style>
-  .articulo-guia {
-    margin-block: var(--space-8) var(--space-16);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-8);
-  }
-
-  .guia-encabezado {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    padding-bottom: var(--space-6);
-    border-bottom: 1px solid var(--color-line);
-  }
-
-  .eyebrow {
-    font-size: var(--text-xs);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--color-green-700);
-    margin: 0;
-  }
-
-  h1 {
-    line-height: 1.2;
-    color: var(--color-ink-900);
-    margin: 0;
-  }
-
-  .lede {
-    font-size: var(--text-lg);
-    line-height: 1.6;
-    color: var(--color-ink-600);
-    margin: 0;
-  }
-
-  .guia-cuerpo {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
-    font-size: var(--text-base);
-    line-height: 1.7;
-    color: var(--color-ink-900);
-  }
-
-  .guia-cuerpo h2 {
-    font-size: var(--text-xl);
-    line-height: 1.3;
-    color: var(--color-ink-900);
-    margin-top: var(--space-6);
-    margin-bottom: var(--space-3);
-  }
-
-  .guia-cuerpo p {
-    margin: 0 0 var(--space-4);
-  }
-
-  .guia-cuerpo ul {
-    margin: 0 0 var(--space-4);
-    padding-left: 1.5rem;
-  }
-
-  .guia-cuerpo li + li {
-    margin-top: var(--space-2);
-  }
-</style>

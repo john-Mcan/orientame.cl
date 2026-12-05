@@ -1,5 +1,7 @@
 ---
 import Base from '@layouts/Base.astro';
+import '@/styles/guia.css';
+import AtajosArticulo from '@components/AtajosArticulo.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import BloqueSiguientePaso from '@components/BloqueSiguientePaso.astro';
 import SourceList from '@components/SourceList.astro';
@@ -8,7 +10,9 @@ import Notice from '@components/Notice.astro';
 import { resolverFuentes } from '@/data/fuentes';
 
 const fuentes = resolverFuentes([
-  'chileatiende-atencion-fonasa',
+  'ventanilla-copago-cero',
+  'superdesalud-salud-mental-ges',
+  'superdesalud-reclamo-ges',
   'fonasa-portal',
   'chileatiende-auge-ges',
   'superdesalud-portal',
@@ -43,21 +47,26 @@ const fuentes = resolverFuentes([
       <p class="eyebrow">Costos y coberturas</p>
       <h1 data-pagefind-meta="title">¿Cuánto cuesta la atención de salud mental en Chile?</h1>
       <p class="lede">
-        El costo cambia mucho según la vía que elijas. La red pública es gratuita para todas las
-        personas en Fonasa, y además existen garantías legales (GES), bonos MLE, clínicas
-        universitarias y fundaciones a arancel diferenciado. Acá tienes cómo funciona cada camino en
-        concreto.
+        Revisa cuánto podrías pagar según dónde te atiendas y qué cobertura tengas.
       </p>
     </header>
 
+    <AtajosArticulo
+      enlaces={[
+        { id: 'red-publica', texto: 'Red pública' },
+        { id: 'ges', texto: 'Cobertura GES' },
+        { id: 'bono', texto: 'Consulta con bono Fonasa' },
+      ]}
+    />
+
     <div class="guia-cuerpo">
-      <section>
+      <section id="red-publica">
         <h2>1. Red pública: Fonasa Copago Cero ($0 en todos los tramos)</h2>
         <p>
-          Con <strong>Copago Cero</strong>, todas las personas beneficiarias de Fonasa (tramos A, B,
-          C y D) tienen <strong>atención 100% gratuita</strong> en la red pública de salud: consultorios,
-          CESFAM, COSAM y hospitales. Esto cubre consultas médicas, atenciones con psicólogo o psiquiatra,
-          urgencias, hospitalizaciones y medicamentos entregados en la red.
+          Con <strong>Copago Cero</strong>, las prestaciones de la Modalidad de Atención
+          Institucional (MAI) en la red pública tienen copago $0 para todos los tramos de Fonasa. Si
+          prefieres comprar un bono para atenderte en un centro en convenio, el costo se consulta
+          por separado.
         </p>
         <p>
           <strong>¿Cómo se accede?</strong> La puerta de entrada es el centro de Atención Primaria (CESFAM
@@ -68,61 +77,57 @@ const fuentes = resolverFuentes([
         </p>
       </section>
 
-      <section>
+      <section id="ges">
         <h2>2. Garantías Explícitas en Salud (AUGE-GES) en salud mental</h2>
         <p>
           El régimen <strong>GES</strong> aplica tanto en <strong>Fonasa</strong> como en
           <strong>Isapres</strong> y garantiza por ley acceso, calidad, plazos máximos de atención y protección
-          financiera para problemas de salud específicos. En salud mental cubre cinco cuadros:
+          financiera para problemas de salud específicos. Estos son algunos ejemplos de salud mental:
         </p>
 
-        <div class="tabla-contenedor">
-          <table class="tabla-datos">
-            <thead>
-              <tr>
-                <th scope="col">Problema GES</th>
-                <th scope="col">A quién cubre</th>
-                <th scope="col">Qué incluye en general</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Depresión</strong> (GES N° 34)</td>
-                <td>Personas de 15 años y más</td>
-                <td>
-                  Evaluación, tratamiento médico y psicosocial en APS o especialidad; en depresión
-                  grave, atención por especialista en plazos acotados.
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Trastorno bipolar</strong> (GES N° 75)</td>
-                <td>Personas de 15 años y más</td>
-                <td>
-                  Confirmación diagnóstica por psiquiatra, medicamentos y seguimiento continuo e
-                  intervenciones en caso de hospitalización.
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Esquizofrenia</strong> (GES N° 18)</td>
-                <td>Desde la primera sospecha</td>
-                <td>
-                  Diagnóstico, tratamiento farmacológico y psicosocial y rehabilitación continua con
-                  equipo especialista.
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Consumo perjudicial o dependencia de alcohol y drogas</strong></td>
-                <td>Menores de 20 años</td>
-                <td>Diagnóstico y tratamiento ambulatorio o residencial según severidad.</td>
-              </tr>
-              <tr>
-                <td><strong>Alzheimer y otras demencias</strong></td>
-                <td>Todas las edades</td>
-                <td>Diagnóstico, tratamiento integral y apoyo a cuidadores.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <dl class="coberturas-ges">
+          <div>
+            <dt>Depresión · GES 34</dt><dd>
+              Personas de 15 años y más. <a
+                href="https://www.superdesalud.gob.cl/orientacion-en-salud/depresion-en-personas-de-15-anos-y-mas/"
+                >Ver ficha de depresión</a
+              >.
+            </dd>
+          </div>
+          <div>
+            <dt>Trastorno bipolar · GES 75</dt><dd>
+              Personas de 15 años y más con confirmación diagnóstica. <a
+                href="https://www.superdesalud.gob.cl/orientacion-en-salud/trastorno-bipolar-en-personas-de-15-anos-y-mas/"
+                >Ver ficha de trastorno bipolar</a
+              >.
+            </dd>
+          </div>
+          <div>
+            <dt>Esquizofrenia · GES 15</dt><dd>
+              Personas de cualquier edad, desde la sospecha médica. <a
+                href="https://www.superdesalud.gob.cl/orientacion-en-salud/esquizofrenia/"
+                >Ver ficha de esquizofrenia</a
+              >.
+            </dd>
+          </div>
+          <div>
+            <dt>Consumo de alcohol y drogas · GES 53</dt><dd>
+              Personas menores de 20 años con diagnóstico confirmado de consumo perjudicial o
+              dependencia de riesgo bajo a moderado. <a
+                href="https://www.superdesalud.gob.cl/orientacion-en-salud/consumo-perjudicial-o-dependencia-de-riesgo-bajo-a-moderado-de-alcohol-y-drogas-en-personas-menores-de-20-anos/"
+                >Ver ficha de alcohol y drogas</a
+              >.
+            </dd>
+          </div>
+          <div>
+            <dt>Alzheimer y otras demencias · GES 85</dt><dd>
+              <a
+                href="https://www.superdesalud.gob.cl/orientacion-en-salud/enfermedad-de-alzheimer-y-otras-demencias-2/"
+                >Ver requisitos y prestaciones</a
+              >.
+            </dd>
+          </div>
+        </dl>
 
         <p>
           En <strong>Fonasa</strong>, las atenciones GES dentro de la red pública tienen copago $0.
@@ -136,10 +141,10 @@ const fuentes = resolverFuentes([
             Si venció el plazo garantizado para tu atención, tienes <strong>30 días corridos</strong
             >
             para ingresar un reclamo por escrito en Fonasa o tu Isapre (guarda el comprobante). Tienen
-            <strong>2 días hábiles</strong> para designarte un segundo prestador, que debe atenderte en
-            un máximo de <strong>10 días</strong>. Si no responden o tampoco cumplen, puedes
-            reclamar en la
-            <a href="https://www.superdesalud.gob.cl/" rel="external noopener noreferrer"
+            <strong>2 días</strong> para designarte un segundo prestador, que debe atenderte en un máximo
+            de <strong>10 días</strong>. Si no responden o tampoco cumplen, puedes presentar un
+            segundo reclamo durante los <strong>15 días siguientes</strong> ante la
+            <a href="https://www.superdesalud.gob.cl/tramites/reclamo-contra-fonasa-o-isapres/"
               >Superintendencia de Salud</a
             >
             o llamando al <a href="tel:+566008369000">600 836 9000</a>.
@@ -147,21 +152,19 @@ const fuentes = resolverFuentes([
         </Notice>
       </section>
 
-      <section>
+      <section id="bono">
         <h2>3. Fonasa en consulta privada: Bono de Psicólogo (Modalidad Libre Elección)</h2>
         <p>
           Si estás en Fonasa (tramos B, C o D) y prefieres atenderte con un psicólogo particular con
-          convenio, puedes comprar un <strong>Bono MLE</strong>. La prestación habitual de consulta
-          y psicoterapia individual de 45 minutos corresponde al código <strong>09-02-001</strong>.
+          convenio, pregunta si la atención se puede pagar con un <strong>bono MLE</strong>.
         </p>
         <ul>
           <li>
-            <strong>Cuánto cuesta aproximadamente:</strong> el copago depende del nivel en que esté inscrito
-            el profesional (Nivel 1, 2 o 3). Como referencia general, el copago suele ubicarse entre
-            <strong>$6.500 y $14.500</strong> por sesión, pero el arancel se reajusta cada año; conviene
-            confirmar el monto exacto en el portal de
-            <a href="https://www.fonasa.gob.cl/" rel="external noopener noreferrer">Fonasa</a> o directamente
-            con el profesional.
+            <strong>Cómo confirmar el precio:</strong> pide el nombre o código de la prestación y el RUT
+            del prestador. Con esos datos puedes consultar el valor del bono en <a
+              href="https://www.chileatiende.gob.cl/fichas/119860/1/pdf"
+              >los canales de compra y consulta de Fonasa</a
+            >.
           </li>
           <li>
             <strong>Cómo se compra:</strong> puedes buscar prestadores en convenio y comprar el bono en
@@ -192,10 +195,8 @@ const fuentes = resolverFuentes([
             <a href="/donde/clinicas-universitarias">clínicas universitarias</a>.
           </li>
           <li>
-            <strong>Fundaciones y ONGs de salud mental:</strong> organizaciones como
-            <strong>Fundación PsiConecta</strong> o <strong>Psicólogos por Chile</strong> ofrecen psicoterapia
-            online con arancel diferenciado según tramo Fonasa o ingreso, e incluso turnos gratuitos de
-            primera ayuda psicológica. Están listadas con sus enlaces en
+            <strong>Fundaciones y ONGs de salud mental:</strong> en cada ficha puedes consultar si ofrecen
+            atención en línea, sus aranceles y cómo preguntar por cupos. Revisa los enlaces en
             <a href="/donde">dónde consultar</a>.
           </li>
         </ul>
@@ -204,8 +205,8 @@ const fuentes = resolverFuentes([
       <section>
         <h2>5. Isapres y seguros complementarios</h2>
         <p>
-          En una Isapre, la consulta psicológica y psiquiátrica se bonifica según tu plan (con un
-          porcentaje de cobertura, un tope por sesión y un tope anual de prestaciones). Si tienes un
+          Si tienes Isapre, revisa qué cubre tu plan para consultas psicológicas y psiquiátricas, en
+          qué centros y con qué topes. Si tienes un
           <strong>seguro complementario</strong> (por ejemplo a través de tu trabajo), suele cubrir un
           porcentaje adicional sobre lo que no reembolsó la Isapre.
         </p>
@@ -257,103 +258,22 @@ const fuentes = resolverFuentes([
 </Base>
 
 <style>
-  .articulo-guia {
-    margin-block: var(--space-8) var(--space-16);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-8);
-  }
-
-  .guia-encabezado {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    padding-bottom: var(--space-6);
-    border-bottom: 1px solid var(--color-line);
-  }
-
-  .eyebrow {
-    font-size: var(--text-xs);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--color-green-700);
-    margin: 0;
-  }
-
-  h1 {
-    line-height: 1.2;
-    color: var(--color-ink-900);
-    margin: 0;
-  }
-
-  .lede {
-    font-size: var(--text-lg);
-    line-height: 1.6;
-    color: var(--color-ink-600);
-    margin: 0;
-  }
-
-  .guia-cuerpo {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
-    font-size: var(--text-base);
-    line-height: 1.7;
-    color: var(--color-ink-900);
-  }
-
-  .guia-cuerpo h2 {
-    font-size: var(--text-xl);
-    line-height: 1.3;
-    color: var(--color-ink-900);
-    margin-top: var(--space-6);
-    margin-bottom: var(--space-3);
-  }
-
-  .guia-cuerpo p {
-    margin: 0 0 var(--space-4);
-  }
-
-  .guia-cuerpo ul {
-    margin: 0 0 var(--space-4);
-    padding-left: 1.5rem;
-  }
-
-  .guia-cuerpo li + li {
-    margin-top: var(--space-2);
-  }
-
-  .tabla-contenedor {
-    overflow-x: auto;
+  .coberturas-ges {
     margin-block: var(--space-4) var(--space-6);
     border: 1px solid var(--color-line);
     border-radius: var(--radius-md);
     background: var(--color-white);
   }
-
-  .tabla-datos {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: var(--text-sm);
-    line-height: 1.5;
+  .coberturas-ges > div {
+    padding: var(--space-4);
   }
-
-  .tabla-datos th,
-  .tabla-datos td {
-    padding: var(--space-3) var(--space-4);
-    text-align: left;
-    vertical-align: top;
-    border-bottom: 1px solid var(--color-line);
+  .coberturas-ges > div + div {
+    border-top: 1px solid var(--color-line);
   }
-
-  .tabla-datos thead th {
-    background: var(--color-mist-50);
-    color: var(--color-ink-900);
+  .coberturas-ges dt {
     font-weight: 700;
   }
-
-  .tabla-datos tbody tr:last-child td {
-    border-bottom: 0;
+  .coberturas-ges dd {
+    margin: var(--space-1) 0 0;
   }
 </style>

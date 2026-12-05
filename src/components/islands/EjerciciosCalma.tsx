@@ -12,7 +12,7 @@ const RITMOS: Record<
   { nombre: string; detalle: string; fases: readonly FaseRespiracion[] }
 > = {
   suave: {
-    nombre: 'Respiración 4–2–6 (calma rápida)',
+    nombre: 'Respiración 4–2–6',
     detalle: 'Alargar la exhalación ayuda a desacelerar el pulso y bajar la tensión física.',
     fases: [
       {
@@ -36,7 +36,7 @@ const RITMOS: Record<
     ],
   },
   cuadrada: {
-    nombre: 'Respiración 4–4–4–4 (foco estable)',
+    nombre: 'Respiración 4–4–4–4',
     detalle: 'Ritmo parejo útil cuando la mente está acelerada o dispersa.',
     fases: [
       {

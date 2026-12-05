@@ -29,7 +29,7 @@ fuentes:
     consultadoEl: 2026-12-04
     notas: 'Nota descriptiva de la OMS sobre depresión y tratamientos efectivos.'
 afirmacionesTrazables:
-  - texto: 'Según el NIMH, la depresión perinatal incluye la depresión que comienza durante el embarazo y la depresión posparto que aparece después del nacimiento, y no tiene relación con cuánto quiere la madre a su bebé.'
+  - texto: 'Según el NIMH, la depresión perinatal incluye la depresión que comienza durante el embarazo y la depresión posparto que aparece después del nacimiento.'
     fuenteIds:
       - nimh-depresion-perinatal
 ---
@@ -38,9 +38,9 @@ afirmacionesTrazables:
 
 Existe mucha presión social para vivir el embarazo y los primeros meses tras el parto como una etapa exclusivamente feliz. Sin embargo, el cuerpo y la vida cotidiana atraviesan cambios hormonales, físicos, de sueño y de identidad enormes.
 
-Durante las primeras dos semanas después del parto es habitual experimentar llanto fácil, sensibilidad y cansancio (_baby blues_), que suele ceder de forma espontánea. Cuando el malestar persiste más allá de esas semanas, empeora o aparece ya durante el embarazo, hablamos de **depresión o ansiedad perinatal**.
+Durante las primeras dos semanas después del parto es habitual experimentar llanto fácil, sensibilidad y cansancio (_baby blues_), que suele ceder de forma espontánea. Si el malestar es intenso, empeora o se prolonga más de dos semanas, puedes hablarlo con tu equipo de salud. La intensidad y la duración orientan la consulta. El diagnóstico requiere una evaluación.
 
-Según el NIMH, la depresión perinatal incluye la depresión que comienza durante el embarazo y la depresión posparto que aparece después del nacimiento, y no tiene relación con cuánto quiere la madre a su bebé.
+Según el NIMH, la depresión perinatal incluye la depresión que comienza durante el embarazo y la depresión posparto que aparece después del nacimiento.
 
 ## Señales a las que conviene prestar atención
 
@@ -55,11 +55,11 @@ Según el NIMH, la depresión perinatal incluye la depresión que comienza duran
 La depresión perinatal es tratable y pedir ayuda a tiempo beneficia tanto a quien gesta o cría como a toda la familia:
 
 - **Psicoterapia:** terapia cognitivo-conductual o terapia interpersonal adaptada a la etapa perinatal.
-- **Evaluación médica compatible con embarazo y lactancia:** un médico o psiquiatra puede evaluar alternativas farmacológicas seguras y compatibles con la lactancia cuando el cuadro lo requiere.
+- **Evaluación médica compatible con embarazo y lactancia:** un médico o psiquiatra puede conversar contigo sobre los beneficios y riesgos de las alternativas durante el embarazo o la lactancia.
 - **Red práctica de descanso y cuidados:** redistribuir tareas nocturnas y domésticas es parte real del cuidado, no un lujo.
 
 ## Dónde pedir apoyo en Chile
 
-- **Tu CESFAM y controles de Chile Crece Más:** en los controles prenatales y de niño sano en la red pública se aplica tamizaje de salud mental materna y existe acceso prioritario y gratuito con Fonasa (y cobertura **GES de depresión** a partir de los 15 años).
-- **Fono Infancia (800 200 818 / WhatsApp +56 9 3251 4935):** orientación psicológica gratuita en crianza y bienestar familiar.
-- **Si hay pensamientos de hacerte daño o mucha angustia ahora:** puedes llamar al **\*4141** (gratuito, 24/7) o revisar [ayuda inmediata](/urgencia).
+- **Tu equipo de salud:** puedes contar cómo te has sentido en un control de embarazo, posparto o del bebé. Pregunta qué apoyo puedes recibir y, si corresponde, cómo se activa la [cobertura GES de depresión](/primera-vez/cuanto-cuesta#ges).
+- **Fono Infancia:** orientación gratuita sobre crianza y desarrollo infantil. Puedes ver [sus canales y horarios](/para/familias-y-cuidadores#crianza).
+- **Si hay peligro inmediato:** [contacta ayuda inmediata](/urgencia). Si después del parto aparece confusión intensa o la persona oye o ve cosas que otras personas no perciben, el NIMH indica que hace falta atención de urgencia.

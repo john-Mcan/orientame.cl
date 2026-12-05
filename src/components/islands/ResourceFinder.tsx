@@ -1,13 +1,9 @@
 import { useEffect, useState } from 'preact/hooks';
-import { coincideConFiltros, type ComunaPiloto } from '@/lib/resources';
+import { coincideConFiltros } from '@/lib/filtros-recursos';
 
-// Este island sólo aporta los controles de filtro. Las fichas las renderiza `FichaRecurso.astro`
-// en el servidor y aquí se ocultan o se muestran; así hay un único componente de ficha y la
-// página sirve igual sin JavaScript, sólo que sin filtros. Por eso los controles no se pintan
-// hasta que el componente monta: un select que no filtra nada sería una affordance falsa.
-
+// El servidor renderiza las fichas. El filtro trabaja sobre sus atributos HTML.
 interface Props {
-  comunas: readonly ComunaPiloto[];
+  comunas: readonly { readonly slug: string; readonly nombre: string }[];
   /** Tipos presentes en el dataset, para no ofrecer filtros que no encuentran nada. */
   tipos: readonly { readonly valor: string; readonly etiqueta: string }[];
   costos: readonly { readonly valor: string; readonly etiqueta: string }[];
@@ -66,8 +62,6 @@ export default function ResourceFinder({ comunas, tipos, costos, total }: Props)
 
   return (
     <div class="finder">
-      {/* La búsqueda por texto está pensada para escribir una comuna: el desplegable sólo
-          ofrece las comunas del piloto y la lista crecerá antes que ese control. */}
       <div class="campo-filtro finder-texto">
         <label for="filtro-texto">Buscar por comuna o nombre del centro</label>
         <input
@@ -80,9 +74,6 @@ export default function ResourceFinder({ comunas, tipos, costos, total }: Props)
         />
       </div>
 
-      {/* Sin `fieldset` con borde ni leyenda: ese marco más los cuatro selects apilados con su
-          etiqueta medían 408 px en móvil, media pantalla dedicada a controles antes de ver un
-          solo resultado. Ahora los cuatro entran en una grilla que se acomoda al ancho. */}
       <div class="finder-filtros" role="group" aria-label="Acotar la lista">
         <div class="campo-filtro">
           <label for="filtro-comuna">Comuna o cobertura</label>

@@ -1,12 +1,12 @@
 ---
-titulo: 'Qué hacer cuando alguien dice que no quiere seguir viviendo'
+titulo: 'Cuando alguien dice que no quiere seguir viviendo'
 descripcion: 'Pasos claros y calmados si una persona cercana expresa ideas de muerte o suicidio: cómo responder, qué evitar y a qué líneas llamar en Chile.'
-descripcionMovil: 'Pasos concretos si alguien cercano expresa ideas de suicidio y líneas 24/7 en Chile.'
+descripcionMovil: 'Cómo conversar y dónde buscar ayuda en Chile si alguien habla de suicidio.'
 autor: 'Equipo editorial orientame.cl'
 creadoConIA: true
 creadoEl: 2026-12-04
-verificadoEl: 2026-12-04
-proximaRevision: 2027-12-04
+verificadoEl: 2026-12-05
+proximaRevision: 2027-12-05
 revisionRequerida: fuentes
 estadoEditorial: verificado-con-fuentes
 relacion: 'Persona cercana ante señales de riesgo suicida'
@@ -14,10 +14,11 @@ incluyeMenores: false
 nivelUrgencia: contextual
 fuentes:
   - id: oms-suicidio
-    titulo: 'Suicidio'
+    titulo: 'Suicidio: preguntas y respuestas'
     organizacion: 'Organización Mundial de la Salud (OMS)'
-    url: 'https://www.who.int/es/news-room/fact-sheets/detail/suicide'
-    consultadoEl: 2026-12-04
+    url: 'https://www.who.int/news-room/questions-and-answers/item/suicide'
+    publicadoEl: 2026-08-31
+    consultadoEl: 2026-12-05
     notas: 'Señala que el suicidio es prevenible y destaca la importancia de restringir medios, escuchar y conectar con atención oportuna.'
   - id: minsal-linea-4141
     titulo: 'Línea de Prevención del Suicidio *4141: No Estás Solo, No Estás Sola'
@@ -40,7 +41,7 @@ La OMS destaca que el suicidio es prevenible y que conectar oportunamente con ap
 
 ## 1. Pregunta de forma directa y sin juzgar
 
-Existe el mito de que preguntar por el suicidio «mete la idea en la cabeza». Ocurre lo contrario: preguntar con calma abre un espacio de alivio y honestidad. Puedes decir:
+Existe el mito de que preguntar por el suicidio «mete la idea en la cabeza». La OMS explica que hablar del tema puede ayudar a abrir una conversación y encontrar apoyo. Puedes decir:
 
 > Me importa mucho lo que me estás diciendo y quiero acompañarte. Cuando dices que ya no puedes más, ¿estás pensando en hacerte daño o en quitarte la vida?
 
@@ -60,7 +61,7 @@ Si la persona dice que tiene un plan, acceso inmediato a medios para hacerse da�
 En Chile, la Línea \*4141 del Ministerio de Salud entrega atención gratuita y confidencial con profesionales de psicología las 24 horas desde cualquier celular.
 
 - Puedes proponerle: _«¿Te parece si llamamos juntos al \*4141 ahora? Yo marco y me quedo a tu lado»_.
-- **También puedes llamar tú al \*4141** para recibir orientación directa de un psicólogo sobre cómo acompañar a esa persona en ese preciso momento.
+- Si necesitas orientación para acompañar, revisa las opciones de contacto en [ayuda inmediata](/urgencia).
 
 ## 4. No cargues esto en silencio
 

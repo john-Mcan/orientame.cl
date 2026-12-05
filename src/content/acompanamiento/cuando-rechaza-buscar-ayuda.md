@@ -33,7 +33,7 @@ afirmacionesTrazables:
 
 Es una de las situaciones más frustrantes: ves con claridad que alguien cercano lleva meses pasándolo mal, pero cada vez que sugieres consultar responde «yo puedo solo», «no sirve para nada» o se molesta contigo.
 
-La primera ayuda psicológica busca ofrecer apoyo humano y práctico respetando la dignidad, la cultura y las capacidades de la persona. Salvo en situaciones de riesgo vital inmediato, no es posible obligar a una persona adulta a iniciar terapia, y empujar con más fuerza suele producir exactamente el efecto contrario: que se cierre más.
+La primera ayuda psicológica busca ofrecer apoyo humano y práctico respetando la dignidad, la cultura y las capacidades de la persona. Puedes ofrecer ayuda y dejar que la persona decida si quiere tomarla.
 
 ## Por qué alguien puede decir que no (aunque esté sufriendo)
 
@@ -49,8 +49,8 @@ Detrás de un rechazo suele haber barreras reales más que terquedad:
 - **Cambiar el foco de «tienes que ir al psicólogo» a cómo se siente hoy:** en vez de debatir diagnósticos, pregunta qué es lo que más le está pesando esta semana (dormir mal, la presión del trabajo, el cansancio).
 - **Ofrecer pasos de menor compromiso:** a veces «ir a terapia» suena enorme, pero un control médico general por insomnio o cansancio, leer una página juntos o llamar a Salud Responde suena mucho más abordable.
 - **Quitar fricción sin tomar el control:** puedes decir _«si algún día quieres averiguar qué centro te toca o revisar cuánto cuesta, avísame y lo vemos juntos»_.
-- **Dejar la puerta abierta y cuidar el vínculo:** evitar que cada encuentro se convierta en un sermón sobre ir a terapia hace mucho más probable que te busque cuando esté listo.
+- **Dejar la puerta abierta y cuidar el vínculo:** evitar que cada encuentro se convierta en un sermón sobre ir a terapia deja espacio para que retomen la conversación más adelante.
 
 ## Cuándo sí corresponde pedir apoyo externo sin esperar
 
-Si aparecen señales de riesgo suicida, autolesiones graves o pérdida de contacto con la realidad que ponga en peligro a la persona o a terceros, busca ayuda directa de inmediato en [ayuda inmediata](/urgencia) o llama al **\*4141** para recibir orientación profesional.
+Si hay peligro inmediato, [contacta ayuda de urgencia](/urgencia). Si la persona habla de no querer vivir, puedes revisar la [guía para acompañar esa conversación](/acompanar/cuando-alguien-habla-de-suicidio).

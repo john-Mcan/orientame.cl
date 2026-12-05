@@ -144,3 +144,30 @@ Expandir de 1 clínica (UDP) a una red representativa en RM y regiones:
 1. **Bloque actual (Rutas 1 y 2):** expandir líneas/chats, fundaciones y clínicas universitarias en `/donde` y `/urgencia`, enriquecer `/primera-vez/cuanto-cuesta` con GES y Fonasa MLE concreto, y crear la guía `/primera-vez/trabajo-licencias-derechos`.
 2. **Siguiente bloque (Ruta 3):** automatizar la ingesta del DEIS y escalar `/donde` a las 346 comunas.
 3. **Bloques posteriores (Rutas 4, 5 y 6):** expandir `/temas`, `/siento`, `/acompanar`, incorporar herramientas client-side del «mientras tanto» y sumar guías por audiencia.
+
+## Revisión del enriquecimiento · 5 de diciembre de 2026
+
+Las guías editoriales presentan migas de navegación, título y bajada. El estado de
+verificación se lee junto a las fuentes al pie. La guía para acompañar a alguien
+que habla de suicidio enlaza a ayuda inmediata antes del cuerpo y el encabezado
+del sitio mantiene el acceso fijo.
+
+El índice de comunas comunica cuántos resultados muestra. Cada página comunal
+agrupa atención primaria, otros establecimientos públicos y clínicas universitarias.
+El registro DEIS respalda la existencia del centro. Los pasos de ingreso se
+confirman con el prestador; la gratuidad de Fonasa se vincula a la Modalidad de
+Atención Institucional.
+
+La guía de costos enlaza las fichas GES y el reclamo. La de trabajo distingue el
+reclamo por rechazo de Isapre de la reposición ante COMPIN. La información de acceso
+sin RUN se contrastó con el manual SOME de octubre de 2026. Las fuentes se registran
+junto a las guías y en el registro central.
+
+### Revisión de texto y fuentes de las guías
+
+Se revisaron las piezas nuevas de temas, vivencias y acompañamiento y las guías
+ampliadas de costos, trabajo, primera consulta, etapas de vida y herramientas.
+La revisión ajustó el alcance de las afirmaciones sobre diagnóstico y tratamiento,
+separó las garantías GES de las vías generales de consulta y contrastó los
+programas chilenos con fichas específicas. Se conserva la fuente primaria vigente
+cuando es la que describe el contenido, aunque su publicación sea anterior a 2026.

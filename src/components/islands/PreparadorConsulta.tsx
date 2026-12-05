@@ -32,16 +32,16 @@ const PREGUNTAS_SUGERIDAS = [
   '¿Cómo suele ser el proceso de trabajo y con qué frecuencia serían las sesiones?',
   '¿Mi situación podría requerir también evaluación médica o psiquiátrica?',
   '¿Aplica cobertura GES, Fonasa o reembolso en mi caso?',
-  '¿Qué puedo hacer mientras espero la siguiente sesión si vuelvo a sentirme sobrepasado?',
+  '¿Qué puedo hacer mientras espero la siguiente sesión si vuelvo a sentir que todo me sobrepasa?',
 ] as const;
 
 export default function PreparadorConsulta() {
   const [motivos, setMotivos] = useState<string[]>([]);
   const [otroMotivo, setOtroMotivo] = useState('');
-  const [duracion, setDuracion] = useState<string>(DURACIONES[1]);
+  const [duracion, setDuracion] = useState('');
   const [areas, setAreas] = useState<string[]>([]);
   const [queAyuda, setQueAyuda] = useState('');
-  const [preguntas, setPreguntas] = useState<string[]>([PREGUNTAS_SUGERIDAS[0]]);
+  const [preguntas, setPreguntas] = useState<string[]>([]);
   const [otraPregunta, setOtraPregunta] = useState('');
   const [copiado, setCopiado] = useState(false);
 
@@ -60,7 +60,7 @@ export default function PreparadorConsulta() {
       lineas.push('- (Todavía por completar)');
     }
 
-    lineas.push('', `2. Desde cuándo lo noto: ${duracion}`);
+    lineas.push('', `2. Desde cuándo lo noto: ${duracion || '(Por completar)'}`);
 
     lineas.push('', '3. En qué áreas de mi día a día está impactando:');
     if (areas.length > 0) {
@@ -95,10 +95,10 @@ export default function PreparadorConsulta() {
   const limpiar = () => {
     setMotivos([]);
     setOtroMotivo('');
-    setDuracion(DURACIONES[1]);
+    setDuracion('');
     setAreas([]);
     setQueAyuda('');
-    setPreguntas([PREGUNTAS_SUGERIDAS[0]]);
+    setPreguntas([]);
     setOtraPregunta('');
     setCopiado(false);
   };

@@ -13,8 +13,7 @@
   <a href="LICENSE.md"><img src="https://img.shields.io/badge/licencia-consulta_y_contribuci%C3%B3n-004d37" alt="Licencia: consulta y contribución"></a>
 </p>
 
-**orientame.cl** es una plataforma digital, estática y sin fines de lucro orientada inicialmente a
-Chile. Busca ayudar a una persona a entender sus opciones de salud mental y facilitar un siguiente
+**orientame.cl** es una plataforma digital, estática y sin fines de lucro para Chile. Busca ayudar a una persona a entender sus opciones de salud mental y facilitar un siguiente
 paso posible, si decide darlo.
 
 Ese paso puede ser informarse, conocer cómo funciona una primera atención, preparar qué decir,
@@ -39,10 +38,11 @@ La v1 está publicada en [orientame.cl](https://orientame.cl) desde septiembre d
   que describe el documento base;
 - contenido para entrar por una vivencia cotidiana o por un tema de salud mental;
 - guías sobre una primera atención y sobre cómo acompañar a otra persona;
-- búsqueda estática;
+- búsqueda de contenido con Pagefind y un buscador local de comunas;
 - tres autoevaluaciones (OMS-5, GAD-7 y PHQ-8) que se procesan en el navegador;
-- un piloto de recursos de atención en tres comunas de la Región Metropolitana, con establecimientos
-  del registro oficial DEIS/MINSAL;
+- un directorio de 344 comunas en las 16 regiones, con establecimientos del registro DEIS/MINSAL y
+  fichas de líneas, fundaciones y clínicas universitarias;
+- guías por etapa de vida y herramientas para hacer una pausa, preparar una consulta o armar un plan;
 - acceso persistente a información de urgencia, utilizable sin JavaScript;
 - páginas públicas de metodología, alcance, privacidad y términos.
 
@@ -52,8 +52,8 @@ La v1 está publicada en [orientame.cl](https://orientame.cl) desde septiembre d
 
 Sigue abierto:
 
-- **`/donde` a escala nacional.** Hoy la página índice incluye todas las fichas; antes de cargar más
-  comunas hay que dejar las fichas sólo en la página de cada comuna.
+- **Directorio.** La presencia en DEIS acredita el registro del centro. Los cupos, horarios y la
+  forma de ingreso requieren confirmación con cada establecimiento.
 - **Protocolo de crisis.** Está publicado como borrador para revisión profesional, no está aprobado
   y no activa ninguna lógica de respuesta.
 - **Testimonios.** `/historias` no existe y no se publicará sin consentimiento y procedencia
@@ -148,6 +148,10 @@ Astro mostrará en la terminal la dirección local del sitio. Las variables disp
 documentadas en [`.env.example`](.env.example); para desarrollo local pueden conservar sus valores
 de preview.
 
+Para probar `/buscar` con el contenido actualizado, ejecuta `npm run build` y después
+`npm run preview`. El índice de Pagefind se genera durante el build. El filtro de comunas está
+disponible desde el servidor de desarrollo.
+
 Comandos principales:
 
 ```bash
@@ -218,6 +222,7 @@ sin respaldo verificable.
 - [Plantilla de contenido](docs/plan/plantilla-contenido.md): estructura y trazabilidad editorial.
 - [Decisiones de fase 2](docs/plan/fase-2-decisiones.md),
   [fase 3](docs/plan/fase-3-decisiones.md) y [fase 4](docs/plan/fase-4-decisiones.md).
+- [Enriquecimiento del sitio](docs/plan/ruta-enriquecimiento.md): directorio nacional, guías y herramientas.
 - [Revisión de guías de fase 4](docs/plan/fase-4-revision-guias.md): decisiones editoriales más
   recientes.
 - [Despliegue](docs/DESPLIEGUE.md): variables de build, verificación local y publicación en
